@@ -1050,7 +1050,7 @@ const renderManifest = (vendor: Vendor): string => {
  * and re-run \`bun scripts/generate-manifests.ts\`. The options-type imports keep
  * each settings schema drift-checked against this package's real config type. */
 import { defineImplementation, defineManifest } from '@absolutejs/manifest';
-import { Type } from '@sinclair/typebox';
+import { Type } from 'typebox';
 import type { ${optionImports.join(', ')} } from './types';
 
 export const manifest = defineManifest<Record<never, never>>()({
@@ -1104,14 +1104,18 @@ const syncPackageJson = async (vendorDir: string) => {
 	if (!pkg.scripts.build.includes('--external @absolutejs/manifest'))
 		pkg.scripts.build = pkg.scripts.build.replace(
 			'--external @absolutejs/voice',
-			"--external @absolutejs/manifest --external '@absolutejs/manifest/*' --external @absolutejs/voice --external '@absolutejs/voice/*' --external @sinclair/typebox --external '@sinclair/typebox/*'"
+			"--external @absolutejs/manifest --external '@absolutejs/manifest/*' --external @absolutejs/voice --external '@absolutejs/voice/*' --external typebox --external 'typebox/*'"
 		);
+	pkg.scripts.build = pkg.scripts.build.replace(
+		"--external @sinclair/typebox --external '@sinclair/typebox/*'",
+		"--external typebox --external 'typebox/*'"
+	);
 	pkg.scripts.release = `bun run check:package && npm publish --access public${
 		pkg.version.includes('-beta.') ? ' --tag beta' : ''
 	}`;
 	pkg.scripts['verify-package'] = 'absolute-manifest verify-package';
 	pkg.scripts['check:package'] =
-		'bun run format && bun run typecheck && bun run test && bun run verify-package && bun run build && bun run verify-package --artifacts';
+		'bun run format && bun run typecheck && bun run test && bun run verify-package && bun run build && absolute-changelog check';
 	pkg.exports['./manifest'] = {
 		import: './dist/manifest.js',
 		types: './dist/manifest.d.ts'
@@ -1124,14 +1128,15 @@ const syncPackageJson = async (vendorDir: string) => {
 				artifactImports: [],
 				buildExternals: ['@absolutejs/voice', '@absolutejs/voice/*'],
 				optional: false,
-				range: '>=0.0.22-beta.647 <0.1',
-				tested: '0.0.22-beta.647'
+				range: '>=0.0.22-beta.685 <0.1',
+				tested: '0.0.22-beta.685'
 			}
 		}
 	};
 	const dependencies = pkg.dependencies ?? {};
-	dependencies['@absolutejs/manifest'] = '0.7.2';
-	dependencies['@sinclair/typebox'] = '0.34.52';
+	delete dependencies['@sinclair/typebox'];
+	dependencies['@absolutejs/manifest'] = '^0.10.0';
+	dependencies.typebox = '^1.4.8';
 	pkg.dependencies = Object.fromEntries(
 		Object.entries(dependencies).sort(([left], [right]) =>
 			left.localeCompare(right)
@@ -1139,9 +1144,10 @@ const syncPackageJson = async (vendorDir: string) => {
 	);
 	const devDependencies = pkg.devDependencies ?? {};
 	delete devDependencies['@absolutejs/absolute'];
-	devDependencies['@absolutejs/voice'] = '0.0.22-beta.647';
+	devDependencies['@absolutejs/changelog'] = '^0.10.0';
+	devDependencies['@absolutejs/voice'] = '0.0.22-beta.685';
 	devDependencies['@types/bun'] = '1.3.14';
-	devDependencies.elysia = '1.4.29';
+	devDependencies.elysia = '2.0.0-rc.0';
 	devDependencies.prettier = '3.9.6';
 	pkg.devDependencies = Object.fromEntries(
 		Object.entries(devDependencies).sort(([left], [right]) =>
@@ -1150,7 +1156,7 @@ const syncPackageJson = async (vendorDir: string) => {
 	);
 	pkg.peerDependencies = {
 		...(pkg.peerDependencies ?? {}),
-		'@absolutejs/voice': '>=0.0.22-beta.647 <0.1'
+		'@absolutejs/voice': '>=0.0.22-beta.685 <0.1'
 	};
 	if (pkg.repository?.url.startsWith('https://')) {
 		pkg.repository.url = `git+${pkg.repository.url}`;

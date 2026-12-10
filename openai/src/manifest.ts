@@ -2,7 +2,7 @@
  * and re-run `bun scripts/generate-manifests.ts`. The options-type imports keep
  * each settings schema drift-checked against this package's real config type. */
 import { defineImplementation, defineManifest } from "@absolutejs/manifest";
-import { Type } from "@sinclair/typebox";
+import { Type } from "typebox";
 import type { OpenAIRealtimeAdapterOptions } from "./types";
 
 export const manifest = defineManifest<Record<never, never>>()({
