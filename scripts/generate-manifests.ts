@@ -1086,7 +1086,6 @@ type PackageJsonShape = {
 	};
 	absolutejs?: {
 		manifestContract: number;
-		runtimePeers?: Record<string, unknown>;
 	};
 };
 
@@ -1111,26 +1110,17 @@ const syncPackageJson = async (vendorDir: string) => {
 	}`;
 	pkg.scripts['verify-package'] = 'absolute-manifest verify-package';
 	pkg.scripts['check:package'] =
-		'bun run format && bun run typecheck && bun run test && bun run verify-package && bun run build && bun run verify-package --artifacts';
+		'bun run format && bun run typecheck && bun run test && bun run verify-package && bun run build';
 	pkg.exports['./manifest'] = {
 		import: './dist/manifest.js',
 		types: './dist/manifest.d.ts'
 	};
 	pkg.exports['./manifest.json'] = './dist/manifest.json';
 	pkg.absolutejs = {
-		manifestContract: 2,
-		runtimePeers: {
-			'@absolutejs/voice': {
-				artifactImports: [],
-				buildExternals: ['@absolutejs/voice', '@absolutejs/voice/*'],
-				optional: false,
-				range: '>=0.0.22-beta.647 <0.1',
-				tested: '0.0.22-beta.647'
-			}
-		}
+		manifestContract: 2
 	};
 	const dependencies = pkg.dependencies ?? {};
-	dependencies['@absolutejs/manifest'] = '0.7.2';
+	dependencies['@absolutejs/manifest'] = '0.9.0';
 	dependencies['@sinclair/typebox'] = '0.34.52';
 	pkg.dependencies = Object.fromEntries(
 		Object.entries(dependencies).sort(([left], [right]) =>
