@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/voice-elevenlabs",
-  "version": "0.0.27",
+  "version": "0.0.28",
   "description": "ElevenLabs text-to-speech adapter for @absolutejs/voice",
   "repository": {
     "type": "git",
@@ -56,6 +56,27 @@
   },
   "absolutejs": {
     "manifestContract": 2,
+    "doctorWiring": {
+      "contract": 1,
+      "checkEnvironment": true,
+      "self": [
+        {
+          "name": "elevenlabs",
+          "path": ".",
+          "strings": [
+            "apiKey",
+            "voiceId"
+          ],
+          "noWhitespace": [
+            "apiKey"
+          ],
+          "optionalStrings": [
+            "modelId"
+          ],
+          "streamFormat": "elevenlabs"
+        }
+      ]
+    },
     "runtimePeers": {
       "@absolutejs/voice": {
         "artifactImports": [],

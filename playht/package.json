@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/voice-playht",
-  "version": "0.0.1-beta.8",
+  "version": "0.0.1-beta.9",
   "description": "PlayHT text-to-speech adapter for @absolutejs/voice",
   "repository": {
     "type": "git",
@@ -56,6 +56,41 @@
   },
   "absolutejs": {
     "manifestContract": 2,
+    "doctorWiring": {
+      "contract": 1,
+      "checkEnvironment": true,
+      "self": [
+        {
+          "name": "playht",
+          "path": ".",
+          "strings": [
+            "apiKey",
+            "userId",
+            "voice"
+          ],
+          "noWhitespace": [
+            "apiKey",
+            "userId"
+          ],
+          "optionalStrings": [
+            "voiceEngine",
+            "baseUrl"
+          ],
+          "httpUrls": [
+            "baseUrl"
+          ],
+          "choices": {
+            "outputFormat": [
+              "raw",
+              "mulaw"
+            ]
+          },
+          "positiveIntegers": [
+            "sampleRate"
+          ]
+        }
+      ]
+    },
     "runtimePeers": {
       "@absolutejs/voice": {
         "artifactImports": [],

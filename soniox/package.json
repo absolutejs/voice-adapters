@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/voice-soniox",
-  "version": "0.0.1-beta.7",
+  "version": "0.0.1-beta.8",
   "description": "Soniox real-time speech-to-text adapter for @absolutejs/voice",
   "repository": {
     "type": "git",
@@ -56,6 +56,29 @@
   },
   "absolutejs": {
     "manifestContract": 2,
+    "doctorWiring": {
+      "contract": 1,
+      "checkEnvironment": true,
+      "self": [
+        {
+          "name": "soniox",
+          "path": ".",
+          "strings": [
+            "apiKey"
+          ],
+          "noWhitespace": [
+            "apiKey"
+          ],
+          "optionalStrings": [
+            "model",
+            "baseUrl"
+          ],
+          "socketUrls": [
+            "baseUrl"
+          ]
+        }
+      ]
+    },
     "runtimePeers": {
       "@absolutejs/voice": {
         "artifactImports": [],

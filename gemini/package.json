@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/voice-gemini",
-  "version": "0.0.1-beta.45",
+  "version": "0.0.1-beta.46",
   "description": "Gemini Live realtime adapter for @absolutejs/voice",
   "repository": {
     "type": "git",
@@ -56,6 +56,35 @@
   },
   "absolutejs": {
     "manifestContract": 2,
+    "doctorWiring": {
+      "contract": 1,
+      "checkEnvironment": true,
+      "self": [
+        {
+          "name": "gemini",
+          "path": ".",
+          "strings": [
+            "apiKey"
+          ],
+          "noWhitespace": [
+            "apiKey"
+          ],
+          "optionalStrings": [
+            "model",
+            "voiceName",
+            "instructions",
+            "baseUrl"
+          ],
+          "socketUrls": [
+            "baseUrl"
+          ],
+          "pcmRates": [
+            16000,
+            24000
+          ]
+        }
+      ]
+    },
     "runtimePeers": {
       "@absolutejs/voice": {
         "artifactImports": [],

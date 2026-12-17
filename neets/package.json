@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/voice-neets",
-  "version": "0.0.1-beta.7",
+  "version": "0.0.1-beta.8",
   "description": "Neets text-to-speech adapter for @absolutejs/voice",
   "repository": {
     "type": "git",
@@ -56,6 +56,35 @@
   },
   "absolutejs": {
     "manifestContract": 2,
+    "doctorWiring": {
+      "contract": 1,
+      "checkEnvironment": true,
+      "self": [
+        {
+          "name": "neets",
+          "path": ".",
+          "strings": [
+            "apiKey",
+            "voiceId"
+          ],
+          "noWhitespace": [
+            "apiKey"
+          ],
+          "optionalStrings": [
+            "model",
+            "baseUrl"
+          ],
+          "httpUrls": [
+            "baseUrl"
+          ],
+          "choices": {
+            "format": [
+              "pcm"
+            ]
+          }
+        }
+      ]
+    },
     "runtimePeers": {
       "@absolutejs/voice": {
         "artifactImports": [],

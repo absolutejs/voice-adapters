@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/voice-cartesia",
-  "version": "0.0.1-beta.7",
+  "version": "0.0.1-beta.8",
   "description": "Cartesia text-to-speech adapter for @absolutejs/voice",
   "repository": {
     "type": "git",
@@ -56,6 +56,48 @@
   },
   "absolutejs": {
     "manifestContract": 2,
+    "doctorWiring": {
+      "contract": 1,
+      "checkEnvironment": true,
+      "self": [
+        {
+          "name": "cartesia",
+          "path": ".",
+          "strings": [
+            "apiKey",
+            "voice"
+          ],
+          "noWhitespace": [
+            "apiKey"
+          ],
+          "optionalStrings": [
+            "model",
+            "language",
+            "baseUrl"
+          ],
+          "httpUrls": [
+            "baseUrl"
+          ],
+          "voiceSelector": "voice",
+          "choices": {
+            "outputFormat.container": [
+              "raw"
+            ],
+            "outputFormat.encoding": [
+              "pcm_s16le",
+              "pcm_f32le",
+              "mulaw",
+              "pcm_mulaw",
+              "pcm_alaw"
+            ],
+            "transport": [
+              "http",
+              "sse"
+            ]
+          }
+        }
+      ]
+    },
     "runtimePeers": {
       "@absolutejs/voice": {
         "artifactImports": [],

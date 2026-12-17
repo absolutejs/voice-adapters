@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/voice-assemblyai",
-  "version": "0.0.19-beta.128",
+  "version": "0.0.19-beta.129",
   "description": "AssemblyAI speech-to-text adapter for @absolutejs/voice",
   "repository": {
     "type": "git",
@@ -56,6 +56,25 @@
   },
   "absolutejs": {
     "manifestContract": 2,
+    "doctorWiring": {
+      "contract": 1,
+      "checkEnvironment": true,
+      "self": [
+        {
+          "name": "assemblyai",
+          "path": ".",
+          "strings": [
+            "apiKey"
+          ],
+          "noWhitespace": [
+            "apiKey"
+          ],
+          "optionalStrings": [
+            "speechModel"
+          ]
+        }
+      ]
+    },
     "runtimePeers": {
       "@absolutejs/voice": {
         "artifactImports": [],

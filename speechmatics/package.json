@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/voice-speechmatics",
-  "version": "0.0.1-beta.7",
+  "version": "0.0.1-beta.8",
   "description": "Speechmatics real-time speech-to-text adapter for @absolutejs/voice",
   "repository": {
     "type": "git",
@@ -56,6 +56,41 @@
   },
   "absolutejs": {
     "manifestContract": 2,
+    "doctorWiring": {
+      "contract": 1,
+      "checkEnvironment": true,
+      "self": [
+        {
+          "name": "speechmatics",
+          "path": ".",
+          "strings": [
+            "apiKey"
+          ],
+          "noWhitespace": [
+            "apiKey",
+            "jwt"
+          ],
+          "optionalStrings": [
+            "language",
+            "operatingPoint",
+            "region",
+            "baseUrl"
+          ],
+          "socketUrls": [
+            "baseUrl"
+          ],
+          "alternativeStrings": {
+            "apiKey": "jwt"
+          },
+          "choices": {
+            "operatingPoint": [
+              "enhanced",
+              "standard"
+            ]
+          }
+        }
+      ]
+    },
     "runtimePeers": {
       "@absolutejs/voice": {
         "artifactImports": [],

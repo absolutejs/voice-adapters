@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/voice-gladia",
-  "version": "0.0.1-beta.6",
+  "version": "0.0.1-beta.7",
   "description": "Gladia real-time speech-to-text adapter for @absolutejs/voice",
   "repository": {
     "type": "git",
@@ -56,6 +56,29 @@
   },
   "absolutejs": {
     "manifestContract": 2,
+    "doctorWiring": {
+      "contract": 1,
+      "checkEnvironment": true,
+      "self": [
+        {
+          "name": "gladia",
+          "path": ".",
+          "strings": [
+            "apiKey"
+          ],
+          "noWhitespace": [
+            "apiKey"
+          ],
+          "optionalStrings": [
+            "model",
+            "baseUrl"
+          ],
+          "httpUrls": [
+            "baseUrl"
+          ]
+        }
+      ]
+    },
     "runtimePeers": {
       "@absolutejs/voice": {
         "artifactImports": [],

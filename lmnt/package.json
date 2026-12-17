@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/voice-lmnt",
-  "version": "0.0.1-beta.7",
+  "version": "0.0.1-beta.8",
   "description": "LMNT text-to-speech adapter for @absolutejs/voice",
   "repository": {
     "type": "git",
@@ -56,6 +56,40 @@
   },
   "absolutejs": {
     "manifestContract": 2,
+    "doctorWiring": {
+      "contract": 1,
+      "checkEnvironment": true,
+      "self": [
+        {
+          "name": "lmnt",
+          "path": ".",
+          "strings": [
+            "apiKey",
+            "voice"
+          ],
+          "noWhitespace": [
+            "apiKey"
+          ],
+          "optionalStrings": [
+            "model",
+            "language",
+            "baseUrl"
+          ],
+          "httpUrls": [
+            "baseUrl"
+          ],
+          "choices": {
+            "format": [
+              "raw",
+              "mulaw"
+            ]
+          },
+          "positiveIntegers": [
+            "sampleRate"
+          ]
+        }
+      ]
+    },
     "runtimePeers": {
       "@absolutejs/voice": {
         "artifactImports": [],

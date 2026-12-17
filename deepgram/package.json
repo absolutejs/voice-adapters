@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/voice-deepgram",
-  "version": "0.0.20-beta.108",
+  "version": "0.0.20-beta.109",
   "description": "Deepgram speech-to-text adapter for @absolutejs/voice",
   "repository": {
     "type": "git",
@@ -56,6 +56,73 @@
   },
   "absolutejs": {
     "manifestContract": 2,
+    "doctorWiring": {
+      "contract": 1,
+      "checkEnvironment": true,
+      "self": [
+        {
+          "name": "deepgram",
+          "path": ".",
+          "strings": [
+            "apiKey",
+            "model"
+          ],
+          "noWhitespace": [
+            "apiKey"
+          ],
+          "optionalStrings": [
+            "language"
+          ],
+          "exclusions": [
+            {
+              "field": "model",
+              "values": [
+                "flux",
+                "flux-general-en",
+                "flux-general-multi"
+              ],
+              "fields": [
+                "interimResults",
+                "endpointing",
+                "utteranceEndMs",
+                "vadEvents",
+                "diarize",
+                "punctuate",
+                "smartFormat",
+                "numerals",
+                "profanityFilter",
+                "redact"
+              ]
+            },
+            {
+              "field": "model",
+              "values": [
+                "nova-2",
+                "nova-3"
+              ],
+              "fields": [
+                "eotThreshold",
+                "eagerEotThreshold",
+                "eotTimeoutMs"
+              ]
+            }
+          ],
+          "choices": {
+            "model": [
+              "flux",
+              "flux-general-en",
+              "flux-general-multi",
+              "nova-2",
+              "nova-3"
+            ],
+            "authMode": [
+              "header",
+              "protocol"
+            ]
+          }
+        }
+      ]
+    },
     "runtimePeers": {
       "@absolutejs/voice": {
         "artifactImports": [],

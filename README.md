@@ -39,3 +39,7 @@ bun add @absolutejs/voice @absolutejs/voice-deepgram @absolutejs/voice-elevenlab
 ```
 
 Each adapter page documents credentials, supported streaming modes, audio formats, provider-specific options, limitations, and a minimal construction example.
+
+## Doctor
+
+Run `absolute doctor --voice --production` for a project review or select a direct package with a flag such as `--voice-deepgram`. Doctor 0.25 reads the generated package declarations without contacting vendors. The manifest generator shares credential and required setting names with setup recipes and adds runtime alternatives, model-specific options and raw audio constraints. Run `bun run verify:manifests` after changes. See [Voice diagnostics](https://github.com/absolutejs/doctor/blob/main/docs/voice-review.md).

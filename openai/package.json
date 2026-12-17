@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/voice-openai",
-  "version": "0.0.7-beta.47",
+  "version": "0.0.7-beta.48",
   "description": "OpenAI realtime adapter for @absolutejs/voice",
   "repository": {
     "type": "git",
@@ -56,6 +56,35 @@
   },
   "absolutejs": {
     "manifestContract": 2,
+    "doctorWiring": {
+      "contract": 1,
+      "checkEnvironment": true,
+      "self": [
+        {
+          "name": "openai",
+          "path": ".",
+          "strings": [
+            "apiKey"
+          ],
+          "noWhitespace": [
+            "apiKey"
+          ],
+          "optionalStrings": [
+            "model",
+            "instructions"
+          ],
+          "pcmRates": [
+            24000
+          ],
+          "choices": {
+            "responseMode": [
+              "text",
+              "audio"
+            ]
+          }
+        }
+      ]
+    },
     "runtimePeers": {
       "@absolutejs/voice": {
         "artifactImports": [],

@@ -1086,11 +1086,145 @@ type PackageJsonShape = {
 	};
 	absolutejs?: {
 		manifestContract: number;
+		doctorWiring?: Record<string, unknown>;
 		runtimePeers?: Record<string, unknown>;
 	};
 };
 
-const syncPackageJson = async (vendorDir: string) => {
+// Reuse the actual recipe arguments. These overrides describe runtime forms
+// outside the setup UI (alternate auth, raw stream formats and Nova models).
+const doctorRule = ({ factory: name, env, settings }: VendorImplementation) => {
+	const keys = env.map((v) => v.configKey);
+	const strings = [
+		...keys,
+		...settings
+			.filter((f) => f.required && f.type === 'string')
+			.map((f) => f.key)
+	];
+	const optionalStrings = settings
+		.filter(
+			(f) =>
+				!f.required &&
+				f.type === 'string' &&
+				!(name === 'openai' && f.key === 'voice')
+		)
+		.map((f) => f.key);
+	const rule: Record<string, unknown> = {
+		name,
+		path: '.',
+		strings,
+		noWhitespace: keys,
+		optionalStrings
+	};
+	const choices: Record<string, (string | number)[]> = {};
+	for (const field of settings)
+		if (field.literals) choices[field.key] = field.literals;
+	if (!['assemblyai', 'deepgram', 'openai', 'elevenlabs'].includes(name)) {
+		optionalStrings.push('baseUrl');
+		rule[
+			['azureSTT', 'gemini', 'soniox', 'speechmatics'].includes(name)
+				? 'socketUrls'
+				: 'httpUrls'
+		] = ['baseUrl'];
+	}
+	switch (name) {
+		case 'azureSTT':
+		case 'azureTTS':
+			rule.alternativeStrings = {
+				subscriptionKey: 'token',
+				region: 'baseUrl'
+			};
+			optionalStrings.splice(optionalStrings.indexOf('region'), 1);
+			strings.push('region');
+			keys.push('token');
+			if (name === 'azureTTS') rule.streamFormat = 'azure';
+			else choices.format = ['detailed', 'simple'];
+			break;
+		case 'speechmatics':
+			rule.alternativeStrings = { apiKey: 'jwt' };
+			keys.push('jwt');
+			break;
+		case 'googleSpeech':
+			rule.alternativeStrings = { apiKey: 'accessToken' };
+			rule.alternativeCallbacks = { apiKey: 'getAccessToken' };
+			keys.push('accessToken');
+			break;
+		case 'cartesia':
+			rule.voiceSelector = 'voice';
+			choices['outputFormat.container'] = ['raw'];
+			choices['outputFormat.encoding'] = [
+				'pcm_s16le',
+				'pcm_f32le',
+				'mulaw',
+				'pcm_mulaw',
+				'pcm_alaw'
+			];
+			choices.transport = ['http', 'sse'];
+			break;
+		case 'deepgram': {
+			const flux = choices.model;
+			const nova = ['nova-2', 'nova-3'];
+			choices.model = [...flux, ...nova];
+			choices.authMode = ['header', 'protocol'];
+			rule.exclusions = [
+				{
+					field: 'model',
+					values: flux,
+					fields: [
+						'interimResults',
+						'endpointing',
+						'utteranceEndMs',
+						'vadEvents',
+						'diarize',
+						'punctuate',
+						'smartFormat',
+						'numerals',
+						'profanityFilter',
+						'redact'
+					]
+				},
+				{
+					field: 'model',
+					values: nova,
+					fields: [
+						'eotThreshold',
+						'eagerEotThreshold',
+						'eotTimeoutMs'
+					]
+				}
+			];
+			break;
+		}
+		case 'elevenlabs':
+			rule.streamFormat = 'elevenlabs';
+			break;
+		case 'lmnt':
+			choices.format = ['raw', 'mulaw'];
+			break;
+		case 'neets':
+			choices.format = ['pcm'];
+			break;
+		case 'playht':
+			choices.outputFormat = ['raw', 'mulaw'];
+			break;
+		case 'rime':
+			choices.audioFormat = ['pcm', 'mulaw'];
+			break;
+		case 'openai':
+			rule.pcmRates = [24000];
+			choices.responseMode = ['text', 'audio'];
+			break;
+		case 'gemini':
+			rule.pcmRates = [16000, 24000];
+			break;
+	}
+	if (Object.keys(choices).length) rule.choices = choices;
+	if (['lmnt', 'playht', 'rime', 'smallest'].includes(name))
+		rule.positiveIntegers = ['sampleRate'];
+	return rule;
+};
+
+const syncPackageJson = async ({ dir: vendorDir, implementations }: Vendor) => {
 	const path = join(import.meta.dir, '..', vendorDir, 'package.json');
 	const current = await readFile(path, 'utf8');
 	const pkg: PackageJsonShape = JSON.parse(current);
@@ -1123,6 +1257,11 @@ const syncPackageJson = async (vendorDir: string) => {
 	pkg.exports['./manifest.json'] = './dist/manifest.json';
 	pkg.absolutejs = {
 		manifestContract: 2,
+		doctorWiring: {
+			contract: 1,
+			checkEnvironment: true,
+			self: implementations.map(doctorRule)
+		},
 		runtimePeers: {
 			'@absolutejs/voice': {
 				artifactImports: [],
@@ -1187,7 +1326,7 @@ for (const vendor of VENDORS) {
 	} else {
 		await writeFile(manifestPath, generatedManifest);
 	}
-	await syncPackageJson(vendor.dir);
+	await syncPackageJson(vendor);
 	console.log(
 		`${CHECK_MODE ? 'verified' : 'wrote'} ${vendor.dir}/src/manifest.ts (+package.json)`
 	);

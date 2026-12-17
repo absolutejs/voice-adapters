@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/voice-openai-whisper",
-  "version": "0.0.1-beta.7",
+  "version": "0.0.1-beta.8",
   "description": "OpenAI Whisper buffered-batch speech-to-text adapter for @absolutejs/voice",
   "repository": {
     "type": "git",
@@ -56,6 +56,30 @@
   },
   "absolutejs": {
     "manifestContract": 2,
+    "doctorWiring": {
+      "contract": 1,
+      "checkEnvironment": true,
+      "self": [
+        {
+          "name": "openaiWhisper",
+          "path": ".",
+          "strings": [
+            "apiKey"
+          ],
+          "noWhitespace": [
+            "apiKey"
+          ],
+          "optionalStrings": [
+            "model",
+            "language",
+            "baseUrl"
+          ],
+          "httpUrls": [
+            "baseUrl"
+          ]
+        }
+      ]
+    },
     "runtimePeers": {
       "@absolutejs/voice": {
         "artifactImports": [],
