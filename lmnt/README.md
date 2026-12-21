@@ -4,13 +4,17 @@ LMNT text-to-speech adapter for `@absolutejs/voice`.
 
 Wraps LMNT's `/v1/ai/speech/stream` HTTP endpoint behind voice's `TTSAdapter` seam for fast, low-latency TTS using the aurora / blizzard / mochi models.
 
+## Migrating to 0.1
+
+Use Voice 0.1 with [Billing 0.27 spend admission](https://github.com/absolutejs/billing/blob/main/docs/spend.md). Before opening a remote session require a gateway that enforces a hard maximum. Await close inside the same authorized run and verify the final cost independently.
+
 ## Install
 
 ```sh
-bun add @absolutejs/voice-lmnt
+bun add @absolutejs/billing@0.27.0 @absolutejs/voice@0.1.0 @absolutejs/voice-lmnt@0.1.0
 ```
 
-`@absolutejs/voice` is a runtime dependency.
+`@absolutejs/voice` is a required peer.
 
 ## Use
 

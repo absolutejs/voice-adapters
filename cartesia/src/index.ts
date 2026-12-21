@@ -1,4 +1,7 @@
-export { cartesia } from "./cartesia";
+import { guardVoiceAdapter } from "@absolutejs/voice/spend";
+import { cartesia as rawcartesia } from "./cartesia";
+export const cartesia: typeof rawcartesia = (...args) =>
+  guardVoiceAdapter(rawcartesia(...args), "cartesia");
 export type {
   CartesiaOutputContainer,
   CartesiaOutputEncoding,

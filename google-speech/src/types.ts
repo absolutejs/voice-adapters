@@ -46,3 +46,4 @@ export type GoogleSpeechSTTOptions = GoogleSpeechAuth & {
   }>;
   useEnhanced?: boolean;
 };
+export type { GoogleSpeechStreamOptions } from "./googleSpeechStream";

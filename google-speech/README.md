@@ -5,13 +5,17 @@ Google Cloud Speech-to-Text adapter for `@absolutejs/voice`. Ships two complemen
 - **`googleSpeech(...)`** — buffered-batch via REST `/v1/speech:recognize`. Accumulate PCM, POST on `flush()` / `close()`, get one final transcript per turn. Good for post-call analysis and short utterances; simplest auth (API key, OAuth, or refresh hook).
 - **`googleSpeechStream(...)`** — real-time bidirectional streaming via Google Speech v2 `StreamingRecognize`. Speaks gRPC over HTTP/2 directly (`node:http2`) with hand-rolled protobuf wire-format for the request/response messages and gRPC-Web framing. **No `@grpc/grpc-js` dependency.** Use this when you want partial transcripts as the caller is speaking.
 
+## Migrating to 0.1
+
+Use Voice 0.1 with [Billing 0.27 spend admission](https://github.com/absolutejs/billing/blob/main/docs/spend.md). Before opening a remote session require a gateway that enforces a hard maximum. Await close inside the same authorized run and verify the final cost independently.
+
 ## Install
 
 ```sh
-bun add @absolutejs/voice-google-speech
+bun add @absolutejs/billing@0.27.0 @absolutejs/voice@0.1.0 @absolutejs/voice-google-speech@0.1.0
 ```
 
-`@absolutejs/voice` is a runtime dependency.
+`@absolutejs/voice` is a required peer.
 
 ## Streaming (`googleSpeechStream`)
 

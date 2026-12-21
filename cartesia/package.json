@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/voice-cartesia",
-  "version": "0.0.1-beta.8",
+  "version": "0.1.0",
   "description": "Cartesia text-to-speech adapter for @absolutejs/voice",
   "repository": {
     "type": "git",
@@ -35,7 +35,7 @@
   "scripts": {
     "build": "rm -rf dist && bun build ./src/index.ts ./src/manifest.ts --outdir dist --target bun --external @absolutejs/manifest --external '@absolutejs/manifest/*' --external @absolutejs/voice --external '@absolutejs/voice/*' --external typebox --external 'typebox/*' && tsc --emitDeclarationOnly --project tsconfig.json && absolute-manifest emit",
     "format": "prettier --write \"./**/*.{js,ts,json,md}\"",
-    "release": "bun run check:package && npm publish --access public --tag beta",
+    "release": "bun run check:package && npm publish --access public",
     "test": "bun test",
     "typecheck": "bun run tsc --noEmit",
     "verify-package": "absolute-manifest verify-package",
@@ -48,7 +48,7 @@
   },
   "devDependencies": {
     "@absolutejs/changelog": "^0.10.0",
-    "@absolutejs/voice": "0.0.22-beta.685",
+    "@absolutejs/voice": "0.1.0",
     "@types/bun": "1.3.14",
     "elysia": "2.0.0-rc.0",
     "prettier": "3.9.6",
@@ -100,18 +100,20 @@
     },
     "runtimePeers": {
       "@absolutejs/voice": {
-        "artifactImports": [],
+        "artifactImports": [
+          "@absolutejs/voice/spend"
+        ],
         "buildExternals": [
           "@absolutejs/voice",
           "@absolutejs/voice/*"
         ],
         "optional": false,
-        "range": ">=0.0.22-beta.685 <0.1",
-        "tested": "0.0.22-beta.685"
+        "range": ">=0.1.0 <0.2.0",
+        "tested": "0.1.0"
       }
     }
   },
   "peerDependencies": {
-    "@absolutejs/voice": ">=0.0.22-beta.685 <0.1"
+    "@absolutejs/voice": ">=0.1.0 <0.2.0"
   }
 }

@@ -4,13 +4,17 @@ Cartesia text-to-speech adapter for `@absolutejs/voice`.
 
 Wraps Cartesia's `/tts/sse` (default) and `/tts/bytes` HTTP endpoints behind the `TTSAdapter` seam exposed by `@absolutejs/voice`. Streams audio chunks straight from the response body so the voice runtime can start playback as soon as Cartesia returns the first frame.
 
+## Migrating to 0.1
+
+Use Voice 0.1 with [Billing 0.27 spend admission](https://github.com/absolutejs/billing/blob/main/docs/spend.md). Before opening a remote session require a gateway that enforces a hard maximum. Await close inside the same authorized run and verify the final cost independently.
+
 ## Install
 
 ```sh
-bun add @absolutejs/voice-cartesia
+bun add @absolutejs/billing@0.27.0 @absolutejs/voice@0.1.0 @absolutejs/voice-cartesia@0.1.0
 ```
 
-This package declares `@absolutejs/voice` as a runtime dependency.
+This package declares `@absolutejs/voice` as a required peer.
 
 ## Use
 

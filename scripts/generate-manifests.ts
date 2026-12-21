@@ -419,7 +419,7 @@ const VENDORS: Vendor[] = [
 	},
 	{
 		description:
-			'Google Cloud Speech-to-Text adapters implementing `voice/stt` for `@absolutejs/voice`: `googleSpeech` (buffered REST, simplest auth) wired here, plus `googleSpeechStream` (gRPC streaming partials, token auth) for real-time transcripts.',
+			'Google Cloud Speech-to-Text adapters implementing `voice/stt` for `@absolutejs/voice`: `googleSpeech` (buffered REST, simplest auth) plus `googleSpeechStream` (gRPC streaming partials, token auth) for real-time transcripts.',
 		dir: 'google-speech',
 		implementations: [
 			{
@@ -461,6 +461,22 @@ const VENDORS: Vendor[] = [
 					}
 				],
 				title: 'Google Cloud speech-to-text (buffered REST)'
+			},
+			{
+				contract: 'voice/stt',
+				factory: 'googleSpeechStream',
+				optionsType: 'GoogleSpeechStreamOptions',
+				title: 'Google Cloud streaming speech recognition',
+				env: [{
+					configKey: 'accessToken',
+					description: 'Short-lived Google Cloud OAuth access token for streaming transcription',
+					key: 'GOOGLE_SPEECH_ACCESS_TOKEN',
+					secret: true
+				}],
+				settings: [
+					{ key: 'project', title: 'Google Cloud project', description: 'Project that owns the recognizer.', type: 'string', required: true },
+					{ key: 'location', title: 'Location', description: 'Region containing the recognizer.', type: 'string' }
+				]
 			}
 		],
 		name: '@absolutejs/voice-google-speech',
@@ -1119,7 +1135,7 @@ const doctorRule = ({ factory: name, env, settings }: VendorImplementation) => {
 	const choices: Record<string, (string | number)[]> = {};
 	for (const field of settings)
 		if (field.literals) choices[field.key] = field.literals;
-	if (!['assemblyai', 'deepgram', 'openai', 'elevenlabs'].includes(name)) {
+	if (!['assemblyai', 'deepgram', 'openai', 'elevenlabs', 'googleSpeechStream'].includes(name)) {
 		optionalStrings.push('baseUrl');
 		rule[
 			['azureSTT', 'gemini', 'soniox', 'speechmatics'].includes(name)
@@ -1143,6 +1159,10 @@ const doctorRule = ({ factory: name, env, settings }: VendorImplementation) => {
 		case 'speechmatics':
 			rule.alternativeStrings = { apiKey: 'jwt' };
 			keys.push('jwt');
+			break;
+		case 'googleSpeechStream':
+			rule.alternativeCallbacks = { accessToken: 'getAccessToken' };
+			keys.push('project');
 			break;
 		case 'googleSpeech':
 			rule.alternativeStrings = { apiKey: 'accessToken' };
@@ -1264,11 +1284,11 @@ const syncPackageJson = async ({ dir: vendorDir, implementations }: Vendor) => {
 		},
 		runtimePeers: {
 			'@absolutejs/voice': {
-				artifactImports: [],
+				artifactImports: ['@absolutejs/voice/spend'],
 				buildExternals: ['@absolutejs/voice', '@absolutejs/voice/*'],
 				optional: false,
-				range: '>=0.0.22-beta.685 <0.1',
-				tested: '0.0.22-beta.685'
+				range: '>=0.1.0 <0.2.0',
+				tested: '0.1.0'
 			}
 		}
 	};
@@ -1284,7 +1304,7 @@ const syncPackageJson = async ({ dir: vendorDir, implementations }: Vendor) => {
 	const devDependencies = pkg.devDependencies ?? {};
 	delete devDependencies['@absolutejs/absolute'];
 	devDependencies['@absolutejs/changelog'] = '^0.10.0';
-	devDependencies['@absolutejs/voice'] = '0.0.22-beta.685';
+	devDependencies['@absolutejs/voice'] = '0.1.0';
 	devDependencies['@types/bun'] = '1.3.14';
 	devDependencies.elysia = '2.0.0-rc.0';
 	devDependencies.prettier = '3.9.6';
@@ -1295,7 +1315,7 @@ const syncPackageJson = async ({ dir: vendorDir, implementations }: Vendor) => {
 	);
 	pkg.peerDependencies = {
 		...(pkg.peerDependencies ?? {}),
-		'@absolutejs/voice': '>=0.0.22-beta.685 <0.1'
+		'@absolutejs/voice': '>=0.1.0 <0.2.0'
 	};
 	if (pkg.repository?.url.startsWith('https://')) {
 		pkg.repository.url = `git+${pkg.repository.url}`;

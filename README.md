@@ -4,6 +4,8 @@ Provider adapters for `@absolutejs/voice`.
 
 ## Speech to text
 
+- `@absolutejs/voice-azure`
+
 - `@absolutejs/voice-assemblyai`
 - `@absolutejs/voice-deepgram`
 - `@absolutejs/voice-gladia`
@@ -43,3 +45,22 @@ Each adapter page documents credentials, supported streaming modes, audio format
 ## Doctor
 
 Run `absolute doctor --voice --production` for a project review or select a direct package with a flag such as `--voice-deepgram`. Doctor 0.25 reads the generated package declarations without contacting vendors. The manifest generator shares credential and required setting names with setup recipes and adds runtime alternatives, model-specific options and raw audio constraints. Run `bun run verify:manifests` after changes. See [Voice diagnostics](https://github.com/absolutejs/doctor/blob/main/docs/voice-review.md).
+
+## Session authorization in 0.1
+
+Install the Voice 0.1 peer and Billing 0.27 alongside each adapter. Keep one [authorized spending run](https://github.com/absolutejs/billing/blob/main/docs/spend.md) open from the initial provider selection through final close.
+
+```ts
+import { withSpendRun } from "@absolutejs/billing/spend";
+
+await withSpendRun(policy, async () => {
+  const session = await adapter.open(options);
+  try {
+    await handleSession(session);
+  } finally {
+    await session.close();
+  }
+});
+```
+
+The host must verify and enforce one maximum over the entire session, including reconnects, streamed data and buffered flushes. Reject routes without this capability. Never use the test preload on a live provider.

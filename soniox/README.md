@@ -4,13 +4,17 @@ Soniox real-time speech-to-text adapter for `@absolutejs/voice`.
 
 Speaks Soniox's real-time WebSocket protocol directly: connect → send a JSON start-config message carrying the `api_key` and audio shape → stream binary audio frames → consume token-by-token transcript messages with `is_final` flags → emit `partial` / `final` / `endOfTurn` events. No Soniox SDK dep.
 
+## Migrating to 0.1
+
+Use Voice 0.1 with [Billing 0.27 spend admission](https://github.com/absolutejs/billing/blob/main/docs/spend.md). Before opening a remote session require a gateway that enforces a hard maximum. Await close inside the same authorized run and verify the final cost independently.
+
 ## Install
 
 ```sh
-bun add @absolutejs/voice-soniox
+bun add @absolutejs/billing@0.27.0 @absolutejs/voice@0.1.0 @absolutejs/voice-soniox@0.1.0
 ```
 
-`@absolutejs/voice` is a runtime dependency.
+`@absolutejs/voice` is a required peer.
 
 ## Use
 

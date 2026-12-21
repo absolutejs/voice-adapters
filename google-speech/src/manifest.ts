@@ -3,14 +3,17 @@
  * each settings schema drift-checked against this package's real config type. */
 import { defineImplementation, defineManifest } from "@absolutejs/manifest";
 import { Type } from "typebox";
-import type { GoogleSpeechSTTOptions } from "./types";
+import type {
+  GoogleSpeechSTTOptions,
+  GoogleSpeechStreamOptions,
+} from "./types";
 
 export const manifest = defineManifest<Record<never, never>>()({
   contract: 2,
   identity: {
     category: "voice",
     description:
-      "Google Cloud Speech-to-Text adapters implementing `voice/stt` for `@absolutejs/voice`: `googleSpeech` (buffered REST, simplest auth) wired here, plus `googleSpeechStream` (gRPC streaming partials, token auth) for real-time transcripts.",
+      "Google Cloud Speech-to-Text adapters implementing `voice/stt` for `@absolutejs/voice`: `googleSpeech` (buffered REST, simplest auth) plus `googleSpeechStream` (gRPC streaming partials, token auth) for real-time transcripts.",
     docsUrl:
       "https://github.com/absolutejs/voice-adapters/tree/main/google-speech",
     name: "@absolutejs/voice-google-speech",
@@ -59,6 +62,43 @@ export const manifest = defineManifest<Record<never, never>>()({
         code: "googleSpeech({ apiKey: ${env.GOOGLE_SPEECH_API_KEY} ?? '', ...${settings} })",
         imports: [
           { from: "@absolutejs/voice-google-speech", names: ["googleSpeech"] },
+        ],
+      },
+    }),
+    defineImplementation<GoogleSpeechStreamOptions>()({
+      contract: "voice/stt",
+      factory: "googleSpeechStream",
+      from: "@absolutejs/voice-google-speech",
+      requires: {
+        env: [
+          {
+            description:
+              "Short-lived Google Cloud OAuth access token for streaming transcription",
+            key: "GOOGLE_SPEECH_ACCESS_TOKEN",
+            secret: true,
+          },
+        ],
+      },
+      settings: Type.Object({
+        project: Type.String({
+          description: "Project that owns the recognizer.",
+          title: "Google Cloud project",
+        }),
+        location: Type.Optional(
+          Type.String({
+            description: "Region containing the recognizer.",
+            title: "Location",
+          }),
+        ),
+      }),
+      title: "Google Cloud streaming speech recognition",
+      wiring: {
+        code: "googleSpeechStream({ accessToken: ${env.GOOGLE_SPEECH_ACCESS_TOKEN} ?? '', ...${settings} })",
+        imports: [
+          {
+            from: "@absolutejs/voice-google-speech",
+            names: ["googleSpeechStream"],
+          },
         ],
       },
     }),

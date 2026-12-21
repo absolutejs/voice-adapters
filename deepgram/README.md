@@ -7,10 +7,14 @@ message is a Flux capability.
 
 Deepgram speech-to-text adapter for `@absolutejs/voice`.
 
+## Migrating to 0.1
+
+Use Voice 0.1 with [Billing 0.27 spend admission](https://github.com/absolutejs/billing/blob/main/docs/spend.md). Before opening a remote session require a gateway that enforces a hard maximum. Await close inside the same authorized run and verify the final cost independently.
+
 ## Install
 
 ```bash
-bun add @absolutejs/voice @absolutejs/voice-deepgram
+bun add @absolutejs/billing@0.27.0 @absolutejs/voice@0.1.0 @absolutejs/voice-deepgram@0.1.0
 ```
 
 ## Setup

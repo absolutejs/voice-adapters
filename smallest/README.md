@@ -4,13 +4,17 @@ Smallest AI text-to-speech adapter for `@absolutejs/voice`.
 
 Wraps Smallest AI's `/api/v1/{model}/get_speech` HTTP endpoint behind voice's `TTSAdapter` seam. Lightning + Lightning-v2 models, English + Hindi.
 
+## Migrating to 0.1
+
+Use Voice 0.1 with [Billing 0.27 spend admission](https://github.com/absolutejs/billing/blob/main/docs/spend.md). Before opening a remote session require a gateway that enforces a hard maximum. Await close inside the same authorized run and verify the final cost independently.
+
 ## Install
 
 ```sh
-bun add @absolutejs/voice-smallest
+bun add @absolutejs/billing@0.27.0 @absolutejs/voice@0.1.0 @absolutejs/voice-smallest@0.1.0
 ```
 
-`@absolutejs/voice` is a runtime dependency.
+`@absolutejs/voice` is a required peer.
 
 ## Use
 
