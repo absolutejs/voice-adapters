@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/voice-deepgram",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Deepgram speech-to-text adapter for @absolutejs/voice",
   "repository": {
     "type": "git",
@@ -48,7 +48,7 @@
   },
   "devDependencies": {
     "@absolutejs/changelog": "^0.10.0",
-    "@absolutejs/voice": "0.1.0",
+    "@absolutejs/voice": "0.1.3",
     "@types/bun": "1.3.14",
     "elysia": "2.0.0-rc.0",
     "prettier": "3.9.6",
@@ -126,6 +126,7 @@
     "runtimePeers": {
       "@absolutejs/voice": {
         "artifactImports": [
+          "@absolutejs/voice",
           "@absolutejs/voice/spend"
         ],
         "buildExternals": [
@@ -133,12 +134,12 @@
           "@absolutejs/voice/*"
         ],
         "optional": false,
-        "range": ">=0.1.0 <0.2.0",
-        "tested": "0.1.0"
+        "range": ">=0.1.3 <0.2.0",
+        "tested": "0.1.3"
       }
     }
   },
   "peerDependencies": {
-    "@absolutejs/voice": ">=0.1.0 <0.2.0"
+    "@absolutejs/voice": ">=0.1.3 <0.2.0"
   }
 }

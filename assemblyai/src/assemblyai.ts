@@ -1,3 +1,4 @@
+import { classifyVoiceFailure, markVoiceFailure } from "@absolutejs/voice";
 import type {
   STTAdapter,
   STTAdapterOpenOptions,
@@ -290,8 +291,26 @@ const buildUrl = (
   return url.toString();
 };
 
+/* AssemblyAI's close codes for an account that can't stream: not authorized,
+ * insufficient funds, free tier. They mean the stream will never work until
+ * someone fixes the account, so they are reported as errors, not drops. */
+const ACCOUNT_CLOSES: Readonly<Record<number, "allowance" | "credentials">> = {
+  4001: "credentials",
+  4002: "allowance",
+  4003: "allowance",
+};
+
+const closeFailure = (code: number, reason: string) => {
+  const known = ACCOUNT_CLOSES[code];
+  if (known) return known;
+  const kind = classifyVoiceFailure({ closeCode: code, text: reason });
+
+  return kind === "credentials" || kind === "allowance" ? kind : undefined;
+};
+
 export const assemblyai = (config: AssemblyAISTTOptions): STTAdapter => ({
   kind: "stt",
+  name: "assemblyai",
   open: (options) => {
     const runtimeOptions = options as AssemblyAIAdapterOpenOptions;
     const listeners = createListenerMap();
@@ -332,7 +351,9 @@ export const assemblyai = (config: AssemblyAISTTOptions): STTAdapter => ({
         (rawEvent) => {
           const event = rawEvent as Event & { error?: unknown };
           reject(
-            event.error ?? new Error("AssemblyAI websocket failed to open"),
+            markVoiceFailure(
+              event.error ?? new Error("AssemblyAI websocket failed to open"),
+            ),
           );
         },
         { once: true },
@@ -391,7 +412,7 @@ export const assemblyai = (config: AssemblyAISTTOptions): STTAdapter => ({
         });
       } catch (error) {
         void emit(listeners, "error", {
-          error: new Error(resolveErrorMessage(error)),
+          error: markVoiceFailure(new Error(resolveErrorMessage(error))),
           recoverable: false,
           type: "error",
         });
@@ -401,16 +422,31 @@ export const assemblyai = (config: AssemblyAISTTOptions): STTAdapter => ({
     ws.addEventListener("error", (rawEvent) => {
       const event = rawEvent as Event & { error?: unknown };
       void emit(listeners, "error", {
-        error:
+        error: markVoiceFailure(
           event.error instanceof Error
             ? event.error
             : new Error(resolveErrorMessage(event.error ?? event)),
+        ),
         recoverable: false,
         type: "error",
       });
     });
 
     ws.addEventListener("close", (event) => {
+      const failure = closeFailure(event.code, event.reason);
+      if (failure)
+        void emit(listeners, "error", {
+          error: Object.assign(
+            new Error(
+              `AssemblyAI closed the stream (${String(event.code)})${
+                event.reason ? `: ${event.reason}` : ""
+              }`,
+            ),
+            { voiceFailure: failure },
+          ),
+          recoverable: false,
+          type: "error",
+        });
       void emit(listeners, "close", {
         code: event.code,
         reason: event.reason || undefined,

@@ -5,6 +5,16 @@
 		{
 			"changes": [
 				{
+					"kind": "fixed",
+					"summary": "Names itself `google-speech` and marks its failures with `voiceFailure` (refused key, used-up credit, busy, timeout, down), so `@absolutejs/voice/health` fails speech at once for a refused key or used-up credit and names Google Speech. Streaming calls refused outright (their gRPC status on the response headers) used to close with no error and are now reported. Needs `@absolutejs/voice` 0.1.3 or later."
+				}
+			],
+			"date": "2026-12-21",
+			"version": "0.1.1"
+		},
+		{
+			"changes": [
+				{
 					"kind": "breaking",
 					"migration": {
 						"instruction": "Upgrade the provider packages together. Configure Billing 0.27 with a bounded gateway, consume streams and close sessions inside withSpendRun. Use explicit zero-cost policies only for trusted local or synthetic work.",

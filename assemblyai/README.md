@@ -58,3 +58,9 @@ AssemblyAI references used for this adapter design:
 - https://www.assemblyai.com/docs/speech-to-text/streaming
 - https://www.assemblyai.com/docs/streaming/universal-streaming
 - https://www.assemblyai.com/docs/universal-streaming/turn-detection
+
+## Health
+
+[`@absolutejs/voice/health`](https://www.npmjs.com/package/@absolutejs/voice) judges speech per provider. This adapter names itself `assemblyai` and says what each failure means by setting `voiceFailure` on the errors it raises. A refused key (`credentials`) or used-up credit (`allowance`) fails the speech check at once, naming AssemblyAI; rate limits, timeouts and outages count only when they keep happening. Nothing to configure: it needs `@absolutejs/voice` 0.1.3 or later.
+
+AssemblyAI's account close codes are reported as errors, since a close alone reads as a dropped stream: 4001 (not authorized) is credentials, 4002 (insufficient funds) and 4003 (free tier) are allowance. Socket errors are read too.

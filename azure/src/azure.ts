@@ -1,3 +1,4 @@
+import { markVoiceFailure, voiceHttpError } from "@absolutejs/voice";
 import type {
   AudioFormat,
   TTSAdapter,
@@ -223,6 +224,7 @@ export const azureTTS = (config: AzureTTSOptions): TTSAdapter => {
 
   return {
     kind: "tts",
+    name: "azure",
     open: () => {
       const listeners = createListenerMap();
       const activeControllers = new Set<AbortController>();
@@ -274,11 +276,7 @@ export const azureTTS = (config: AzureTTSOptions): TTSAdapter => {
 
             if (!response.ok || !response.body) {
               const bodyText = await response.text().catch(() => "");
-              throw new Error(
-                `Azure TTS returned ${String(response.status)} ${response.statusText}${
-                  bodyText ? `: ${bodyText.slice(0, 200)}` : ""
-                }`,
-              );
+              throw voiceHttpError("Azure TTS", response, bodyText);
             }
 
             const reader = response.body.getReader();
@@ -299,10 +297,11 @@ export const azureTTS = (config: AzureTTSOptions): TTSAdapter => {
           } catch (error) {
             if ((error as Error).name === "AbortError") return;
             await emit(listeners, "error", {
-              error:
+              error: markVoiceFailure(
                 error instanceof Error
                   ? error
                   : new Error(resolveErrorMessage(error)),
+              ),
               recoverable: false,
               type: "error",
             });

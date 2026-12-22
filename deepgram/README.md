@@ -108,3 +108,9 @@ Deepgram references used for this adapter design:
 - https://developers.deepgram.com/docs/endpointing
 - https://developers.deepgram.com/docs/flux/configuration
 - https://developers.deepgram.com/docs/listening-to-audio-streaming-over-websocket
+
+## Health
+
+[`@absolutejs/voice/health`](https://www.npmjs.com/package/@absolutejs/voice) judges speech per provider. This adapter names itself `deepgram` and says what each failure means by setting `voiceFailure` on the errors it raises. A refused key (`credentials`) or used-up credit (`allowance`) fails the speech check at once, naming Deepgram; rate limits, timeouts and outages count only when they keep happening. Nothing to configure: it needs `@absolutejs/voice` 0.1.3 or later.
+
+Deepgram's own codes are read (INVALID_AUTH and INSUFFICIENT_PERMISSIONS are credentials, ASR_PAYMENT_REQUIRED is allowance), as are the status of a refused upgrade, open timeouts and stream errors.

@@ -18,6 +18,10 @@ import { join } from 'node:path';
 import { format } from 'prettier';
 
 const CHECK_MODE = process.argv.includes('--check');
+/* 0.1.3 is the first voice whose markVoiceFailure reads the status of a
+ * refused WebSocket upgrade; every adapter marks its failures with it. */
+const VOICE_RANGE = '>=0.1.3 <0.2.0';
+const VOICE_TESTED = '0.1.3';
 const mismatches: string[] = [];
 
 type VendorContract = 'voice/realtime' | 'voice/stt' | 'voice/tts';
@@ -1260,11 +1264,11 @@ const syncPackageJson = async ({ dir: vendorDir, implementations }: Vendor) => {
 		},
 		runtimePeers: {
 			'@absolutejs/voice': {
-				artifactImports: ['@absolutejs/voice/spend'],
+				artifactImports: ['@absolutejs/voice', '@absolutejs/voice/spend'],
 				buildExternals: ['@absolutejs/voice', '@absolutejs/voice/*'],
 				optional: false,
-				range: '>=0.1.0 <0.2.0',
-				tested: '0.1.0'
+				range: VOICE_RANGE,
+				tested: VOICE_TESTED
 			}
 		}
 	};
@@ -1280,7 +1284,7 @@ const syncPackageJson = async ({ dir: vendorDir, implementations }: Vendor) => {
 	const devDependencies = pkg.devDependencies ?? {};
 	delete devDependencies['@absolutejs/absolute'];
 	devDependencies['@absolutejs/changelog'] = '^0.10.0';
-	devDependencies['@absolutejs/voice'] = '0.1.0';
+	devDependencies['@absolutejs/voice'] = VOICE_TESTED;
 	devDependencies['@types/bun'] = '1.3.14';
 	devDependencies.elysia = '2.0.0-rc.0';
 	devDependencies.prettier = '3.9.6';
@@ -1291,7 +1295,7 @@ const syncPackageJson = async ({ dir: vendorDir, implementations }: Vendor) => {
 	);
 	pkg.peerDependencies = {
 		...(pkg.peerDependencies ?? {}),
-		'@absolutejs/voice': '>=0.1.0 <0.2.0'
+		'@absolutejs/voice': VOICE_RANGE
 	};
 	if (pkg.repository?.url.startsWith('https://')) {
 		pkg.repository.url = `git+${pkg.repository.url}`;

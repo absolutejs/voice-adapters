@@ -1,3 +1,5 @@
+import { markVoiceFailure } from "@absolutejs/voice";
+import type { VoiceFailureKind } from "@absolutejs/voice";
 import type {
   STTAdapter,
   STTAdapterSession,
@@ -135,6 +137,28 @@ type SpeechmaticsMessage = {
   message: string;
   reason?: string;
   results?: SpeechmaticsResult[];
+  type?: string;
+};
+
+/* Speechmatics' error types that say what went wrong. Its quota_exceeded is
+ * the contract's concurrent-session cap, so it is busy, not used-up credit. */
+const SPEECHMATICS_ERRORS: Readonly<Record<string, VoiceFailureKind>> = {
+  insufficient_funds: "allowance",
+  internal_error: "down",
+  not_allowed: "refused",
+  not_authorised: "credentials",
+  quota_exceeded: "busy",
+  timelimit_exceeded: "allowance",
+};
+
+const speechmaticsFailure = (parsed: SpeechmaticsMessage) => {
+  const error = new Error(
+    parsed.reason ?? parsed.error ?? "Speechmatics error",
+  );
+  const known = parsed.type ? SPEECHMATICS_ERRORS[parsed.type] : undefined;
+  if (known) return Object.assign(error, { voiceFailure: known });
+
+  return markVoiceFailure(error, { text: parsed.type });
 };
 
 const buildTranscriptText = (results: SpeechmaticsResult[]): string => {
@@ -183,6 +207,7 @@ export const speechmatics = (config: SpeechmaticsSTTOptions): STTAdapter => {
 
   return {
     kind: "stt",
+    name: "speechmatics",
     open: async (openOptions) => {
       const listeners = createListenerMap();
       const language = resolveLanguage(openOptions, config);
@@ -215,8 +240,10 @@ export const speechmatics = (config: SpeechmaticsSTTOptions): STTAdapter => {
         const openTimeout = setTimeout(() => {
           if (recognitionStarted) return;
           reject(
-            new Error(
-              `Speechmatics websocket open timeout after ${String(connectTimeoutMs)}ms`,
+            markVoiceFailure(
+              new Error(
+                `Speechmatics websocket open timeout after ${String(connectTimeoutMs)}ms`,
+              ),
             ),
           );
           try {
@@ -259,9 +286,7 @@ export const speechmatics = (config: SpeechmaticsSTTOptions): STTAdapter => {
             return;
           }
           if (parsed.message === "Error") {
-            const failure = new Error(
-              parsed.reason ?? parsed.error ?? "Speechmatics error",
-            );
+            const failure = speechmaticsFailure(parsed);
             if (!recognitionStarted) {
               clearTimeout(openTimeout);
               reject(failure);
@@ -319,10 +344,19 @@ export const speechmatics = (config: SpeechmaticsSTTOptions): STTAdapter => {
           }
         });
 
-        socket.addEventListener("error", () => {
+        socket.addEventListener("error", (event) => {
           clearTimeout(openTimeout);
           if (!recognitionStarted) {
-            reject(new Error("Speechmatics websocket failed to open."));
+            const detail = Reflect.get(event, "message");
+            reject(
+              markVoiceFailure(
+                new Error(
+                  `Speechmatics websocket failed to open.${
+                    typeof detail === "string" && detail ? ` ${detail}` : ""
+                  }`,
+                ),
+              ),
+            );
           }
         });
 
@@ -332,8 +366,13 @@ export const speechmatics = (config: SpeechmaticsSTTOptions): STTAdapter => {
           closed = true;
           if (!recognitionStarted) {
             reject(
-              new Error(
-                `Speechmatics websocket closed before RecognitionStarted (${String(event.code)}).`,
+              markVoiceFailure(
+                new Error(
+                  `Speechmatics websocket closed before RecognitionStarted (${String(event.code)}).${
+                    event.reason ? ` ${event.reason}` : ""
+                  }`,
+                ),
+                { closeCode: event.code, text: event.reason },
               ),
             );
           }

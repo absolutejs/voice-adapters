@@ -1,3 +1,4 @@
+import { markVoiceFailure } from "@absolutejs/voice";
 import type {
   STTAdapter,
   STTAdapterOpenOptions,
@@ -329,6 +330,24 @@ const formatErrorMessage = (details: DeepgramErrorDetails): string => {
   }
 
   return `${details.message} (${parts.join(", ")})`;
+};
+
+/* Deepgram's own error codes for an account that can't transcribe. Anything
+ * else is read from the status and words by markVoiceFailure. */
+const DEEPGRAM_ACCOUNT_CODES: Readonly<
+  Record<string, "allowance" | "credentials">
+> = {
+  ASR_PAYMENT_REQUIRED: "allowance",
+  INSUFFICIENT_PERMISSIONS: "credentials",
+  INVALID_AUTH: "credentials",
+  PAYMENT_REQUIRED: "allowance",
+};
+
+const deepgramFailure = (error: Error, code?: string) => {
+  const known = code ? DEEPGRAM_ACCOUNT_CODES[code.toUpperCase()] : undefined;
+  if (known) return Object.assign(error, { voiceFailure: known });
+
+  return markVoiceFailure(error, { text: code });
 };
 
 const resolveCloseReason = (
@@ -726,13 +745,17 @@ const createTransport = async (
 
 const resolveOpenFailure = (error: unknown, url: string, timeoutMs: number) => {
   const details = resolveErrorDetails(error);
-  return new Error(
-    `${formatErrorMessage(details)} (url=${url}, timeoutMs=${timeoutMs})`,
+  return deepgramFailure(
+    new Error(
+      `${formatErrorMessage(details)} (url=${url}, timeoutMs=${timeoutMs})`,
+    ),
+    details.code,
   );
 };
 
 export const deepgram = (config: DeepgramSTTOptions): STTAdapter => ({
   kind: "stt",
+  name: "deepgram",
   open: async (options) => {
     const runtimeOptions = options as DeepgramAdapterOpenOptions;
     const emitsNativeEndOfTurn = String(config.model).startsWith("flux");
@@ -984,7 +1007,10 @@ export const deepgram = (config: DeepgramSTTOptions): STTAdapter => ({
           const details = resolveErrorDetails(payload);
           void emit(listeners, "error", {
             code: details.code,
-            error: new Error(formatErrorMessage(details)),
+            error: deepgramFailure(
+              new Error(formatErrorMessage(details)),
+              details.code,
+            ),
             recoverable: false,
             type: "error",
           });
@@ -1041,7 +1067,10 @@ export const deepgram = (config: DeepgramSTTOptions): STTAdapter => ({
         const details = resolveErrorDetails(error);
         void emit(listeners, "error", {
           code: details.code,
-          error: new Error(formatErrorMessage(details)),
+          error: deepgramFailure(
+            new Error(formatErrorMessage(details)),
+            details.code,
+          ),
           recoverable: false,
           type: "error",
         });
@@ -1053,10 +1082,12 @@ export const deepgram = (config: DeepgramSTTOptions): STTAdapter => ({
       const details = resolveErrorDetails(event.error ?? event);
       void emit(listeners, "error", {
         code: details.code,
-        error:
+        error: deepgramFailure(
           event.error instanceof Error
             ? event.error
             : new Error(formatErrorMessage(details)),
+          details.code,
+        ),
         recoverable: false,
         type: "error",
       });

@@ -64,3 +64,9 @@ speechmatics({ region: "eu2", jwt: shortLivedJwt, language: "en" });
 - Average per-token confidence is lifted onto the transcript.
 - `session.close(reason)` sends `EndOfStream` with the last `seq_no` and then closes the socket cleanly.
 - Supported encodings on `STTAdapterOpenOptions.format.encoding`: `pcm_s16le`, `pcm_f32le`, `mulaw` / `pcm_mulaw`.
+
+## Health
+
+[`@absolutejs/voice/health`](https://www.npmjs.com/package/@absolutejs/voice) judges speech per provider. This adapter names itself `speechmatics` and says what each failure means by setting `voiceFailure` on the errors it raises. A refused key (`credentials`) or used-up credit (`allowance`) fails the speech check at once, naming Speechmatics; rate limits, timeouts and outages count only when they keep happening. Nothing to configure: it needs `@absolutejs/voice` 0.1.3 or later.
+
+Speechmatics' error types are read: not_authorised is credentials, insufficient_funds and timelimit_exceeded are allowance, quota_exceeded (the contract's concurrent-session cap) is busy, internal_error is down. A close before recognition starts reads its code and reason.

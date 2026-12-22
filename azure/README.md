@@ -130,3 +130,9 @@ The STT adapter speaks Azure's WebSocket Unified Speech Protocol directly (no Mi
 - **Custom voices / endpoint id** — once a paying customer asks.
 - **Speaker recognition / pronunciation assessment** — out of scope for the voice-agent path; covered better by direct Azure SDK use.
 - **Translation Speech** — could be added if multilingual voice agents need on-the-fly translation as part of the pipeline.
+
+## Health
+
+[`@absolutejs/voice/health`](https://www.npmjs.com/package/@absolutejs/voice) judges speech per provider. This adapter names itself `azure` and says what each failure means by setting `voiceFailure` on the errors it raises. A refused key (`credentials`) or used-up credit (`allowance`) fails the speech check at once, naming Azure; rate limits, timeouts and outages count only when they keep happening. Nothing to configure: it needs `@absolutejs/voice` 0.1.3 or later.
+
+Speech output reads the HTTP status and the response body: 401 or 403 is credentials, 402 or a body that says the credit or quota is used up is allowance, 429 is busy, a 5xx or an unreachable provider is down. Recognition reads the status of a refused upgrade, and a close whose reason says the key was refused or the quota used up is reported as an error.

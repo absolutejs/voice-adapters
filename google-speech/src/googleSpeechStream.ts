@@ -1,3 +1,5 @@
+import { markVoiceFailure } from "@absolutejs/voice";
+import type { VoiceFailureKind } from "@absolutejs/voice";
 import {
   encodeFrame,
   parseFrames,
@@ -144,6 +146,8 @@ export type GoogleSpeechStreamOptions = {
   transport?: GoogleSpeechStreamTransportFactory;
 };
 
+const HTTP_OK = 200;
+
 const defaultTransportFactory = async ({
   authority,
   headers,
@@ -160,6 +164,20 @@ const defaultTransportFactory = async ({
   const endHandlers = new Set<(trailers: Record<string, string>) => void>();
   const errorHandlers = new Set<(error: Error) => void>();
   let trailers: Record<string, string> = {};
+  // A call refused outright (a bad token, a disabled API) is "trailers-only":
+  // its grpc-status rides on the response headers, and an HTTP-level refusal
+  // has no grpc-status at all, only its :status.
+  stream.on("response", (headers) => {
+    for (const [key, value] of Object.entries(headers ?? {})) {
+      if (typeof value === "string" && key.toLowerCase().startsWith("grpc-")) {
+        trailers[key.toLowerCase()] = value;
+      }
+    }
+    const httpStatus = headers[":status"];
+    if (typeof httpStatus === "number" && httpStatus !== HTTP_OK) {
+      trailers["http-status"] = String(httpStatus);
+    }
+  });
   stream.on("trailers", (headers) => {
     for (const [key, value] of Object.entries(headers ?? {})) {
       if (typeof value === "string") {
@@ -216,6 +234,33 @@ const defaultTransportFactory = async ({
   };
 };
 
+/* gRPC status codes, as Google sends them in trailers. A refused permission
+ * that names billing is used-up allowance, not a bad key. */
+const GRPC_FAILURES: Readonly<Record<number, VoiceFailureKind>> = {
+  1: "error",
+  3: "refused",
+  4: "timeout",
+  7: "credentials",
+  8: "busy",
+  13: "down",
+  14: "down",
+  16: "credentials",
+};
+const GRPC_PERMISSION_DENIED = 7;
+
+const grpcFailure = (status: string, message?: string) => {
+  const code = Number(status);
+  const error = new Error(
+    `Google Speech gRPC status ${status}${message ? `: ${message}` : ""}`,
+  );
+  const billing =
+    code === GRPC_PERMISSION_DENIED && /billing/iu.test(message ?? "");
+  const known = billing ? "allowance" : GRPC_FAILURES[code];
+  if (known) return Object.assign(error, { voiceFailure: known });
+
+  return markVoiceFailure(error, { text: message });
+};
+
 export const googleSpeechStream = (
   config: GoogleSpeechStreamOptions,
 ): STTAdapter => {
@@ -232,6 +277,7 @@ export const googleSpeechStream = (
 
   return {
     kind: "stt",
+    name: "google-speech",
     open: async (openOptions) => {
       const listeners = createListenerMap();
       const encoding = resolveEncoding(openOptions.format);
@@ -286,11 +332,20 @@ export const googleSpeechStream = (
         const status = trailers["grpc-status"] ?? "0";
         const code = Number(status);
         const message = trailers["grpc-message"];
+        const httpStatus = trailers["http-status"];
         if (Number.isFinite(code) && code !== 0) {
           void emit(listeners, "error", {
             code: status,
-            error: new Error(
-              `Google Speech gRPC status ${status}${message ? `: ${message}` : ""}`,
+            error: grpcFailure(status, message),
+            recoverable: false,
+            type: "error",
+          });
+        } else if (httpStatus && trailers["grpc-status"] === undefined) {
+          void emit(listeners, "error", {
+            code: httpStatus,
+            error: markVoiceFailure(
+              new Error(`Google Speech returned HTTP ${httpStatus}`),
+              { status: Number(httpStatus) },
             ),
             recoverable: false,
             type: "error",
@@ -306,7 +361,7 @@ export const googleSpeechStream = (
       const unbindError = transport.onError((error) => {
         if (closed) return;
         void emit(listeners, "error", {
-          error,
+          error: markVoiceFailure(error),
           recoverable: false,
           type: "error",
         });
@@ -320,9 +375,7 @@ export const googleSpeechStream = (
           if (Number.isFinite(code) && code !== 0) {
             await emit(listeners, "error", {
               code: status,
-              error: new Error(
-                `Google Speech gRPC status ${status}${trailers["grpc-message"] ? `: ${trailers["grpc-message"]}` : ""}`,
-              ),
+              error: grpcFailure(status, trailers["grpc-message"]),
               recoverable: false,
               type: "error",
             });

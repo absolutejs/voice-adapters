@@ -1,3 +1,5 @@
+import { markVoiceFailure, voiceHttpError } from "@absolutejs/voice";
+import type { VoiceFailureFacts, VoiceFailureKind } from "@absolutejs/voice";
 import type {
   AudioFormat,
   TTSAdapter,
@@ -263,8 +265,30 @@ const buildRequestPayload = (config: ElevenLabsTTSOptions, text: string) =>
     voice_settings: resolveVoiceSettings(config),
   });
 
+/* ElevenLabs' own status words, sent on the socket and in HTTP bodies. Its
+ * HTTP API answers a used-up quota with 401, so the words decide. */
+const ELEVENLABS_STATUSES: ReadonlyArray<[string, VoiceFailureKind]> = [
+  ["quota_exceeded", "allowance"],
+  ["payment_required", "allowance"],
+  ["invalid_api_key", "credentials"],
+  ["missing_permissions", "credentials"],
+  ["too_many_concurrent_requests", "busy"],
+  ["system_busy", "busy"],
+  ["rate_limit_exceeded", "busy"],
+];
+
+const elevenLabsFailure = (error: Error, facts: VoiceFailureFacts = {}) => {
+  if (Reflect.get(error, "voiceFailure") !== undefined) return error;
+  const words = `${facts.text ?? ""} ${error.message}`.toLowerCase();
+  const known = ELEVENLABS_STATUSES.find(([status]) => words.includes(status));
+  if (known) return Object.assign(error, { voiceFailure: known[1] });
+
+  return markVoiceFailure(error, facts);
+};
+
 export const elevenlabs = (config: ElevenLabsTTSOptions): TTSAdapter => ({
   kind: "tts",
+  name: "elevenlabs",
   open: () => {
     const listeners = createListenerMap();
     const outputFormat = config.outputFormat ?? "pcm_16000";
@@ -335,7 +359,7 @@ export const elevenlabs = (config: ElevenLabsTTSOptions): TTSAdapter => ({
           clearTimeout(timeoutTimer);
         }
         pendingGeneration = null;
-        reject(error);
+        reject(elevenLabsFailure(error));
       };
 
       const resolvePendingGeneration = () => {
@@ -411,10 +435,11 @@ export const elevenlabs = (config: ElevenLabsTTSOptions): TTSAdapter => ({
             sendSocketMessage({ text: " " });
           } catch (error) {
             void emit(listeners, "error", {
-              error:
+              error: elevenLabsFailure(
                 error instanceof Error
                   ? error
                   : new Error(resolveErrorMessage(error)),
+              ),
               recoverable: false,
               type: "error",
             });
@@ -474,7 +499,9 @@ export const elevenlabs = (config: ElevenLabsTTSOptions): TTSAdapter => ({
             }
 
             if (message.error) {
-              const failure = new Error(resolveErrorMessage(message.error));
+              const failure = elevenLabsFailure(
+                new Error(resolveErrorMessage(message.error)),
+              );
               rejectPendingGeneration(failure);
               await emit(listeners, "error", {
                 error: failure,
@@ -502,8 +529,15 @@ export const elevenlabs = (config: ElevenLabsTTSOptions): TTSAdapter => ({
         })();
       });
 
-      ws.addEventListener("error", () => {
-        const failure = new Error("ElevenLabs WebSocket transport failed.");
+      ws.addEventListener("error", (event) => {
+        const detail = Reflect.get(event, "message");
+        const failure = elevenLabsFailure(
+          new Error(
+            `ElevenLabs WebSocket transport failed.${
+              typeof detail === "string" && detail ? ` ${detail}` : ""
+            }`,
+          ),
+        );
         rejectReady(failure);
         rejectPendingGeneration(failure);
         void emit(listeners, "error", {
@@ -520,11 +554,14 @@ export const elevenlabs = (config: ElevenLabsTTSOptions): TTSAdapter => ({
         }
 
         const reason = event.reason?.trim() || undefined;
-        const failure = reason
-          ? new Error(reason)
-          : new Error(
-              "ElevenLabs WebSocket closed before generation finished.",
-            );
+        const failure = elevenLabsFailure(
+          reason
+            ? new Error(reason)
+            : new Error(
+                "ElevenLabs WebSocket closed before generation finished.",
+              ),
+          { closeCode: event.code, text: reason },
+        );
         rejectReady(failure);
         rejectPendingGeneration(failure);
         void emit(listeners, "close", {
@@ -608,8 +645,10 @@ export const elevenlabs = (config: ElevenLabsTTSOptions): TTSAdapter => ({
                   resolve,
                   timeoutTimer: setTimeout(() => {
                     rejectPendingGeneration(
-                      new Error(
-                        "ElevenLabs WebSocket generation timed out before completion.",
+                      markVoiceFailure(
+                        new Error(
+                          "ElevenLabs WebSocket generation timed out before completion.",
+                        ),
                       ),
                     );
                   }, generationTimeoutMs),
@@ -697,11 +736,7 @@ export const elevenlabs = (config: ElevenLabsTTSOptions): TTSAdapter => ({
 
           if (!response.ok || !response.body) {
             const bodyText = await response.text().catch(() => "");
-            throw new Error(
-              `ElevenLabs returned ${response.status} ${response.statusText}${
-                bodyText ? `: ${bodyText.slice(0, 500)}` : ""
-              }`,
-            );
+            throw voiceHttpError("ElevenLabs", response, bodyText);
           }
 
           const reader = response.body.getReader();
@@ -758,10 +793,11 @@ export const elevenlabs = (config: ElevenLabsTTSOptions): TTSAdapter => ({
           }
 
           await emit(listeners, "error", {
-            error:
+            error: elevenLabsFailure(
               error instanceof Error
                 ? error
                 : new Error(resolveErrorMessage(error)),
+            ),
             recoverable: false,
             type: "error",
           });

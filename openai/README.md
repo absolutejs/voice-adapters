@@ -83,3 +83,9 @@ OpenAI references used for this adapter design:
 ### Migration to 0.2
 
 Input transcription defaults to gpt-transcribe over WebSocket for committed turns. Set inputTranscriptionModel to null to disable it. Legacy input transcription IDs are rejected before opening the socket. Continue using the bounded Voice session policy and account for all transcription charges. This session does not use the separate buffered turn gateway. See [Realtime transcription](https://developers.openai.com/api/docs/guides/realtime-transcription).
+
+## Health
+
+[`@absolutejs/voice/health`](https://www.npmjs.com/package/@absolutejs/voice) judges speech per provider. This adapter names itself `openai` and says what each failure means by setting `voiceFailure` on the errors it raises. A refused key (`credentials`) or used-up credit (`allowance`) fails the speech check at once, naming OpenAI; rate limits, timeouts and outages count only when they keep happening. Nothing to configure: it needs `@absolutejs/voice` 0.1.3 or later.
+
+OpenAI's error codes are read (invalid_api_key is credentials, insufficient_quota allowance, rate_limit_exceeded busy), as are the status of a refused upgrade and a session that closes or times out before it is ready.

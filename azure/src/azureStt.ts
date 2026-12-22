@@ -1,3 +1,4 @@
+import { classifyVoiceFailure, markVoiceFailure } from "@absolutejs/voice";
 import { randomUUID } from "node:crypto";
 import type {
   STTAdapter,
@@ -192,6 +193,7 @@ export const azureSTT = (config: AzureSTTOptions): STTAdapter => {
 
   return {
     kind: "stt",
+    name: "azure",
     open: async (openOptions) => {
       const listeners = createListenerMap();
       const resolveLanguage = (): string => {
@@ -278,8 +280,10 @@ export const azureSTT = (config: AzureSTTOptions): STTAdapter => {
         const openTimeout = setTimeout(() => {
           if (opened) return;
           reject(
-            new Error(
-              `Azure STT websocket open timeout after ${String(connectTimeoutMs)}ms`,
+            markVoiceFailure(
+              new Error(
+                `Azure STT websocket open timeout after ${String(connectTimeoutMs)}ms`,
+              ),
             ),
           );
           try {
@@ -313,10 +317,20 @@ export const azureSTT = (config: AzureSTTOptions): STTAdapter => {
 
         socket.addEventListener(
           "error",
-          () => {
+          (event) => {
             clearTimeout(openTimeout);
             if (!opened) {
-              reject(new Error("Azure STT websocket failed to open."));
+              // The message carries the status of a refused upgrade.
+              const detail = Reflect.get(event, "message");
+              reject(
+                markVoiceFailure(
+                  new Error(
+                    `Azure STT websocket failed to open.${
+                      typeof detail === "string" && detail ? ` ${detail}` : ""
+                    }`,
+                  ),
+                ),
+              );
             }
           },
           { once: true },
@@ -400,6 +414,21 @@ export const azureSTT = (config: AzureSTTOptions): STTAdapter => {
       socket.addEventListener("close", (event) => {
         if (closed) return;
         closed = true;
+        // Azure ends a session for a refused key or used-up quota by closing
+        // with the reason in words; a close alone reads as a drop, so say it.
+        const failure = classifyVoiceFailure({
+          closeCode: event.code,
+          text: event.reason,
+        });
+        if (failure === "credentials" || failure === "allowance")
+          void emit(listeners, "error", {
+            error: Object.assign(
+              new Error(`Azure STT closed the session: ${event.reason}`),
+              { voiceFailure: failure },
+            ),
+            recoverable: false,
+            type: "error",
+          });
         void emit(listeners, "close", {
           code: event.code,
           reason: event.reason || undefined,
@@ -411,7 +440,9 @@ export const azureSTT = (config: AzureSTTOptions): STTAdapter => {
       socket.addEventListener("error", () => {
         if (!opened) return; // openPromise already handles pre-open errors
         void emit(listeners, "error", {
-          error: new Error("Azure STT websocket transport failed."),
+          error: markVoiceFailure(
+            new Error("Azure STT websocket transport failed."),
+          ),
           recoverable: false,
           type: "error",
         });

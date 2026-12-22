@@ -73,3 +73,9 @@ cartesia({
 - Only the `raw` container is supported because the voice runtime needs framed PCM/μ-law/α-law to feed transports. If you need `mp3` or `wav` for offline files, use the Cartesia SDK directly.
 - The adapter aborts the in-flight HTTP request on `session.close(reason)` and refuses further `send()` calls. No reconnect/keep-alive is needed for HTTP transports.
 - Whitespace-only `send()` is a no-op (no network call, matching the ElevenLabs adapter).
+
+## Health
+
+[`@absolutejs/voice/health`](https://www.npmjs.com/package/@absolutejs/voice) judges speech per provider. This adapter names itself `cartesia` and says what each failure means by setting `voiceFailure` on the errors it raises. A refused key (`credentials`) or used-up credit (`allowance`) fails the speech check at once, naming Cartesia; rate limits, timeouts and outages count only when they keep happening. Nothing to configure: it needs `@absolutejs/voice` 0.1.3 or later.
+
+Read from the HTTP status and the response body: 401 or 403 is credentials, 402 or a body that says the credit or quota is used up is allowance, 429 is busy, a 5xx or an unreachable provider is down.
