@@ -103,10 +103,7 @@ test("openai requires admission", async () => {
 });
 test("openaiWhisper requires admission", async () => {
   const { openaiWhisper } = await import("../openai-whisper/src/index");
-  const adapter = openaiWhisper(config);
-  await expect(
-    Promise.resolve().then(() => adapter.open({} as never)),
-  ).rejects.toThrow(/policy/);
+  expect(()=>openaiWhisper(config as never)).toThrow(/gateway/i);
 });
 test("playht requires admission", async () => {
   const { playht } = await import("../playht/src/index");

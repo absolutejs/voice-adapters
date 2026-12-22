@@ -11,20 +11,6 @@ type ListenerMap = {
   >;
 };
 
-const DEFAULT_BASE_URL = "https://api.openai.com";
-const DEFAULT_ENDPOINT_PATH = "/v1/audio/transcriptions";
-const DEFAULT_MODEL: OpenAIWhisperSTTOptions["model"] = "whisper-1";
-const DEFAULT_MAX_BUFFERED_BYTES = 20 * 1024 * 1024; // ~20 MB
-
-// Opportunistic HTTP/2 multiplexing for outbound HTTPS calls (Bun 1.3.14+).
-type H2Init = RequestInit & { protocol?: "http2" };
-const isHttpsUrl = (url: string | URL) =>
-  typeof url === "string"
-    ? url.startsWith("https://")
-    : url.protocol === "https:";
-const h2IfHttps = (url: string | URL): H2Init =>
-  isHttpsUrl(url) ? { protocol: "http2" } : {};
-
 const createListenerMap = (): ListenerMap => ({
   close: new Set(),
   endOfTurn: new Set(),
@@ -63,236 +49,151 @@ const concatBuffers = (buffers: readonly Uint8Array[]): Uint8Array => {
   return out;
 };
 
-const resolveBitsPerSample = (encoding: string | undefined): number => {
-  if (encoding === "pcm_s16le") return 16;
-  if (encoding === "mulaw" || encoding === "pcm_mulaw") return 8;
-  if (encoding === "alaw" || encoding === "pcm_alaw") return 8;
-  if (encoding === "pcm_s8") return 8;
-  return 16;
+import { delegateVoice } from "@absolutejs/voice/spend";
+export type OpenAIWhisperSession = STTAdapterSession & {
+  flush: () => Promise<void>;
 };
-
-const buildWavBuffer = (
-  pcm: Uint8Array,
-  sampleRate: number,
-  channels: number,
-  bitsPerSample: number,
-): Uint8Array => {
-  const header = new ArrayBuffer(44);
-  const view = new DataView(header);
-  const writeAscii = (offset: number, text: string) => {
-    for (let i = 0; i < text.length; i += 1) {
-      view.setUint8(offset + i, text.charCodeAt(i));
-    }
-  };
-  const byteRate = (sampleRate * channels * bitsPerSample) / 8;
-  const blockAlign = (channels * bitsPerSample) / 8;
-  writeAscii(0, "RIFF");
-  view.setUint32(4, 36 + pcm.byteLength, true);
-  writeAscii(8, "WAVE");
-  writeAscii(12, "fmt ");
-  view.setUint32(16, 16, true);
-  view.setUint16(20, 1, true); // PCM
-  view.setUint16(22, channels, true);
-  view.setUint32(24, sampleRate, true);
-  view.setUint32(28, byteRate, true);
-  view.setUint16(32, blockAlign, true);
-  view.setUint16(34, bitsPerSample, true);
-  writeAscii(36, "data");
-  view.setUint32(40, pcm.byteLength, true);
-  const out = new Uint8Array(44 + pcm.byteLength);
-  out.set(new Uint8Array(header), 0);
-  out.set(pcm, 44);
-  return out;
-};
-
-const resolveErrorMessage = (error: unknown): string => {
-  if (typeof error === "string" && error.trim()) return error;
-  if (error instanceof Error && error.message.trim()) return error.message;
-  return "OpenAI Whisper request failed";
-};
-
-const resolveLanguage = (
-  openOptions: { languageStrategy?: unknown },
-  config: OpenAIWhisperSTTOptions,
-): string | undefined => {
-  const strategy = openOptions.languageStrategy as
-    | {
-        allowedLanguages?: string[];
-        mode: "allow-switching" | "auto-detect" | "fixed";
-        primaryLanguage?: string;
-        secondaryLanguages?: string[];
-      }
-    | undefined;
-  if (strategy?.mode === "fixed" && strategy.primaryLanguage) {
-    return strategy.primaryLanguage;
-  }
-  if (strategy?.mode === "allow-switching" && strategy.primaryLanguage) {
-    return strategy.primaryLanguage;
-  }
-  if (strategy?.mode === "auto-detect") return undefined;
-  return config.language;
-};
-
-const buildEndpointUrl = (config: OpenAIWhisperSTTOptions): URL => {
-  const base = (config.baseUrl ?? DEFAULT_BASE_URL).replace(/\/$/, "");
-  return new URL(`${base}${DEFAULT_ENDPOINT_PATH}`);
-};
-
-export const openaiWhisper = (config: OpenAIWhisperSTTOptions): STTAdapter => {
-  if (!config.apiKey) {
-    throw new Error("@absolutejs/voice-openai-whisper requires an apiKey.");
-  }
-  const fetchImpl = config.fetch ?? globalThis.fetch;
-  const maxBufferedBytes =
-    config.maxBufferedBytes ?? DEFAULT_MAX_BUFFERED_BYTES;
-  const flushOnClose = config.flushOnClose ?? true;
-
-  return {
-    kind: "stt",
-    open: (openOptions) => {
+export function openaiWhisper<G extends { turnId?: string; sha256: string }>(
+  config: OpenAIWhisperSTTOptions<G>,
+) {
+  const {
+    gateway,
+    authorize,
+    maxBufferedBytes = 1920000,
+    flushOnClose = true,
+  } = config;
+  if (
+    gateway?.mode !== "turn" ||
+    typeof gateway.transcribe !== "function" ||
+    typeof authorize !== "function"
+  )
+    throw Error("A turn gateway and authorize callback are required");
+  if (
+    !Number.isSafeInteger(maxBufferedBytes) ||
+    maxBufferedBytes < 2 ||
+    maxBufferedBytes > 1920000 ||
+    typeof flushOnClose !== "boolean"
+  )
+    throw Error("Invalid turn settings");
+  return delegateVoice({
+    kind: "stt" as const,
+    open: (
+      options: Parameters<STTAdapter["open"]>[0],
+    ): OpenAIWhisperSession => {
+      const { sessionId, format } = options;
+      if (
+        typeof sessionId !== "string" ||
+        !sessionId.trim() ||
+        format.container !== "raw" ||
+        format.encoding !== "pcm_s16le" ||
+        format.channels !== 1 ||
+        format.sampleRateHz !== 16000
+      )
+        throw Error("Provide a stable session ID and raw mono 16 kHz PCM16");
       const listeners = createListenerMap();
-      const sampleRateHz = openOptions.format.sampleRateHz ?? 16_000;
-      const channels = openOptions.format.channels ?? 1;
-      const bitsPerSample = resolveBitsPerSample(openOptions.format.encoding);
-      const language = resolveLanguage(openOptions, config);
-      const model = config.model ?? DEFAULT_MODEL;
-
       const buffers: Uint8Array[] = [];
-      let bufferedBytes = 0;
-      let closed = false;
-      let flushSeq = 0;
-
-      const flush = async () => {
-        if (buffers.length === 0) return;
-        const pcm = concatBuffers(buffers);
+      let size = 0,
+        ordinal = 0,
+        failed = false,
+        closed = false;
+      let active: Promise<void> | undefined, closing: Promise<void> | undefined;
+      function flush(): Promise<void> {
+        if (failed) return Promise.reject(Error("Turn requires review"));
+        if (active) return active;
+        if (!size) return Promise.resolve();
+        const data = concatBuffers(buffers);
         buffers.length = 0;
-        bufferedBytes = 0;
-        const wav = buildWavBuffer(pcm, sampleRateHz, channels, bitsPerSample);
-        const file = new File(
-          [wav as unknown as BlobPart],
-          `flush-${String(flushSeq)}.wav`,
-          { type: "audio/wav" },
-        );
-        flushSeq += 1;
-        const form = new FormData();
-        form.set("file", file);
-        form.set("model", model);
-        if (language) form.set("language", language);
-        if (config.prompt) form.set("prompt", config.prompt);
-        if (config.responseFormat) {
-          form.set("response_format", config.responseFormat);
-        }
-        if (typeof config.temperature === "number") {
-          form.set("temperature", String(config.temperature));
-        }
-        const target = buildEndpointUrl(config);
-        const headers: Record<string, string> = {
-          Authorization: `Bearer ${config.apiKey}`,
-        };
-        if (config.organization) {
-          headers["OpenAI-Organization"] = config.organization;
-        }
-        try {
-          const response = await fetchImpl(target, {
-            ...h2IfHttps(target),
-            body: form as unknown as BodyInit,
-            headers,
-            method: "POST",
-          });
-          if (!response.ok) {
-            const bodyText = await response.text().catch(() => "");
-            throw new Error(
-              `OpenAI Whisper returned ${String(response.status)} ${response.statusText}${
-                bodyText ? `: ${bodyText.slice(0, 200)}` : ""
-              }`,
-            );
-          }
-          const responseFormat = config.responseFormat ?? "json";
-          let text = "";
-          if (responseFormat === "text") {
-            text = (await response.text()).trim();
-          } else {
-            const body = (await response.json()) as {
-              text?: string;
-            };
-            text = (body.text ?? "").trim();
-          }
-          if (text) {
+        size = 0;
+        ordinal++;
+        const turnId = new Bun.CryptoHasher("sha256")
+          .update(JSON.stringify([sessionId, ordinal]))
+          .digest("hex");
+        const sha256 = new Bun.CryptoHasher("sha256")
+          .update(data)
+          .digest("hex");
+        active = Promise.resolve()
+          .then(async () => {
+            if (data.length % 2) throw Error();
+            const grant = await authorize({
+              sessionId,
+              ordinal,
+              sha256,
+              turnId,
+              samples: data.length / 2,
+            });
+            if (grant.turnId !== turnId || grant.sha256 !== sha256)
+              throw Error();
+            const { text } = await gateway.transcribe(grant, { turnId, data });
+            if (typeof text !== "string" || !text.trim()) throw Error();
             await emit(listeners, "final", {
               receivedAt: Date.now(),
               transcript: {
-                id: `openai-whisper:final:${String(flushSeq)}`,
+                id: "openai-whisper:" + turnId,
                 isFinal: true,
-                language,
                 text,
                 vendor: "openai-whisper",
               },
               type: "final",
             });
-          }
-          await emit(listeners, "endOfTurn", {
-            reason: "vendor",
-            receivedAt: Date.now(),
-            type: "endOfTurn",
+            await emit(listeners, "endOfTurn", {
+              reason: "vendor",
+              receivedAt: Date.now(),
+              type: "endOfTurn",
+            });
+          })
+          .catch(async () => {
+            failed = true;
+            const error = Error("Turn requires review");
+            await emit(listeners, "error", {
+              error,
+              recoverable: false,
+              type: "error",
+            }).catch(() => {});
+            throw error;
+          })
+          .finally(() => {
+            active = undefined;
           });
-        } catch (error) {
-          await emit(listeners, "error", {
-            error:
-              error instanceof Error
-                ? error
-                : new Error(resolveErrorMessage(error)),
-            recoverable: false,
-            type: "error",
-          });
-        }
-      };
-
-      const session: STTAdapterSession & {
-        flush: () => Promise<void>;
-      } = {
-        close: async (reason?: string) => {
-          if (closed) return;
-          closed = true;
-          if (flushOnClose) {
-            try {
-              await flush();
-            } catch {}
-          }
-          await emit(listeners, "close", {
-            reason,
-            recoverable: false,
-            type: "close",
-          });
-        },
-        flush,
-        on: (event, handler) => {
+        return active;
+      }
+      return {
+        on(event, handler) {
           listeners[event].add(handler as never);
           return () => {
             listeners[event].delete(handler as never);
           };
         },
-        send: async (audio) => {
-          if (closed) return;
+        async send(audio) {
+          if (active || failed || closed) throw Error("Turn unavailable");
           const bytes = toUint8Array(audio);
-          if (bytes.byteLength === 0) return;
-          if (bufferedBytes + bytes.byteLength > maxBufferedBytes) {
-            throw new Error(
-              `@absolutejs/voice-openai-whisper buffer overflow: maxBufferedBytes=${String(maxBufferedBytes)}. Call session.flush() between turns.`,
-            );
+          if (bytes.length + size > maxBufferedBytes)
+            throw Error("Turn buffer overflow");
+          if (bytes.length) {
+            buffers.push(new Uint8Array(bytes));
+            size += bytes.length;
           }
-          buffers.push(bytes);
-          bufferedBytes += bytes.byteLength;
+        },
+        flush,
+        close(reason) {
+          if (closing) return closing;
+          closed = true;
+          closing = Promise.resolve().then(async () => {
+            try {
+              if (active) await active;
+              else if (flushOnClose) await flush();
+            } finally {
+              buffers.length = 0;
+              size = 0;
+              await emit(listeners, "close", {
+                reason,
+                recoverable: false,
+                type: "close",
+              });
+            }
+          });
+          return closing;
         },
       };
-
-      return session;
     },
-  };
-};
-
-export type OpenAIWhisperSession =
-  ReturnType<ReturnType<typeof openaiWhisper>["open"]> extends Promise<infer S>
-    ? S & { flush: () => Promise<void> }
-    : ReturnType<ReturnType<typeof openaiWhisper>["open"]> & {
-        flush: () => Promise<void>;
-      };
+  });
+}

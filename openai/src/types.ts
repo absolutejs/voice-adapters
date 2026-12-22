@@ -27,8 +27,7 @@ export type OpenAICustomVoice = {
 export type OpenAIRealtimeVoice =
   OpenAIBuiltInVoice | OpenAICustomVoice | (string & {});
 
-export type OpenAIInputTranscriptionModel =
-  "whisper-1" | "gpt-4o-mini-transcribe" | "gpt-4o-transcribe" | (string & {});
+export type OpenAIInputTranscriptionModel = "gpt-transcribe";
 
 export type OpenAINoiseReduction = "near_field" | "far_field";
 

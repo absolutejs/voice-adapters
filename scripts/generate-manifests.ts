@@ -624,44 +624,20 @@ const VENDORS: Vendor[] = [
 	},
 	{
 		description:
-			'OpenAI Whisper / gpt-4o-transcribe buffered speech-to-text adapter implementing `voice/stt` for `@absolutejs/voice` — accumulates audio per turn and transcribes on flush, a simple low-cost lane for post-turn transcripts.',
-		dir: 'openai-whisper',
+			'Managed gpt-transcribe speech recognition. Provide a turn gateway and durable authorization callback for each buffered 16 kHz mono turn.',
+  dir: 'openai-whisper',
 		implementations: [
 			{
 				contract: 'voice/stt',
-				env: [
-					{
-						configKey: 'apiKey',
-						description: 'OpenAI API key',
-						docsUrl: 'https://platform.openai.com/api-keys',
-						key: 'OPENAI_API_KEY',
-						secret: true
-					}
-				],
-				factory: 'openaiWhisper',
-				optionsType: 'OpenAIWhisperSTTOptions',
-				settings: [
-					{
-						description:
-							'Which OpenAI transcription model transcribes your calls.',
-						examples: ['gpt-4o-mini-transcribe'],
-						key: 'model',
-						title: 'Speech model',
-						type: 'string'
-					},
-					{
-						description: 'Language callers are expected to speak.',
-						examples: ['en'],
-						key: 'language',
-						title: 'Spoken language',
-						type: 'string'
-					}
-				],
-				title: 'OpenAI Whisper speech-to-text (buffered)'
+				env: [],
+    factory: 'openaiWhisper',
+    optionsType: 'OpenAIWhisperSTTOptions',
+    settings: [{key:'maxBufferedBytes',title:'Turn byte limit',description:'PCM buffer up to 1920000 bytes.',type:'integer'}],
+    title:'Managed buffered speech recognition' 
 			}
 		],
 		name: '@absolutejs/voice-openai-whisper',
-		tagline: 'Turn callers’ speech into text with OpenAI Whisper.'
+		tagline: 'Transcribe each completed turn under its own budget.'
 	},
 	{
 		description:
@@ -1135,7 +1111,7 @@ const doctorRule = ({ factory: name, env, settings }: VendorImplementation) => {
 	const choices: Record<string, (string | number)[]> = {};
 	for (const field of settings)
 		if (field.literals) choices[field.key] = field.literals;
-	if (!['assemblyai', 'deepgram', 'openai', 'elevenlabs', 'googleSpeechStream'].includes(name)) {
+	if (!['assemblyai', 'deepgram', 'openai', 'openaiWhisper', 'elevenlabs', 'googleSpeechStream'].includes(name)) {
 		optionalStrings.push('baseUrl');
 		rule[
 			['azureSTT', 'gemini', 'soniox', 'speechmatics'].includes(name)

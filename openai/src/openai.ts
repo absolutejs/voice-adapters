@@ -85,7 +85,7 @@ const OUTPUT_AUDIO_FORMAT: AudioFormat = {
 };
 const DEFAULT_AUTO_COMMIT_SILENCE_MS = 450;
 const DEFAULT_MODEL = "gpt-realtime-mini";
-const DEFAULT_TRANSCRIPTION_MODEL = "gpt-4o-mini-transcribe";
+const DEFAULT_TRANSCRIPTION_MODEL = "gpt-transcribe";
 const DEFAULT_VOICE: OpenAIRealtimeVoice = "marin";
 
 const createListenerMap = (): ListenerMap => ({
@@ -382,6 +382,13 @@ export const openai = (
 ): RealtimeAdapter => ({
   kind: "realtime",
   open: (options) => {
+    if (
+      config.inputTranscriptionModel != null &&
+      config.inputTranscriptionModel !== DEFAULT_TRANSCRIPTION_MODEL
+    )
+      throw Error(
+        "Use gpt-transcribe for committed turns or null to disable transcription",
+      );
     const runtimeOptions = options as OpenAIAdapterOpenOptions;
     const phraseHintPrompt = buildPhraseHintPrompt(runtimeOptions);
     const lexiconPrompt = buildLexiconPrompt(runtimeOptions);

@@ -10,11 +10,11 @@ export const manifest = defineManifest<Record<never, never>>()({
   identity: {
     category: "voice",
     description:
-      "OpenAI Whisper / gpt-4o-transcribe buffered speech-to-text adapter implementing `voice/stt` for `@absolutejs/voice` — accumulates audio per turn and transcribes on flush, a simple low-cost lane for post-turn transcripts.",
+      "Managed gpt-transcribe speech recognition. Provide a turn gateway and durable authorization callback for each buffered 16 kHz mono turn.",
     docsUrl:
       "https://github.com/absolutejs/voice-adapters/tree/main/openai-whisper",
     name: "@absolutejs/voice-openai-whisper",
-    tagline: "Turn callers’ speech into text with OpenAI Whisper.",
+    tagline: "Transcribe each completed turn under its own budget.",
   },
   implements: [
     defineImplementation<OpenAIWhisperSTTOptions>()({
@@ -22,35 +22,19 @@ export const manifest = defineManifest<Record<never, never>>()({
       factory: "openaiWhisper",
       from: "@absolutejs/voice-openai-whisper",
       requires: {
-        env: [
-          {
-            description: "OpenAI API key",
-            docsUrl: "https://platform.openai.com/api-keys",
-            key: "OPENAI_API_KEY",
-            secret: true,
-          },
-        ],
+        env: [],
       },
       settings: Type.Object({
-        model: Type.Optional(
-          Type.String({
-            description:
-              "Which OpenAI transcription model transcribes your calls.",
-            examples: ["gpt-4o-mini-transcribe"],
-            title: "Speech model",
-          }),
-        ),
-        language: Type.Optional(
-          Type.String({
-            description: "Language callers are expected to speak.",
-            examples: ["en"],
-            title: "Spoken language",
+        maxBufferedBytes: Type.Optional(
+          Type.Integer({
+            description: "PCM buffer up to 1920000 bytes.",
+            title: "Turn byte limit",
           }),
         ),
       }),
-      title: "OpenAI Whisper speech-to-text (buffered)",
+      title: "Managed buffered speech recognition",
       wiring: {
-        code: "openaiWhisper({ apiKey: ${env.OPENAI_API_KEY} ?? '', ...${settings} })",
+        code: "openaiWhisper({ , ...${settings} })",
         imports: [
           {
             from: "@absolutejs/voice-openai-whisper",

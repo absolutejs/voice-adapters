@@ -27,7 +27,7 @@ const realtime = openai({
   model: "gpt-realtime-mini",
   voice: "marin",
   instructions: "Be concise and clear.",
-  inputTranscriptionModel: "gpt-4o-mini-transcribe",
+  inputTranscriptionModel: "gpt-transcribe",
 });
 ```
 
@@ -79,3 +79,7 @@ OpenAI references used for this adapter design:
 
 - https://developers.openai.com/api/reference/resources/realtime
 - https://developers.openai.com/api/docs/models
+
+### Migration to 0.2
+
+Input transcription defaults to gpt-transcribe over WebSocket for committed turns. Set inputTranscriptionModel to null to disable it. Legacy input transcription IDs are rejected before opening the socket. Continue using the bounded Voice session policy and account for all transcription charges. This session does not use the separate buffered turn gateway. See [Realtime transcription](https://developers.openai.com/api/docs/guides/realtime-transcription).
