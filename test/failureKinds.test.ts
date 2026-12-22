@@ -110,6 +110,22 @@ const serve = (behavior: Behavior) => {
 
 /* For adapters with no base URL option: their real WebSocket, pointed here. */
 const RealWebSocket = globalThis.WebSocket;
+// Bun 1.4.2 omits the HTTP status. Verify this independently of each adapter.
+const refusedUpgradeKind = () =>
+  new Promise<"credentials" | "error">((resolve, reject) => {
+    const socket = new RealWebSocket(serve({ refuse: 401 }));
+    socket.onopen = () => {
+      socket.close();
+      reject(Error("Expected refusal"));
+    };
+    socket.onerror = (event) => {
+      const message = (event as ErrorEvent).message;
+      if (message.endsWith("Expected 101 status code")) resolve("error");
+      else if (message.endsWith("Expected 101 status code: 401"))
+        resolve("credentials");
+      else reject(Error("Unexpected WebSocket refusal"));
+    };
+  });
 const pointWebSocketAt = (target: string) => {
   globalThis.WebSocket = class extends RealWebSocket {
     constructor(_url: string | URL, options?: unknown) {
@@ -207,7 +223,7 @@ describe("HTTP speech output", () => {
 });
 
 describe("streaming speech", () => {
-  test("deepgram: a refused upgrade fails to open as credentials", async () => {
+  test("deepgram: a refused upgrade uses available HTTP evidence", async () => {
     pointWebSocketAt(serve({ refuse: 401 }));
     const failure = await Promise.resolve(
       deepgram({ apiKey: "k" } as never).open({
@@ -215,7 +231,7 @@ describe("streaming speech", () => {
         sessionId: "s",
       } as never),
     ).catch((error: unknown) => error);
-    expect(kindOf(failure)).toBe("credentials");
+    expect(kindOf(failure)).toBe(await refusedUpgradeKind());
   });
 
   test("deepgram: its own account codes are read", async () => {
@@ -231,6 +247,8 @@ describe("streaming speech", () => {
     const adapter = deepgram({ apiKey: "k", keepAliveMs: 0 } as never);
     const opening = adapter.open({ format: FORMAT, sessionId: "s" } as never);
     const session = await opening;
+    // Let the first frame arrive before the host attaches its listener.
+    await Bun.sleep(25);
     const failed = nextError(session);
     expect(kindOf(await failed)).toBe("allowance");
     await session.close();
@@ -316,7 +334,7 @@ describe("streaming speech", () => {
   });
 
   // The realtime adapters open at once and report readiness through send.
-  test("openai realtime: a refused upgrade fails as credentials", async () => {
+  test("openai realtime: a refused upgrade uses available HTTP evidence", async () => {
     pointWebSocketAt(serve({ refuse: 401 }));
     const session = await openai({ apiKey: "k" } as never).open({
       format: FORMAT,
@@ -325,7 +343,7 @@ describe("streaming speech", () => {
     const failure = await session
       .send(new Uint8Array(320))
       .catch((error: unknown) => error);
-    expect(kindOf(failure)).toBe("credentials");
+    expect(kindOf(failure)).toBe(await refusedUpgradeKind());
   });
 
   test("gemini: a close that says the key is invalid fails as credentials", async () => {
@@ -354,7 +372,7 @@ describe("streaming speech", () => {
     expect(kindOf(failure)).toBe("credentials");
   });
 
-  test("azure stt: a refused upgrade fails to open as credentials", async () => {
+  test("azure stt: a refused upgrade uses available HTTP evidence", async () => {
     const target = new URL(serve({ refuse: 401 }));
     const failure = await Promise.resolve(
       azureStt({
@@ -362,7 +380,7 @@ describe("streaming speech", () => {
         subscriptionKey: "k",
       } as never).open({ format: FORMAT, sessionId: "s" } as never),
     ).catch((error: unknown) => error);
-    expect(kindOf(failure)).toBe("credentials");
+    expect(kindOf(failure)).toBe(await refusedUpgradeKind());
   });
 
   test("azure stt: a close that says the quota is used up is reported as allowance", async () => {

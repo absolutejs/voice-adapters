@@ -5,6 +5,16 @@
 		{
 			"changes": [
 				{
+					"kind": "fixed",
+					"summary": "Support Voice 0.2 and 0.1.3, preserve early socket errors and avoid false timeouts"
+				}
+			],
+			"date": "2026-12-22",
+			"version": "0.1.2"
+		},
+		{
+			"changes": [
+				{
 					"kind": "changed",
 					"summary": "Names itself `deepgram` and marks its failures with `voiceFailure` (refused key, used-up credit, busy, timeout, down), so `@absolutejs/voice/health` fails speech at once for a refused key or used-up credit and names Deepgram. Needs `@absolutejs/voice` 0.1.3 or later."
 				}

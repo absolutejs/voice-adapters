@@ -743,14 +743,9 @@ const createTransport = async (
   return new WebSocket(url, { headers } as never);
 };
 
-const resolveOpenFailure = (error: unknown, url: string, timeoutMs: number) => {
+const resolveOpenFailure = (error: unknown) => {
   const details = resolveErrorDetails(error);
-  return deepgramFailure(
-    new Error(
-      `${formatErrorMessage(details)} (url=${url}, timeoutMs=${timeoutMs})`,
-    ),
-    details.code,
-  );
+  return deepgramFailure(new Error(formatErrorMessage(details)), details.code);
 };
 
 export const deepgram = (config: DeepgramSTTOptions): STTAdapter => ({
@@ -760,6 +755,12 @@ export const deepgram = (config: DeepgramSTTOptions): STTAdapter => ({
     const runtimeOptions = options as DeepgramAdapterOpenOptions;
     const emitsNativeEndOfTurn = String(config.model).startsWith("flux");
     const listeners = createListenerMap();
+    // A server may send its terminal error in the same read as the handshake.
+    let earlyFailure: STTSessionEventMap["error"] | undefined;
+    const reportFailure = (failure: STTSessionEventMap["error"]) => {
+      if (!listeners.error.size) earlyFailure ??= failure;
+      else void emit(listeners, "error", failure);
+    };
     const url = buildUrl(config, {
       context: {
         format: {
@@ -818,7 +819,7 @@ export const deepgram = (config: DeepgramSTTOptions): STTAdapter => ({
 
       openError = true;
       clearOpenTimeout();
-      return resolveOpenFailure(error, url, connectTimeoutMs);
+      return resolveOpenFailure(error);
     };
 
     const openReadyState =
@@ -1005,7 +1006,7 @@ export const deepgram = (config: DeepgramSTTOptions): STTAdapter => ({
           type === "Error"
         ) {
           const details = resolveErrorDetails(payload);
-          void emit(listeners, "error", {
+          reportFailure({
             code: details.code,
             error: deepgramFailure(
               new Error(formatErrorMessage(details)),
@@ -1065,7 +1066,7 @@ export const deepgram = (config: DeepgramSTTOptions): STTAdapter => ({
         }
       } catch (error) {
         const details = resolveErrorDetails(error);
-        void emit(listeners, "error", {
+        reportFailure({
           code: details.code,
           error: deepgramFailure(
             new Error(formatErrorMessage(details)),
@@ -1080,7 +1081,7 @@ export const deepgram = (config: DeepgramSTTOptions): STTAdapter => ({
     connection.addEventListener("error", (rawEvent) => {
       const event = rawEvent as Event & { error?: unknown };
       const details = resolveErrorDetails(event.error ?? event);
-      void emit(listeners, "error", {
+      reportFailure({
         code: details.code,
         error: deepgramFailure(
           event.error instanceof Error
@@ -1162,6 +1163,11 @@ export const deepgram = (config: DeepgramSTTOptions): STTAdapter => ({
       },
       on: (event, handler) => {
         listeners[event].add(handler as never);
+        if (event === "error" && earlyFailure) {
+          const failure = earlyFailure;
+          earlyFailure = undefined;
+          void emit(listeners, "error", failure);
+        }
 
         return () => {
           listeners[event].delete(handler as never);

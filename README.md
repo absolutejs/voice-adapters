@@ -2,6 +2,8 @@
 
 Provider adapters for `@absolutejs/voice`.
 
+These releases support Voice >=0.1.3 and <0.3.0. When adopting Voice 0.2, classify every tool and configure durable write approvals before enabling call actions. See the [Voice migration guide](https://github.com/absolutejs/voice#migrating-to-voice-02). Adapter compatibility does not authorize tool calls or paid sessions.
+
 ## Speech to text
 
 - `@absolutejs/voice-azure`
@@ -64,3 +66,7 @@ await withSpendRun(policy, async () => {
 ```
 
 The host must verify and enforce one maximum over the entire session, including reconnects, streamed data and buffered flushes. Reject routes without this capability. Never use the test preload on a live provider.
+
+## WebSocket errors
+
+Bun 1.4.2 omits the HTTP status when a WebSocket upgrade fails. An unknown refusal produces a generic error. Bun 1.4.4 reports the status and allows the adapters to recognize a 401 as a credentials failure. The offline workspace tests probe this difference with a local server. Deepgram keeps the first error received before a listener attaches.
