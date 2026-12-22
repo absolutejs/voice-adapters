@@ -1,3 +1,4 @@
+import { markVoiceFailure, voiceHttpError } from "@absolutejs/voice";
 import type {
   STTAdapter,
   STTAdapterSession,
@@ -177,6 +178,7 @@ export const gladia = (config: GladiaSTTOptions): STTAdapter => {
 
   return {
     kind: "stt",
+    name: "gladia",
     open: async (openOptions) => {
       const listeners = createListenerMap();
       const sessionTarget = resolveSessionUrl(config);
@@ -188,14 +190,12 @@ export const gladia = (config: GladiaSTTOptions): STTAdapter => {
           "X-Gladia-Key": config.apiKey,
         },
         method: "POST",
+      }).catch((error: unknown) => {
+        throw markVoiceFailure(error);
       });
       if (!sessionResponse.ok) {
         const bodyText = await sessionResponse.text().catch(() => "");
-        throw new Error(
-          `Gladia /v2/live returned ${String(sessionResponse.status)} ${sessionResponse.statusText}${
-            bodyText ? `: ${bodyText.slice(0, 200)}` : ""
-          }`,
-        );
+        throw voiceHttpError("Gladia /v2/live", sessionResponse, bodyText);
       }
       const sessionBody =
         (await sessionResponse.json()) as GladiaSessionResponse;
@@ -232,8 +232,10 @@ export const gladia = (config: GladiaSTTOptions): STTAdapter => {
         const openTimeout = setTimeout(() => {
           if (opened) return;
           reject(
-            new Error(
-              `Gladia websocket open timeout after ${String(connectTimeoutMs)}ms`,
+            markVoiceFailure(
+              new Error(
+                `Gladia websocket open timeout after ${String(connectTimeoutMs)}ms`,
+              ),
             ),
           );
           try {
@@ -252,10 +254,19 @@ export const gladia = (config: GladiaSTTOptions): STTAdapter => {
           { once: true },
         );
 
-        socket.addEventListener("error", () => {
+        socket.addEventListener("error", (event) => {
           clearTimeout(openTimeout);
           if (!opened) {
-            reject(new Error("Gladia websocket failed to open."));
+            const detail = Reflect.get(event, "message");
+            reject(
+              markVoiceFailure(
+                new Error(
+                  `Gladia websocket failed to open.${
+                    typeof detail === "string" && detail ? ` ${detail}` : ""
+                  }`,
+                ),
+              ),
+            );
           }
         });
       });
@@ -309,7 +320,7 @@ export const gladia = (config: GladiaSTTOptions): STTAdapter => {
             (parsed as unknown as { data?: { message?: string } }).data
               ?.message ?? "Gladia error";
           void emit(listeners, "error", {
-            error: new Error(message),
+            error: markVoiceFailure(new Error(message)),
             recoverable: false,
             type: "error",
           });

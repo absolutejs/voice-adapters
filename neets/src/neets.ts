@@ -1,3 +1,4 @@
+import { markVoiceFailure, voiceHttpError } from "@absolutejs/voice";
 import type {
   AudioFormat,
   TTSAdapter,
@@ -126,6 +127,7 @@ export const neets = (config: NeetsTTSOptions): TTSAdapter => {
 
   return {
     kind: "tts",
+    name: "neets",
     open: () => {
       const listeners = createListenerMap();
       const activeControllers = new Set<AbortController>();
@@ -176,11 +178,7 @@ export const neets = (config: NeetsTTSOptions): TTSAdapter => {
 
             if (!response.ok || !response.body) {
               const bodyText = await response.text().catch(() => "");
-              throw new Error(
-                `Neets returned ${String(response.status)} ${response.statusText}${
-                  bodyText ? `: ${bodyText.slice(0, 200)}` : ""
-                }`,
-              );
+              throw voiceHttpError("Neets", response, bodyText);
             }
 
             const reader = response.body.getReader();
@@ -201,10 +199,11 @@ export const neets = (config: NeetsTTSOptions): TTSAdapter => {
           } catch (error) {
             if ((error as Error).name === "AbortError") return;
             await emit(listeners, "error", {
-              error:
+              error: markVoiceFailure(
                 error instanceof Error
                   ? error
                   : new Error(resolveErrorMessage(error)),
+              ),
               recoverable: false,
               type: "error",
             });

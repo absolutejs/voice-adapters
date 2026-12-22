@@ -1,3 +1,4 @@
+import { classifyVoiceFailure, markVoiceFailure } from "@absolutejs/voice";
 import type {
   AudioChunk,
   AudioFormat,
@@ -208,8 +209,21 @@ const extractAudio = (message: GeminiServerMessage) => {
   });
 };
 
+/* Google's status names in a Live error (`{ code, status, message }`). */
+const geminiErrorFacts = (error: unknown) => {
+  if (!(error instanceof Object)) return {};
+  const code: unknown = Reflect.get(error, "code");
+  const status: unknown = Reflect.get(error, "status");
+
+  return {
+    status: typeof code === "number" ? code : undefined,
+    text: typeof status === "string" ? status : undefined,
+  };
+};
+
 export const gemini = (config: GeminiLiveAdapterOptions): RealtimeAdapter => ({
   kind: "realtime",
+  name: "gemini",
   open: (options) => {
     const listeners = createListenerMap();
     const ws = new WebSocket(config.baseUrl ?? LIVE_API_URL, {
@@ -243,7 +257,7 @@ export const gemini = (config: GeminiLiveAdapterOptions): RealtimeAdapter => ({
       }
 
       clearReadyTimeout();
-      rejectReady(error);
+      rejectReady(markVoiceFailure(error));
     };
 
     const markReady = () => {
@@ -317,7 +331,10 @@ export const gemini = (config: GeminiLiveAdapterOptions): RealtimeAdapter => ({
         }
 
         if (message.error) {
-          const error = new Error(resolveErrorMessage(message.error));
+          const error = markVoiceFailure(
+            new Error(resolveErrorMessage(message.error)),
+            geminiErrorFacts(message.error),
+          );
           failReady(error);
           void emit(listeners, "error", {
             error,
@@ -379,7 +396,7 @@ export const gemini = (config: GeminiLiveAdapterOptions): RealtimeAdapter => ({
         }
       } catch (error) {
         void emit(listeners, "error", {
-          error: new Error(resolveErrorMessage(error)),
+          error: markVoiceFailure(new Error(resolveErrorMessage(error))),
           recoverable: true,
           type: "error",
         });
@@ -388,7 +405,9 @@ export const gemini = (config: GeminiLiveAdapterOptions): RealtimeAdapter => ({
 
     ws.addEventListener("error", (rawEvent) => {
       const event = rawEvent as Event & { error?: unknown };
-      const error = new Error(resolveErrorMessage(event.error ?? event));
+      const error = markVoiceFailure(
+        new Error(resolveErrorMessage(event.error ?? event)),
+      );
       failReady(error);
       void emit(listeners, "error", {
         error,
@@ -402,9 +421,31 @@ export const gemini = (config: GeminiLiveAdapterOptions): RealtimeAdapter => ({
       clearReadyTimeout();
       if (!ready) {
         failReady(
-          new Error("Gemini Live session closed before it became ready."),
+          markVoiceFailure(
+            new Error(
+              `Gemini Live session closed before it became ready.${
+                event.reason ? ` ${event.reason}` : ""
+              }`,
+            ),
+            { closeCode: event.code },
+          ),
         );
       }
+      // Gemini ends a session for a refused key or used-up quota by closing
+      // with the reason in words; a close alone reads as a drop, so say it.
+      const failure = classifyVoiceFailure({
+        closeCode: event.code,
+        text: event.reason,
+      });
+      if (ready && (failure === "credentials" || failure === "allowance"))
+        void emit(listeners, "error", {
+          error: Object.assign(
+            new Error(`Gemini Live closed the session: ${event.reason}`),
+            { voiceFailure: failure },
+          ),
+          recoverable: false,
+          type: "error",
+        });
       void emitClose(
         event.code,
         event.reason || undefined,

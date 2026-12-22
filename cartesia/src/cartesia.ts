@@ -1,3 +1,4 @@
+import { markVoiceFailure, voiceHttpError } from "@absolutejs/voice";
 import type {
   AudioFormat,
   TTSAdapter,
@@ -263,6 +264,7 @@ export const cartesia = (config: CartesiaTTSOptions): TTSAdapter => {
 
   return {
     kind: "tts",
+    name: "cartesia",
     open: () => {
       const listeners = createListenerMap();
       const audioFormat = buildAudioFormat(config.outputFormat);
@@ -324,11 +326,7 @@ export const cartesia = (config: CartesiaTTSOptions): TTSAdapter => {
 
             if (!response.ok || !response.body) {
               const bodyText = await response.text().catch(() => "");
-              throw new Error(
-                `Cartesia returned ${String(response.status)} ${response.statusText}${
-                  bodyText ? `: ${bodyText.slice(0, 200)}` : ""
-                }`,
-              );
+              throw voiceHttpError("Cartesia", response, bodyText);
             }
 
             if (transport === "http") {
@@ -385,10 +383,11 @@ export const cartesia = (config: CartesiaTTSOptions): TTSAdapter => {
           } catch (error) {
             if ((error as Error).name === "AbortError") return;
             await emit(listeners, "error", {
-              error:
+              error: markVoiceFailure(
                 error instanceof Error
                   ? error
                   : new Error(resolveErrorMessage(error)),
+              ),
               recoverable: false,
               type: "error",
             });

@@ -1,3 +1,4 @@
+import { markVoiceFailure } from "@absolutejs/voice";
 import type {
   AudioChunk,
   AudioFormat,
@@ -381,6 +382,7 @@ export const openai = (
   config: OpenAIRealtimeAdapterOptions,
 ): RealtimeAdapter => ({
   kind: "realtime",
+  name: "openai",
   open: (options) => {
     if (
       config.inputTranscriptionModel != null &&
@@ -457,7 +459,7 @@ export const openai = (
       }
 
       clearReadyTimeout();
-      rejectReady(error);
+      rejectReady(markVoiceFailure(error));
     };
 
     const markReady = () => {
@@ -732,8 +734,9 @@ export const openai = (
               payload.error && typeof payload.error === "object"
                 ? (payload.error as OpenAIRealtimeError)
                 : undefined;
-            const error = new Error(
-              resolveErrorMessage(errorPayload ?? payload),
+            const error = markVoiceFailure(
+              new Error(resolveErrorMessage(errorPayload ?? payload)),
+              { text: errorPayload?.code },
             );
             void emit(listeners, "error", {
               code: errorPayload?.code,
@@ -764,18 +767,23 @@ export const openai = (
               payload.error && typeof payload.error === "object"
                 ? (payload.error as OpenAIRealtimeError)
                 : {};
-            const message = resolveErrorMessage(error);
             const eventId = error.event_id;
+            // OpenAI's codes (invalid_api_key, insufficient_quota,
+            // rate_limit_exceeded) say what went wrong.
+            const failure = markVoiceFailure(
+              new Error(resolveErrorMessage(error)),
+              { text: error.code },
+            );
 
             void emit(listeners, "error", {
               code: error.code,
-              error: new Error(message),
+              error: failure,
               recoverable: true,
               type: "error",
             });
 
             if (!ready && eventId === primaryUpdate.event_id) {
-              failReady(new Error(message));
+              failReady(failure);
             }
             return;
           }
@@ -784,7 +792,7 @@ export const openai = (
         }
       } catch (error) {
         void emit(listeners, "error", {
-          error: new Error(resolveErrorMessage(error)),
+          error: markVoiceFailure(new Error(resolveErrorMessage(error))),
           recoverable: true,
           type: "error",
         });
@@ -793,7 +801,9 @@ export const openai = (
 
     ws.addEventListener("error", (rawEvent) => {
       const event = rawEvent as Event & { error?: unknown };
-      const error = new Error(resolveErrorMessage(event.error ?? event));
+      const error = markVoiceFailure(
+        new Error(resolveErrorMessage(event.error ?? event)),
+      );
       failReady(error);
       void emit(listeners, "error", {
         error,
@@ -806,7 +816,12 @@ export const openai = (
       socketOpen = false;
       clearReadyTimeout();
       if (!ready) {
-        failReady(resolveReadyError("closed"));
+        failReady(
+          markVoiceFailure(resolveReadyError("closed"), {
+            closeCode: event.code,
+            text: event.reason,
+          }),
+        );
       }
       void emitClose(
         event.code,

@@ -56,3 +56,9 @@ const app = voice({
 - Whitespace-only `send()` is a no-op.
 - Adapter requests `add_wav_header: false` so the body is raw PCM.
 - `session.close(reason)` aborts in-flight requests and refuses further sends.
+
+## Health
+
+[`@absolutejs/voice/health`](https://www.npmjs.com/package/@absolutejs/voice) judges speech per provider. This adapter names itself `smallest` and says what each failure means by setting `voiceFailure` on the errors it raises. A refused key (`credentials`) or used-up credit (`allowance`) fails the speech check at once, naming Smallest; rate limits, timeouts and outages count only when they keep happening. Nothing to configure: it needs `@absolutejs/voice` 0.1.3 or later.
+
+Read from the HTTP status and the response body: 401 or 403 is credentials, 402 or a body that says the credit or quota is used up is allowance, 429 is busy, a 5xx or an unreachable provider is down.

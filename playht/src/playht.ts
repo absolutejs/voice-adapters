@@ -1,3 +1,4 @@
+import { markVoiceFailure, voiceHttpError } from "@absolutejs/voice";
 import type {
   AudioFormat,
   TTSAdapter,
@@ -142,6 +143,7 @@ export const playht = (config: PlayHTTTSOptions): TTSAdapter => {
 
   return {
     kind: "tts",
+    name: "playht",
     open: () => {
       const listeners = createListenerMap();
       const activeControllers = new Set<AbortController>();
@@ -192,11 +194,7 @@ export const playht = (config: PlayHTTTSOptions): TTSAdapter => {
 
             if (!response.ok || !response.body) {
               const bodyText = await response.text().catch(() => "");
-              throw new Error(
-                `PlayHT returned ${String(response.status)} ${response.statusText}${
-                  bodyText ? `: ${bodyText.slice(0, 200)}` : ""
-                }`,
-              );
+              throw voiceHttpError("PlayHT", response, bodyText);
             }
 
             const reader = response.body.getReader();
@@ -217,10 +215,11 @@ export const playht = (config: PlayHTTTSOptions): TTSAdapter => {
           } catch (error) {
             if ((error as Error).name === "AbortError") return;
             await emit(listeners, "error", {
-              error:
+              error: markVoiceFailure(
                 error instanceof Error
                   ? error
                   : new Error(resolveErrorMessage(error)),
+              ),
               recoverable: false,
               type: "error",
             });

@@ -49,6 +49,7 @@ const concatBuffers = (buffers: readonly Uint8Array[]): Uint8Array => {
   return out;
 };
 
+import { markVoiceFailure } from "@absolutejs/voice";
 import { delegateVoice } from "@absolutejs/voice/spend";
 export type OpenAIWhisperSession = STTAdapterSession & {
   flush: () => Promise<void>;
@@ -77,6 +78,7 @@ export function openaiWhisper<G extends { turnId?: string; sha256: string }>(
     throw Error("Invalid turn settings");
   return delegateVoice({
     kind: "stt" as const,
+    name: "openai-whisper",
     open: (
       options: Parameters<STTAdapter["open"]>[0],
     ): OpenAIWhisperSession => {
@@ -141,9 +143,16 @@ export function openaiWhisper<G extends { turnId?: string; sha256: string }>(
               type: "endOfTurn",
             });
           })
-          .catch(async () => {
+          .catch(async (cause: unknown) => {
             failed = true;
-            const error = Error("Turn requires review");
+            // The gateway's error stays private; only what kind of failure
+            // it was travels on, for speech health.
+            const error = Object.assign(Error("Turn requires review"), {
+              voiceFailure: Reflect.get(
+                markVoiceFailure(cause),
+                "voiceFailure",
+              ),
+            });
             await emit(listeners, "error", {
               error,
               recoverable: false,

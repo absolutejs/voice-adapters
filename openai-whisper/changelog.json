@@ -5,6 +5,19 @@
 		{
 			"changes": [
 				{
+					"kind": "changed",
+					"summary": "Names itself `openai-whisper` and marks its failures with `voiceFailure` (refused key, used-up credit, busy, timeout, down), so `@absolutejs/voice/health` fails speech at once for a refused key or used-up credit and names OpenAI Whisper. Needs `@absolutejs/voice` 0.1.3 or later.",
+					"symbols": [
+						"openaiWhisper"
+					]
+				}
+			],
+			"date": "2026-12-21",
+			"version": "0.2.1"
+		},
+		{
+			"changes": [
+				{
 					"kind": "breaking",
 					"migration": {
 						"instruction": "Replace direct credentials with a turn gateway and authorize callback. See README.",

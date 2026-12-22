@@ -71,3 +71,9 @@ soniox({
 - `finished: true` messages emit `endOfTurn` with `reason: "vendor"`.
 - `session.close(reason)` sends the documented empty-string end-of-stream sentinel and then closes the socket cleanly.
 - Supported encodings on `STTAdapterOpenOptions.format.encoding`: `pcm_s16le`, `mulaw` / `pcm_mulaw`, `alaw` / `pcm_alaw`.
+
+## Health
+
+[`@absolutejs/voice/health`](https://www.npmjs.com/package/@absolutejs/voice) judges speech per provider. This adapter names itself `soniox` and says what each failure means by setting `voiceFailure` on the errors it raises. A refused key (`credentials`) or used-up credit (`allowance`) fails the speech check at once, naming Soniox; rate limits, timeouts and outages count only when they keep happening. Nothing to configure: it needs `@absolutejs/voice` 0.1.3 or later.
+
+Soniox's error codes are HTTP statuses (401, 402, 429, 5xx) and are read as such; open failures and timeouts are read too.

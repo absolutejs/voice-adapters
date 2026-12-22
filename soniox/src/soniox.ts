@@ -1,3 +1,4 @@
+import { markVoiceFailure } from "@absolutejs/voice";
 import type {
   STTAdapter,
   STTAdapterSession,
@@ -165,6 +166,7 @@ export const soniox = (config: SonioxSTTOptions): STTAdapter => {
 
   return {
     kind: "stt",
+    name: "soniox",
     open: async (openOptions) => {
       const listeners = createListenerMap();
       const url = resolveSocketUrl(config);
@@ -196,8 +198,10 @@ export const soniox = (config: SonioxSTTOptions): STTAdapter => {
         const openTimeout = setTimeout(() => {
           if (configSent) return;
           reject(
-            new Error(
-              `Soniox websocket open timeout after ${String(connectTimeoutMs)}ms`,
+            markVoiceFailure(
+              new Error(
+                `Soniox websocket open timeout after ${String(connectTimeoutMs)}ms`,
+              ),
             ),
           );
           try {
@@ -224,10 +228,19 @@ export const soniox = (config: SonioxSTTOptions): STTAdapter => {
           { once: true },
         );
 
-        socket.addEventListener("error", () => {
+        socket.addEventListener("error", (event) => {
           clearTimeout(openTimeout);
           if (!opened) {
-            reject(new Error("Soniox websocket failed to open."));
+            const detail = Reflect.get(event, "message");
+            reject(
+              markVoiceFailure(
+                new Error(
+                  `Soniox websocket failed to open.${
+                    typeof detail === "string" && detail ? ` ${detail}` : ""
+                  }`,
+                ),
+              ),
+            );
           }
         });
       });
@@ -244,8 +257,16 @@ export const soniox = (config: SonioxSTTOptions): STTAdapter => {
         if (parsed.error_code) {
           void emit(listeners, "error", {
             code: parsed.error_code,
-            error: new Error(
-              parsed.error_message ?? `Soniox error (${parsed.error_code})`,
+            // Soniox's error codes are HTTP statuses (401 for a refused
+            // key, 429 for too many streams), read as such.
+            error: markVoiceFailure(
+              new Error(
+                parsed.error_message ?? `Soniox error (${parsed.error_code})`,
+              ),
+              {
+                status: Number(parsed.error_code) || undefined,
+                text: parsed.error_message,
+              },
             ),
             recoverable: false,
             type: "error",

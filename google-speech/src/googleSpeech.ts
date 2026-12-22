@@ -1,3 +1,4 @@
+import { markVoiceFailure, voiceHttpError } from "@absolutejs/voice";
 import type {
   STTAdapter,
   STTAdapterSession,
@@ -177,6 +178,7 @@ export const googleSpeech = (config: GoogleSpeechSTTOptions): STTAdapter => {
 
   return {
     kind: "stt",
+    name: "google-speech",
     open: (openOptions) => {
       const listeners = createListenerMap();
       const encoding = resolveEncoding(openOptions.format);
@@ -234,11 +236,7 @@ export const googleSpeech = (config: GoogleSpeechSTTOptions): STTAdapter => {
           });
           if (!response.ok) {
             const bodyText = await response.text().catch(() => "");
-            throw new Error(
-              `Google Speech returned ${String(response.status)} ${response.statusText}${
-                bodyText ? `: ${bodyText.slice(0, 200)}` : ""
-              }`,
-            );
+            throw voiceHttpError("Google Speech", response, bodyText);
           }
           const body = (await response.json()) as GoogleSpeechResponse;
           const results = body.results ?? [];
@@ -284,10 +282,11 @@ export const googleSpeech = (config: GoogleSpeechSTTOptions): STTAdapter => {
           });
         } catch (error) {
           await emit(listeners, "error", {
-            error:
+            error: markVoiceFailure(
               error instanceof Error
                 ? error
                 : new Error(resolveErrorMessage(error)),
+            ),
             recoverable: false,
             type: "error",
           });

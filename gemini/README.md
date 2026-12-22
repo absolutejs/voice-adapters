@@ -16,3 +16,9 @@ const realtime = gemini({
 ```
 
 The adapter targets the Google AI Gemini Live WebSocket API and normalizes input transcripts, output transcripts, assistant audio, turn completion, and errors into the shared `RealtimeAdapter` contract.
+
+## Health
+
+[`@absolutejs/voice/health`](https://www.npmjs.com/package/@absolutejs/voice) judges speech per provider. This adapter names itself `gemini` and says what each failure means by setting `voiceFailure` on the errors it raises. A refused key (`credentials`) or used-up credit (`allowance`) fails the speech check at once, naming Gemini; rate limits, timeouts and outages count only when they keep happening. Nothing to configure: it needs `@absolutejs/voice` 0.1.3 or later.
+
+Live errors are read from Google's status and words. A close whose reason says the key is invalid or the quota exceeded fails opening, and later in a session it is reported as an error.

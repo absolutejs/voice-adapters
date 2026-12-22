@@ -90,3 +90,9 @@ See the existing buffered-batch section for the REST-based API key / OAuth flow.
 - **OAuth helpers** — currently you mint your own access tokens. A small helper that exchanges a service-account JSON key for short-lived tokens would smooth the onboarding path.
 - **Async long-running recognize** via `/v2/{recognizer}:batchRecognize` for very long audio (>60s). Lower priority for voice-agent workloads but useful for post-call summary.
 - **Adaptation / boost phrases** support in the streaming config.
+
+## Health
+
+[`@absolutejs/voice/health`](https://www.npmjs.com/package/@absolutejs/voice) judges speech per provider. This adapter names itself `google-speech` and says what each failure means by setting `voiceFailure` on the errors it raises. A refused key (`credentials`) or used-up credit (`allowance`) fails the speech check at once, naming Google Speech; rate limits, timeouts and outages count only when they keep happening. Nothing to configure: it needs `@absolutejs/voice` 0.1.3 or later.
+
+REST reads the HTTP status and body. Streaming reads the gRPC status: 16 and 7 are credentials (7 naming billing is allowance), 8 is busy, 4 a timeout, 13 and 14 down, 3 refused. A call refused outright carries its status on the response headers; those used to close with no error and are now reported.
