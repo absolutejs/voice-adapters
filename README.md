@@ -69,4 +69,4 @@ The host must verify and enforce one maximum over the entire session, including 
 
 ## WebSocket errors
 
-Bun 1.4.2 omits the HTTP status when a WebSocket upgrade fails. An unknown refusal produces a generic error. Bun 1.4.4 reports the status and allows the adapters to recognize a 401 as a credentials failure. The offline workspace tests probe this difference with a local server. Deepgram keeps the first error received before a listener attaches.
+Use BVM with the repository’s `.bun-version` to run the offline tests on `1.4.5+absolute.2`. CI and publishing use the same build. The Deepgram, OpenAI Realtime and Azure STT tests require a refused WebSocket upgrade with HTTP 401 to produce a credentials failure. Older runtimes such as Bun 1.4.2 omit the status, so applications on those runtimes can still receive a generic error. Deepgram preserves the first error received before a listener attaches.
