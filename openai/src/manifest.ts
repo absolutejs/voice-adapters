@@ -10,7 +10,7 @@ export const manifest = defineManifest<Record<never, never>>()({
   identity: {
     category: "voice",
     description:
-      "Require managedVoiceProviders.bind and approved Voice 0.13 transport. OpenAI Realtime speech-to-speech adapter implementing `voice/realtime` for `@absolutejs/voice` — one model listens and talks over the official Realtime WebSocket API, replacing separate STT and TTS.",
+      "Require managedVoiceProviders.bind and approved Voice 0.14 transport. OpenAI Realtime speech-to-speech adapter implementing `voice/realtime` for `@absolutejs/voice` — one model listens and talks over the official Realtime WebSocket API, replacing separate STT and TTS.",
     docsUrl: "https://github.com/absolutejs/voice-adapters/tree/main/openai",
     name: "@absolutejs/voice-openai",
     tagline: "Let one OpenAI model listen and talk on your calls.",
