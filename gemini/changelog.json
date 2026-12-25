@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Support Voice 0.7 carrier operations alongside compatible earlier releases."
+				}
+			],
+			"date": "2026-12-25",
+			"version": "0.1.7"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Support Voice 0.6 inbound authority alongside compatible earlier releases."
 				}
 			],
