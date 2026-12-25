@@ -2,7 +2,7 @@
 
 Provider adapters for `@absolutejs/voice`.
 
-These releases support Voice >=0.9.0 and <0.10.0. When adopting Voice 0.2, classify every tool and configure durable write approvals before enabling call actions. See the [Voice migration guide](https://github.com/absolutejs/voice#migrating-to-voice-02). Adapter compatibility does not authorize tool calls or paid sessions.
+These releases support Voice >=0.10.0 and <0.11.0. When adopting Voice 0.2, classify every tool and configure durable write approvals before enabling call actions. See the [Voice migration guide](https://github.com/absolutejs/voice#migrating-to-voice-02). Adapter compatibility does not authorize tool calls or paid sessions.
 
 ## Speech to text
 
@@ -101,3 +101,7 @@ Use the same installed @absolutejs/voice/spend module for authority and adapters
 Use standalone cost with budget, period and maximumMicros or outer cost with the exact existing Billing request. For browser and carrier sessions require the same owner, session, deadline and outer reservation through host authorization. Enforce the aggregate limit across every leg. Require independent final all-charges evidence tied to inspect's binding and operation chain and verify provider shutdown before reconcile. Reconciliation of a crashed active worker also requires operator review. The outer owner must verify all legs before settling the shared reservation. Missing evidence keeps spend held. Only a reviewed zero-charge no-effect outcome permits a fresh grant for fallback. There is no automatic retry.
 
 Pass an AbortSignal and close explicitly. Close discards unsent input. Call Google Speech flush explicitly before close when authorized. HTTP responses are capped at 16 MiB. Streaming WebSockets require patched Bun 1.4.5+absolute.2. Use built-in transports only. Custom endpoints, fetch and socket factories and automatic credential refresh are unavailable live. LMNT, Gladia's dynamic socket and the callback-only Whisper gateway remain fixture-only. Use installVoiceProviderFixtures and Billing's synthetic test setup only in Bun tests. This change does not enable live providers for any application.
+
+## Voice 0.10 routing
+
+Use managedVoiceRouting with a fresh bound adapter factory for each approved render or transcription. Keep offline fixtures isolated. See the Voice 0.10 routing cutover before enabling traffic.

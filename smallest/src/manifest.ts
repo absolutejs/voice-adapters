@@ -10,7 +10,7 @@ export const manifest = defineManifest<Record<never, never>>()({
   identity: {
     category: "voice",
     description:
-      "Require managedVoiceProviders.bind and approved Voice 0.9 transport. Smallest.ai Waves text-to-speech adapter implementing `voice/tts` for `@absolutejs/voice` — lightning-fast streamed speech.",
+      "Require managedVoiceProviders.bind and approved Voice 0.10 transport. Smallest.ai Waves text-to-speech adapter implementing `voice/tts` for `@absolutejs/voice` — lightning-fast streamed speech.",
     docsUrl: "https://github.com/absolutejs/voice-adapters/tree/main/smallest",
     name: "@absolutejs/voice-smallest",
     tagline: "Give your voice assistant a Smallest.ai voice.",
