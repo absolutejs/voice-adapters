@@ -2,7 +2,7 @@
 
 Provider adapters for `@absolutejs/voice`.
 
-These releases support Voice >=0.12.0 and <0.13.0. When adopting Voice 0.2, classify every tool and configure durable write approvals before enabling call actions. See the [Voice migration guide](https://github.com/absolutejs/voice#migrating-to-voice-02). Adapter compatibility does not authorize tool calls or paid sessions.
+These releases support Voice >=0.13.0 and <0.14.0. When adopting Voice 0.2, classify every tool and configure durable write approvals before enabling call actions. See the [Voice migration guide](https://github.com/absolutejs/voice#migrating-to-voice-02). Adapter compatibility does not authorize tool calls or paid sessions.
 
 ## Speech to text
 
@@ -113,3 +113,7 @@ Review the Voice 0.11 caller memory cutover before reconnecting existing session
 ## Voice 0.12 diagnostics
 
 Use managedVoiceDiagnostics for operational exports. Stop old sink workers and review legacy copies before activation. See the [Voice migration guide](https://github.com/absolutejs/voice#voice-012-diagnostics).
+
+## Voice 0.13 workflows
+
+Use managedVoiceWorkflows for post-call work. Review legacy tasks, webhook and integration history offline before activation. See the [Voice migration guide](https://github.com/absolutejs/voice#voice-013-post-call-workflows).
