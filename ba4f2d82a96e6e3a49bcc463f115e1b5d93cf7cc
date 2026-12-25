@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest ba4f2d82a96e6e3a49bcc463f115e1b5d93cf7cc tree 0fd5d18b13b59410b50b29fa02b502ee0cc1c6c9 1.4.5+absolute.2.a7733435c\n503a1436870f05fe21ee44fbfb52062ec7477d291f8ee01bde4c8be729499025  voice-openai-whisper.tgz\n714718f45688de43cc38b61cbfd9fc76e29a8f2fc31adf2c0d3dcc712b2cf1b9  proof.json\n63113947dafa7e07880fd958abdcc5ab5254c4f2fc2dc5a8405aaeca567b2c5a  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\nvoice-openai-whisper.tgz UIT6DoDh/LfdBM/zCNfcnDOKTJ1hl/URPvA7M2DtjmI5HcWxrZQaGdIhgbZfCRtChCUVThv+DYCKUU+mbToZAg==\n",
+  "signature": "Gablc5Zgb7VoeWOLfv4tEdCbxLvq0v+upr6FbMQ09eHaI+RWBxhihtzdy/qAy/StSI1VEXrloDFOK36XPNj7CQ=="
+}
