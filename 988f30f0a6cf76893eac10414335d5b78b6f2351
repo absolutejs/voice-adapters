@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest @absolutejs/voice-openai-whisper@0.2.3 commit 988f30f0a6cf76893eac10414335d5b78b6f2351 tree c98f795c4adb4c5ae5ffe8c29222d0d2af6e12b7 signed build 64268ba4d87c276aeed4e274d42c2e61206c4a4b\nnpm integrity sha512-CHGXd0nKaZ/+Rb/AYcDHloAvM8aVc+PaNk8mSRYVNwYNRSPGUyh7ZLksDwxD3uDJJIuWNG6qxaZLbFwTkLryxw==\ne5bbe57b4a2bc6e2100139e092f4a96d2fdece0e3e1a4a5dbc69a49b823bc506  voice-openai-whisper.tgz\n8e7aadc4811003b680881d40bef7dd48d7ba181cbbfca649f6c643eb4a591301  proof.json\nf2f96d75c748e1e8786f8ea66ff59676b9529ae5d31e74a08e14fc98598cac1a  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\nvoice-openai-whisper.tgz GUyv3muC9vT8UlGjjFtc5Q7gJZro4JjaWOtUbP/csa+UhnL3jTUQPbUQ4fJBKde8h94a38mF90taS+4PwFtkBw==\n",
+  "signature": "c4t5gMFGd/IxFE9Md13tdhZWUuRuHudzDGaSooT/Hr0PUCjJgXEd9BvIbNatykoIs6Z+d0AApoz8CVAWlILxBg=="
+}
