@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest 06660c08af4faf92a0d82271171e0ac0214010d4 tree e8611b329f409bdad684a0abdcd04e8f35562f4d 1.4.5+absolute.2.a7733435c\n944ef5f8ad0b649b42b3def8e260e752b77a7a43b50ad14801da087007c34754  voice-lmnt.tgz\n12598ba83fa4be1f69be482c85229318ba93f124b649806f5e853ada71c082c4  proof.json\ne0c6ecbb88fed36b3feb7aba0bbb217e77344f8498a9547540527285e034e58b  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\nvoice-lmnt.tgz t6a8DU+RJHyPSB0PI8SbR/nPF9V4QLlUY7Y2xRosg9fGMElS3FzPm9B/2Vjbg465eVv44JuIHCWHHOEqcV1lAQ==\n",
+  "signature": "LRrD2p9S7g8fxyTFt2cAtkMO1c2jJ5GxdvRL5YLuvQ/gS9n2kNYlbM+mNSvID6Of5P7+wGoN/lqlsPZHseFtBw=="
+}
