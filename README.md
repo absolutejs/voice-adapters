@@ -2,7 +2,7 @@
 
 Provider adapters for `@absolutejs/voice`.
 
-These releases support Voice >=0.1.3 and <0.5.0. When adopting Voice 0.2, classify every tool and configure durable write approvals before enabling call actions. See the [Voice migration guide](https://github.com/absolutejs/voice#migrating-to-voice-02). Adapter compatibility does not authorize tool calls or paid sessions.
+These releases support Voice >=0.1.3 and <0.6.0. When adopting Voice 0.2, classify every tool and configure durable write approvals before enabling call actions. See the [Voice migration guide](https://github.com/absolutejs/voice#migrating-to-voice-02). Adapter compatibility does not authorize tool calls or paid sessions.
 
 ## Speech to text
 
@@ -73,8 +73,12 @@ Use BVM with the repository’s `.bun-version` to run the offline tests on `1.4.
 
 ## Voice 0.3 compatibility
 
-These adapters accept Voice 0.4 and 0.3 alongside earlier compatible releases. Hosts using recording must migrate to managedVoiceRecordings and supply a verified session permit before enabling capture. Follow the [Voice migration instructions](https://github.com/absolutejs/voice#recording-migration-for-voice-03). Provider compatibility does not attest service availability. LMNT remains retired.
+These adapters accept Voice 0.5, 0.4 and 0.3 alongside earlier compatible releases. Hosts using recording must migrate to managedVoiceRecordings and supply a verified session permit before enabling capture. Follow the [Voice migration instructions](https://github.com/absolutejs/voice#recording-migration-for-voice-03). Provider compatibility does not attest service availability. LMNT remains retired.
 
 ## Voice 0.4 campaigns
 
 Use managedVoiceCampaigns for live dialing. Stop legacy workers and complete the reviewed migration before enabling calls. Speech adapters do not establish carrier authorization.
+
+## Voice 0.5 campaigns
+
+Use the reviewed campaign authority and signed callbacks for live calls. See the [Voice operations guide](https://github.com/absolutejs/voice#voice-05-campaign-operations). The adapter peer range does not verify carrier account terms.

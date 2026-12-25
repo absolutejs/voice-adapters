@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Support Voice 0.5 campaign authority alongside compatible earlier releases."
+				}
+			],
+			"date": "2026-12-25",
+			"version": "0.1.5"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Support Voice 0.4 managed campaign releases alongside compatible earlier versions."
 				}
 			],
