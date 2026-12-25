@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest @absolutejs/voice-soniox@0.2.3 commit 9472414d829f48f79231075769380b5a439e78cd tree a6a13810a34e2586a1770610ac8b33d9da80b324 signed build 8ba6c65abbebb12114f46cece0750079a5afd85b\nnpm integrity sha512-S5oXYaIfczB4+c3WMYuXm/dn1OROEVc71oGFu9Rv8M8f9SoCngJDYjpEg8KryawV7pMWbYJeOnEn5+WBiaUdqw==\n3ac1d89819775b71bc55405a2db517272f0f7c7366ecbc54d978c27ef1ba9cbf  voice-soniox.tgz\nc83785b0843ef6cbd6149ef06ad83dd7e942ca0cc576c70b6bbf95af87af6aae  proof.json\n255fa62aaa7fbdad0d77d8983199f99ce0e2f5f618eb327a68dae6938abb671c  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\nvoice-soniox.tgz omJZWHFM8JEjj5badWcGd0juw5xcusu8qgyc4eSVXtO07E9TpNIwXOGClwWZBGKJ+L3PVgS00FUceZAEtb1eBA==\n",
+  "signature": "LFn1htNbhAafZc24JY06sMhM1eGgnV+nJFwiBH9WiKygwdQtLmH6v/3xP264IUVZfZdL1lz7qRMDE9y7st0YAQ=="
+}
