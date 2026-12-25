@@ -10,7 +10,7 @@ export const manifest = defineManifest<Record<never, never>>()({
   identity: {
     category: "voice",
     description:
-      "Require managedVoiceProviders.bind and approved Voice 0.10 transport. Rime text-to-speech adapter implementing `voice/tts` for `@absolutejs/voice` — fast conversational speech tuned for phone calls.",
+      "Require managedVoiceProviders.bind and approved Voice 0.11 transport. Rime text-to-speech adapter implementing `voice/tts` for `@absolutejs/voice` — fast conversational speech tuned for phone calls.",
     docsUrl: "https://github.com/absolutejs/voice-adapters/tree/main/rime",
     name: "@absolutejs/voice-rime",
     tagline: "Give your voice assistant a natural Rime voice.",

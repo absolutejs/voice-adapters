@@ -2,7 +2,7 @@
 
 Provider adapters for `@absolutejs/voice`.
 
-These releases support Voice >=0.10.0 and <0.11.0. When adopting Voice 0.2, classify every tool and configure durable write approvals before enabling call actions. See the [Voice migration guide](https://github.com/absolutejs/voice#migrating-to-voice-02). Adapter compatibility does not authorize tool calls or paid sessions.
+These releases support Voice >=0.11.0 and <0.12.0. When adopting Voice 0.2, classify every tool and configure durable write approvals before enabling call actions. See the [Voice migration guide](https://github.com/absolutejs/voice#migrating-to-voice-02). Adapter compatibility does not authorize tool calls or paid sessions.
 
 ## Speech to text
 
@@ -105,3 +105,7 @@ Pass an AbortSignal and close explicitly. Close discards unsent input. Call Goog
 ## Voice 0.10 routing
 
 Use managedVoiceRouting with a fresh bound adapter factory for each approved render or transcription. Keep offline fixtures isolated. See the Voice 0.10 routing cutover before enabling traffic.
+
+## Voice 0.11 context
+
+Review the Voice 0.11 caller memory cutover before reconnecting existing sessions. Use verified context for retrieval and cross-session history.
