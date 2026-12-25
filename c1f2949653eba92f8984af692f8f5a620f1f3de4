@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest c1f2949653eba92f8984af692f8f5a620f1f3de4 tree 2a65b07355f437e4b34dbcf93d2457ef780947d2 1.4.5+absolute.2.a7733435c\n49f1b7a0d9435fb4abb96f54c54ec7461619cd787232536bb85d8b6886c82c97  voice-gladia.tgz\n0a29d4cd7a3e304a9fb928f117ebcc778367c90e186d64afb8443f6beba7fa3d  proof.json\n1a43c1042cb6d77005e73e20f0fcd44a43e0a9147b8411c2b77b028537c73417  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\nvoice-gladia.tgz PrSH4EbyBWvLijvNU0eTSIn/QdsJ2sSI/rLrTYMVk3i8gEAS+gpFzhB/PsEA7HRIm5krVqtvafpPbe608IepAQ==\n",
+  "signature": "le8Eteq/cTIkb1JPwMOReE0QJIKi7rko1FRik+3zFUi6DUAM0CQR3yamb5THAJiL8x1jfZ4TvVd8aVADCUI3AA=="
+}
