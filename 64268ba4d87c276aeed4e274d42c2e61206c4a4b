@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest 64268ba4d87c276aeed4e274d42c2e61206c4a4b tree c98f795c4adb4c5ae5ffe8c29222d0d2af6e12b7 1.4.5+absolute.2.a7733435c\ne0267613ff414b8b1ffa6f93c51756e1885c92436fc2ca2265cf37794e7a0735  voice-cartesia.tgz\n8e7aadc4811003b680881d40bef7dd48d7ba181cbbfca649f6c643eb4a591301  proof.json\nf2f96d75c748e1e8786f8ea66ff59676b9529ae5d31e74a08e14fc98598cac1a  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\nvoice-cartesia.tgz 8SD4pyWXl6B6erp+U+G0dOxuoG5nHl4SQkn/6BNubgXMqdDFQzXpMr1avZ4izBcj2pxC4Agejr0JFw7Sr+qQCw==\n",
+  "signature": "dRR21MTd4iY+RKzLu7nCx7GqYj9TR90ARgSrcbzHtlTcyuO/uQRDNL0u9k/gEJAuFWZGnBiK1g+onaPZrqsLDw=="
+}
