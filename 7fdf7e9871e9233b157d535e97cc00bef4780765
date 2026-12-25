@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest @absolutejs/voice-speechmatics@0.1.5 commit 7fdf7e9871e9233b157d535e97cc00bef4780765 tree b7e74da17be9c59114cef2ce6543e7f4611d1551 signed build e770c9a2418bfaafe201ec66ef433e8f1b5b5931\nnpm integrity sha512-BQBZIDcsVezCwpFtlGzhjrSiLnJcmYiquUC52z/9cOwFFpf1S3+toYTzS1TJz9/H0J25I/qYeX8Zzuge2h0oVg==\n48866076beb00f5a64c15db0ca65b8621098ff003d8298a562d0fcbb6534eb8d  voice-speechmatics.tgz\n1e60417f0f2ec3d061f4f0bbfd7efc063d2b2c0583acff3ccbb5be4190076bb7  proof.json\n6be9c97f84a79d4daee00ff4f45bb34491c78b3701a1c3dfdb11e3aea2e2a052  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\nvoice-speechmatics.tgz /6QICZYX+KdOUzchFLC2S9G2IAbMuDMlGakPkMhmtEDF5EBkNBq43uzATAQuHwCSjPUdb018RgvE52L0xBVoBg==\n",
+  "signature": "ZlAu1G0SnlJvKN0D+AXTBLqCQ0UY79ZTSze/G3Pxz1WBviPMpkZI5RJMXJ95mRh5teaRDQZ15XeEXaXZqdM1Bw=="
+}
