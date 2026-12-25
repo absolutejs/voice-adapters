@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Support Voice 0.12 managed diagnostics."
+				}
+			],
+			"date": "2026-12-25",
+			"version": "0.2.3"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Support Voice 0.11 protected context."
 				}
 			],
