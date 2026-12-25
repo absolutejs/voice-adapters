@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest 62300433f844e72d3842aac4f5f8a85bfa2c4f86 tree db8d0b63680c88880b12effdd823011633def957 1.4.5+absolute.2.a7733435c\nc27e18282ae038d60410ea6f541bbfb025fa05887a2a9ddc8037f35c7a1542b6  voice-azure.tgz\nd6c85e85df202e4aa18357bb3d2b30e9e062943294bdaa0b8b71697af46bffe1  proof.json\n2ad47a0f71e6695ea131e0d8a18f27efa775de388a8f986c4065befa040b6897  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\nvoice-azure.tgz MFcdV3Mqiw2oYrpt+eVySgutWrH8gNv/NanVOnQo5G4K7IuE4fMd9QZVnOkJYCQ6y4QYGegYTiWas4PE3VWGCw==\n",
+  "signature": "HBNEx9UVCV0+9vljr8eY1VvOO25iVNAOxoJk8ObLdJA4FN8zliZeLRaDk8h3s5iPJCsOnqyuMq+yUwoCwiPMDw=="
+}
