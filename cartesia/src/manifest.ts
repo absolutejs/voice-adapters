@@ -10,7 +10,7 @@ export const manifest = defineManifest<Record<never, never>>()({
   identity: {
     category: "voice",
     description:
-      "Require managedVoiceProviders.bind and approved Voice 0.11 transport. Cartesia Sonic text-to-speech adapter implementing `voice/tts` for `@absolutejs/voice` — low-latency streamed audio over WebSocket or HTTP.",
+      "Require managedVoiceProviders.bind and approved Voice 0.12 transport. Cartesia Sonic text-to-speech adapter implementing `voice/tts` for `@absolutejs/voice` — low-latency streamed audio over WebSocket or HTTP.",
     docsUrl: "https://github.com/absolutejs/voice-adapters/tree/main/cartesia",
     name: "@absolutejs/voice-cartesia",
     tagline: "Give your voice assistant a natural Cartesia voice.",
