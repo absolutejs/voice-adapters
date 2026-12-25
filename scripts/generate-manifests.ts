@@ -20,8 +20,8 @@ import { format } from 'prettier';
 const CHECK_MODE = process.argv.includes('--check');
 /* 0.1.3 is the first voice whose markVoiceFailure reads the status of a
  * refused WebSocket upgrade; every adapter marks its failures with it. */
-const VOICE_RANGE = '>=0.1.3 <0.8.0';
-const VOICE_TESTED = '0.7.0';
+const VOICE_RANGE = '>=0.1.3 <0.9.0';
+const VOICE_TESTED = '0.8.0';
 const mismatches: string[] = [];
 
 type VendorContract = 'voice/realtime' | 'voice/stt' | 'voice/tts';

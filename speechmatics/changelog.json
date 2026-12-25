@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Support Voice 0.8 browser authority alongside compatible earlier releases."
+				}
+			],
+			"date": "2026-12-25",
+			"version": "0.1.8"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Support Voice 0.7 carrier operations alongside compatible earlier releases."
 				}
 			],
