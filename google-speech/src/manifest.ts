@@ -13,7 +13,7 @@ export const manifest = defineManifest<Record<never, never>>()({
   identity: {
     category: "voice",
     description:
-      "Require managedVoiceProviders.bind and approved Voice 0.12 transport. Google Cloud Speech-to-Text adapters implementing `voice/stt` for `@absolutejs/voice`: `googleSpeech` (buffered REST, simplest auth) plus `googleSpeechStream` (gRPC streaming partials, token auth) for real-time transcripts.",
+      "Require managedVoiceProviders.bind and approved Voice 0.13 transport. Google Cloud Speech-to-Text adapters implementing `voice/stt` for `@absolutejs/voice`: `googleSpeech` (buffered REST, simplest auth) plus `googleSpeechStream` (gRPC streaming partials, token auth) for real-time transcripts.",
     docsUrl:
       "https://github.com/absolutejs/voice-adapters/tree/main/google-speech",
     name: "@absolutejs/voice-google-speech",

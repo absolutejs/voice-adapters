@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Support Voice 0.13 managed workflows."
+				}
+			],
+			"date": "2026-12-25",
+			"version": "0.3.4"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Support Voice 0.12 managed diagnostics."
 				}
 			],

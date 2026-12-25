@@ -18,9 +18,9 @@ for (const workspace of rootPackage.workspaces) {
 
     expect(packageJson.dependencies?.["@absolutejs/voice"]).toBeUndefined();
     expect(packageJson.peerDependencies?.["@absolutejs/voice"]).toBe(
-      ">=0.12.0 <0.13.0",
+      ">=0.13.0 <0.14.0",
     );
-    expect(packageJson.devDependencies?.["@absolutejs/voice"]).toBe("0.12.0");
+    expect(packageJson.devDependencies?.["@absolutejs/voice"]).toBe("0.13.0");
   });
 }
 
