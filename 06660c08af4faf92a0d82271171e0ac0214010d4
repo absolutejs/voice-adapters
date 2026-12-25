@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest 06660c08af4faf92a0d82271171e0ac0214010d4 tree e8611b329f409bdad684a0abdcd04e8f35562f4d 1.4.5+absolute.2.a7733435c\n48fcebc1de4a5a016d31c3f74f22d02c708c4a250288d570dc77fcf9cc4696f3  voice-gemini.tgz\n12598ba83fa4be1f69be482c85229318ba93f124b649806f5e853ada71c082c4  proof.json\ne0c6ecbb88fed36b3feb7aba0bbb217e77344f8498a9547540527285e034e58b  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\nvoice-gemini.tgz qbKde1p1JwRF3NXUaU8qziAK0Lrk5CBTN/NKoMJkkjNdFB0iefaVXDgt29xNtMfV5mFupHF8aeqko56WSSLpCQ==\n",
+  "signature": "3nDzwplsPoRQU56g5PETC9qjzpIRmmDdG8HEzfIugShfFBW7f3g53Uiv+RsetY3LZpyGTaSKBvrnDrUF03H+CA=="
+}
