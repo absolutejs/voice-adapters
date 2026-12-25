@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest bcc53da8600fceeda5c88c369f82380aa16d3b33 tree e6033f82774d1110e224daef3938954fbfee129e 1.4.5+absolute.2.a7733435c\n451cd86bd700bdd544dcd845b33b629a9309d9bf825d5b9f756f415f0ea03f85  voice-google-speech.tgz\n91383c0ac5356941594d620be5a0242e8c4e8936282fd2a52ec195a56cc25066  proof.json\n2e139c454ee1d9daad36ad7631c908cfd49e8978421b90eddcec9862c9887772  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\nvoice-google-speech.tgz NeH//k7BqfH2aGrHtOfOuUZLqeguheySyLweMTwcxdv3rydvUqvDkUCzoSP18YIqPnkBhkUTfpx3wmOzTmoGDw==\n",
+  "signature": "WLBxDfwE6M9VYLCxWP9no9t6X0HhaKUs9cn+kntiEhNV+y1RP2AbqsUEKwMDdlz2BJLseZt/ugiQkYl2uEKVAA=="
+}
