@@ -2,7 +2,7 @@
 
 Provider adapters for `@absolutejs/voice`.
 
-These releases support Voice >=0.1.3 and <0.6.0. When adopting Voice 0.2, classify every tool and configure durable write approvals before enabling call actions. See the [Voice migration guide](https://github.com/absolutejs/voice#migrating-to-voice-02). Adapter compatibility does not authorize tool calls or paid sessions.
+These releases support Voice >=0.1.3 and <0.7.0. When adopting Voice 0.2, classify every tool and configure durable write approvals before enabling call actions. See the [Voice migration guide](https://github.com/absolutejs/voice#migrating-to-voice-02). Adapter compatibility does not authorize tool calls or paid sessions.
 
 ## Speech to text
 
@@ -82,3 +82,7 @@ Use managedVoiceCampaigns for live dialing. Stop legacy workers and complete the
 ## Voice 0.5 campaigns
 
 Use the reviewed campaign authority and signed callbacks for live calls. See the [Voice operations guide](https://github.com/absolutejs/voice#voice-05-campaign-operations). The adapter peer range does not verify carrier account terms.
+
+## Voice 0.6
+
+Use managedVoiceInbound for carrier routes. Stop legacy writers and review event fences before activation. See the Voice 0.6 inbound cutover instructions. Provider adapters do not authorize carrier sessions.
