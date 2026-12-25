@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Support Voice 0.4 managed campaign releases alongside compatible earlier versions."
+				}
+			],
+			"date": "2026-12-25",
+			"version": "0.2.4"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Support Voice 0.3 recording safeguards alongside existing compatible Voice releases. Show the required turn gateway and authorization callback in the setup recipe."
 				}
 			],
