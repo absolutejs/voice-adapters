@@ -10,7 +10,7 @@ export const manifest = defineManifest<Record<never, never>>()({
   identity: {
     category: "voice",
     description:
-      "Require managedVoiceProviders.bind and approved Voice 0.9 transport. Deepgram real-time speech-to-text adapter implementing `voice/stt` for `@absolutejs/voice` — conversational Flux models with native end-of-turn detection, key terms, and keep-alive handling.",
+      "Require managedVoiceProviders.bind and approved Voice 0.10 transport. Deepgram real-time speech-to-text adapter implementing `voice/stt` for `@absolutejs/voice` — conversational Flux models with native end-of-turn detection, key terms, and keep-alive handling.",
     docsUrl: "https://github.com/absolutejs/voice-adapters/tree/main/deepgram",
     name: "@absolutejs/voice-deepgram",
     tagline: "Turn callers’ speech into text with Deepgram.",
