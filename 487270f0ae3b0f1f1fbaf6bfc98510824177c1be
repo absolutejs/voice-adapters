@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest @absolutejs/voice-neets@0.1.4 commit 487270f0ae3b0f1f1fbaf6bfc98510824177c1be tree 90409e451bed809283162a944154c1b4c48c8208 signed build a9b43171e28d0f33dac8cffb387e7876454bd39f\nnpm integrity sha512-MkwmBD77eMwNkI6/Z6UDhnTjyZJD7zd8BbEzhvZbWINHEe57hVS2Rafx3gxVS4zf6XIsEBtHJEINorP89Jb5sA==\n558d0c06fe1abec0903ce6e4c0648458e1611f198b4b8d3e184601f0501e35f6  voice-neets.tgz\n7b37491e324d949cae7214a51b4cecf28cd307954490a2602de700717f40214a  proof.json\n2dcddbead2d7627269b6a1c9c460d2f7c5ae1ebae8bfdbbc373023c1464086d9  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\nvoice-neets.tgz kZ5x+wBcrwramt/Yt3Qt1ueH1vUCSFc81XTwzbNcR+V2p7CMkxC40wbntW5Gkr6JXWmwsVjxc+9IMTws7LW3Bw==\n",
+  "signature": "g4hkNAN0Tfbyg44P5RftXsxBoXEpCrPFx8GPBQimWakbFrFOts4Tt5/+wRRHVwFDRlnIInJwYik2x+fT7JJmBw=="
+}
