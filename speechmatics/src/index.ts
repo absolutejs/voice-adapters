@@ -1,7 +1,13 @@
-import { guardVoiceAdapter } from "@absolutejs/voice/spend";
+import {
+  guardVoiceAdapter,
+  voiceProviderAdapter,
+} from "@absolutejs/voice/spend";
 import { speechmatics as rawspeechmatics } from "./speechmatics";
 export const speechmatics: typeof rawspeechmatics = (...args) =>
-  guardVoiceAdapter(rawspeechmatics(...args), "speechmatics");
+  guardVoiceAdapter(
+    voiceProviderAdapter("speechmatics", rawspeechmatics, args[0]),
+    "speechmatics",
+  );
 export type {
   SpeechmaticsAudioEncoding,
   SpeechmaticsDiarizationMode,

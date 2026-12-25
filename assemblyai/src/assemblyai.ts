@@ -1,3 +1,4 @@
+import { voiceProviderSocket } from "@absolutejs/voice/spend";
 import { classifyVoiceFailure, markVoiceFailure } from "@absolutejs/voice";
 import type {
   STTAdapter,
@@ -315,7 +316,7 @@ export const assemblyai = (config: AssemblyAISTTOptions): STTAdapter => ({
     const runtimeOptions = options as AssemblyAIAdapterOpenOptions;
     const listeners = createListenerMap();
     const deduper = createSignalDeduper();
-    const ws = new WebSocket(
+    const ws = voiceProviderSocket(
       buildUrl(config, {
         languageStrategy: runtimeOptions.languageStrategy,
         lexiconTerms: collectLexiconTerms(runtimeOptions),
@@ -333,8 +334,18 @@ export const assemblyai = (config: AssemblyAISTTOptions): STTAdapter => ({
     const pendingMessages: Array<ArrayBuffer | ArrayBufferView> = [];
     const waitForOpen = new Promise<void>((resolve, reject) => {
       ws.addEventListener(
+        "close",
+        () => {
+          pendingMessages.length = 0;
+          terminated = true;
+          reject(new Error("AssemblyAI closed"));
+        },
+        { once: true },
+      );
+      ws.addEventListener(
         "open",
         () => {
+          if (terminated) return;
           opened = true;
           while (pendingMessages.length > 0) {
             const next = pendingMessages.shift();
@@ -360,6 +371,7 @@ export const assemblyai = (config: AssemblyAISTTOptions): STTAdapter => ({
       );
     });
 
+    void waitForOpen.catch(() => {});
     ws.addEventListener("message", (event) => {
       try {
         const payload = JSON.parse(String(event.data)) as AssemblyAITurnMessage;
@@ -462,9 +474,7 @@ export const assemblyai = (config: AssemblyAISTTOptions): STTAdapter => ({
         }
 
         terminated = true;
-        try {
-          await waitForOpen;
-        } catch {}
+        pendingMessages.length = 0;
 
         if (opened && ws.readyState === WebSocket.OPEN) {
           ws.send(JSON.stringify({ type: "Terminate" }));

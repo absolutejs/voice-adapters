@@ -1,3 +1,4 @@
+import { voiceProviderSocket } from "@absolutejs/voice/spend";
 import { markVoiceFailure } from "@absolutejs/voice";
 import type { VoiceFailureKind } from "@absolutejs/voice";
 import type {
@@ -214,7 +215,7 @@ export const speechmatics = (config: SpeechmaticsSTTOptions): STTAdapter => {
       const url = resolveSocketUrl(config);
       const factory =
         config.webSocket?.factory ??
-        ((target: string) => new WebSocket(target));
+        ((target: string) => voiceProviderSocket(target));
       const socket = factory(url.toString());
       const connectTimeoutMs =
         config.connectTimeoutMs ?? DEFAULT_CONNECT_TIMEOUT_MS;

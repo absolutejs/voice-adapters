@@ -114,3 +114,7 @@ Deepgram references used for this adapter design:
 [`@absolutejs/voice/health`](https://www.npmjs.com/package/@absolutejs/voice) judges speech per provider. This adapter names itself `deepgram` and says what each failure means by setting `voiceFailure` on the errors it raises. A refused key (`credentials`) or used-up credit (`allowance`) fails the speech check at once, naming Deepgram; rate limits, timeouts and outages count only when they keep happening. Nothing to configure: it needs `@absolutejs/voice` 0.1.3 or later.
 
 Deepgram's own codes are read (INVALID_AUTH and INSUFFICIENT_PERMISSIONS are credentials, ASR_PAYMENT_REQUIRED is allowance), as are the status of a refused upgrade, open timeouts and stream errors.
+
+## Voice 0.9
+
+Use managedVoiceProviders.bind with a single-use grant, the built-in transport and a supervised spending limit. Follow the [Voice provider cutover](https://github.com/absolutejs/voice#voice-09-provider-cutover) before enabling live traffic.

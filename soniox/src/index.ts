@@ -1,7 +1,13 @@
-import { guardVoiceAdapter } from "@absolutejs/voice/spend";
+import {
+  guardVoiceAdapter,
+  voiceProviderAdapter,
+} from "@absolutejs/voice/spend";
 import { soniox as rawsoniox } from "./soniox";
 export const soniox: typeof rawsoniox = (...args) =>
-  guardVoiceAdapter(rawsoniox(...args), "soniox");
+  guardVoiceAdapter(
+    voiceProviderAdapter("soniox", rawsoniox, args[0]),
+    "soniox",
+  );
 export type {
   SonioxAudioEncoding,
   SonioxModel,

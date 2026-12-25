@@ -10,7 +10,7 @@ export const manifest = defineManifest<Record<never, never>>()({
   identity: {
     category: "voice",
     description:
-      "Managed gpt-transcribe speech recognition. Provide a turn gateway and durable authorization callback for each buffered 16 kHz mono turn.",
+      "Offline fixtures only. Managed gpt-transcribe speech recognition. Provide a turn gateway and durable authorization callback for each buffered 16 kHz mono turn.",
     docsUrl:
       "https://github.com/absolutejs/voice-adapters/tree/main/openai-whisper",
     name: "@absolutejs/voice-openai-whisper",

@@ -1,3 +1,4 @@
+import { voiceProviderGrpc } from "@absolutejs/voice/spend";
 import { markVoiceFailure } from "@absolutejs/voice";
 import type { VoiceFailureKind } from "@absolutejs/voice";
 import {
@@ -154,12 +155,20 @@ const defaultTransportFactory = async ({
   path,
 }: GoogleSpeechStreamTransportFactoryInput): Promise<GoogleSpeechStreamTransport> => {
   const http2 = (await import("node:http2")) as typeof import("node:http2");
+  const wire = await voiceProviderGrpc(authority, path);
+  wire?.check();
   const session = http2.connect(`https://${authority}`);
   const stream = session.request({
     ":method": "POST",
     ":path": path,
     ...headers,
   });
+  const terminate = () => {
+    stream.destroy();
+    session.destroy();
+  };
+  wire?.signal.addEventListener("abort", terminate, { once: true });
+  let received = 0;
   const dataHandlers = new Set<(chunk: Uint8Array) => void>();
   const endHandlers = new Set<(trailers: Record<string, string>) => void>();
   const errorHandlers = new Set<(error: Error) => void>();
@@ -186,6 +195,13 @@ const defaultTransportFactory = async ({
     }
   });
   stream.on("data", (chunk: Buffer | string) => {
+    if (wire) {
+      received += Buffer.byteLength(chunk);
+      if (received > 16777216 || wire.signal.aborted) {
+        wire.stop();
+        return;
+      }
+    }
     const view: Uint8Array =
       typeof chunk === "string"
         ? new TextEncoder().encode(chunk)
@@ -203,6 +219,10 @@ const defaultTransportFactory = async ({
 
   return {
     close: async () => {
+      if (wire) {
+        terminate();
+        return;
+      }
       try {
         stream.end();
       } catch {}
@@ -228,7 +248,11 @@ const defaultTransportFactory = async ({
         errorHandlers.delete(handler);
       };
     },
-    send: (frame) => {
+    send: async (frame) => {
+      if (wire) {
+        await wire.step("grpc-frame", frame);
+        wire.check();
+      }
       stream.write(frame);
     },
   };
@@ -329,11 +353,17 @@ export const googleSpeechStream = (
       const unbindEnd = transport.onEnd((trailers) => {
         if (closed) return;
         closed = true;
-        const status = trailers["grpc-status"] ?? "0";
+        const status =
+          trailers["grpc-status"] ?? (config.transport ? "0" : "2");
         const code = Number(status);
         const message = trailers["grpc-message"];
         const httpStatus = trailers["http-status"];
-        if (Number.isFinite(code) && code !== 0) {
+        if (
+          !Number.isFinite(code) ||
+          code !== 0 ||
+          (!config.transport &&
+            (status !== "0" || !!httpStatus || buffer.length > 0))
+        ) {
           void emit(listeners, "error", {
             code: status,
             error: grpcFailure(status, message),
@@ -370,9 +400,17 @@ export const googleSpeechStream = (
       const handleFrame = async (frame: ParsedFrame) => {
         if (frame.isTrailer) {
           const trailers = parseTrailerPayload(frame.payload);
-          const status = trailers["grpc-status"] ?? "0";
+          const status =
+            trailers["grpc-status"] ?? (config.transport ? "0" : "2");
           const code = Number(status);
-          if (Number.isFinite(code) && code !== 0) {
+          if (
+            !Number.isFinite(code) ||
+            code !== 0 ||
+            (!config.transport &&
+              (status !== "0" ||
+                !!trailers["http-status"] ||
+                buffer.length > 0))
+          ) {
             await emit(listeners, "error", {
               code: status,
               error: grpcFailure(status, trailers["grpc-message"]),

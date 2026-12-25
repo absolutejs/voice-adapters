@@ -1,7 +1,13 @@
-import { guardVoiceAdapter } from "@absolutejs/voice/spend";
+import {
+  guardVoiceAdapter,
+  voiceProviderAdapter,
+} from "@absolutejs/voice/spend";
 import { elevenlabs as rawelevenlabs } from "./elevenlabs";
 export const elevenlabs: typeof rawelevenlabs = (...args) =>
-  guardVoiceAdapter(rawelevenlabs(...args), "elevenlabs");
+  guardVoiceAdapter(
+    voiceProviderAdapter("elevenlabs", rawelevenlabs, args[0]),
+    "elevenlabs",
+  );
 export type {
   ElevenLabsOutputFormat,
   ElevenLabsTTSModel,

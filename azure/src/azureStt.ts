@@ -1,3 +1,4 @@
+import { voiceProviderSocket } from "@absolutejs/voice/spend";
 import { classifyVoiceFailure, markVoiceFailure } from "@absolutejs/voice";
 import { randomUUID } from "node:crypto";
 import type {
@@ -230,7 +231,7 @@ export const azureSTT = (config: AzureSTTOptions): STTAdapter => {
       const socketFactory =
         config.webSocket?.factory ??
         ((target: string, hdrs: Record<string, string>) =>
-          new WebSocket(target, {
+          voiceProviderSocket(target, {
             headers: hdrs,
           } as unknown as string[]));
       const socket = socketFactory(url.toString(), headers);

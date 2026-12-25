@@ -174,7 +174,7 @@ export const googleSpeech = (config: GoogleSpeechSTTOptions): STTAdapter => {
   const fetchImpl = config.fetch ?? globalThis.fetch;
   const maxBufferedBytes =
     config.maxBufferedBytes ?? DEFAULT_MAX_BUFFERED_BYTES;
-  const flushOnClose = config.flushOnClose ?? true;
+  if (config.flushOnClose) throw Error("Use explicit flush");
 
   return {
     kind: "stt",
@@ -194,6 +194,7 @@ export const googleSpeech = (config: GoogleSpeechSTTOptions): STTAdapter => {
       let flushSeq = 0;
 
       const flush = async () => {
+        if (closed || openOptions.signal?.aborted) throw Error("Closed");
         if (buffers.length === 0) return;
         const pcm = concatBuffers(buffers);
         buffers.length = 0;
@@ -299,11 +300,8 @@ export const googleSpeech = (config: GoogleSpeechSTTOptions): STTAdapter => {
         close: async (reason?: string) => {
           if (closed) return;
           closed = true;
-          if (flushOnClose) {
-            try {
-              await flush();
-            } catch {}
-          }
+          buffers.length = 0;
+          bufferedBytes = 0;
           await emit(listeners, "close", {
             reason,
             recoverable: false,
@@ -326,7 +324,7 @@ export const googleSpeech = (config: GoogleSpeechSTTOptions): STTAdapter => {
               `@absolutejs/voice-google-speech buffer overflow: maxBufferedBytes=${String(maxBufferedBytes)}. Call session.flush() between turns.`,
             );
           }
-          buffers.push(bytes);
+          buffers.push(new Uint8Array(bytes));
           bufferedBytes += bytes.byteLength;
         },
       };

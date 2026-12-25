@@ -1,7 +1,13 @@
-import { guardVoiceAdapter } from "@absolutejs/voice/spend";
+import {
+  guardVoiceAdapter,
+  voiceProviderAdapter,
+} from "@absolutejs/voice/spend";
 import { gemini as rawgemini } from "./gemini";
 export const gemini: typeof rawgemini = (...args) =>
-  guardVoiceAdapter(rawgemini(...args), "gemini");
+  guardVoiceAdapter(
+    voiceProviderAdapter("gemini", rawgemini, args[0]),
+    "gemini",
+  );
 export type {
   GeminiLiveAdapterOptions,
   GeminiLiveModel,

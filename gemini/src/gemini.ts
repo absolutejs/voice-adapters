@@ -1,3 +1,4 @@
+import { voiceProviderSocket } from "@absolutejs/voice/spend";
 import { classifyVoiceFailure, markVoiceFailure } from "@absolutejs/voice";
 import type {
   AudioChunk,
@@ -226,7 +227,7 @@ export const gemini = (config: GeminiLiveAdapterOptions): RealtimeAdapter => ({
   name: "gemini",
   open: (options) => {
     const listeners = createListenerMap();
-    const ws = new WebSocket(config.baseUrl ?? LIVE_API_URL, {
+    const ws = voiceProviderSocket(config.baseUrl ?? LIVE_API_URL, {
       headers: {
         "x-goog-api-key": config.apiKey,
       },

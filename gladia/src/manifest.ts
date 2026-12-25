@@ -10,7 +10,7 @@ export const manifest = defineManifest<Record<never, never>>()({
   identity: {
     category: "voice",
     description:
-      "Gladia real-time speech-to-text adapter implementing `voice/stt` for `@absolutejs/voice` — Solaria models with code-switching for multilingual callers.",
+      "Offline fixtures only. Gladia real-time speech-to-text adapter implementing `voice/stt` for `@absolutejs/voice` — Solaria models with code-switching for multilingual callers.",
     docsUrl: "https://github.com/absolutejs/voice-adapters/tree/main/gladia",
     name: "@absolutejs/voice-gladia",
     tagline: "Turn callers’ speech into text with Gladia.",

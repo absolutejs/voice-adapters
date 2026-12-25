@@ -1,3 +1,4 @@
+import { voiceProviderSocket } from "@absolutejs/voice/spend";
 import { markVoiceFailure } from "@absolutejs/voice";
 import type {
   AudioChunk,
@@ -411,7 +412,7 @@ export const openai = (
           }
         : config;
     const listeners = createListenerMap();
-    const ws = new WebSocket(
+    const ws = voiceProviderSocket(
       `${REALTIME_URL}?model=${encodeURIComponent(
         runtimeConfig.model ?? DEFAULT_MODEL,
       )}`,
