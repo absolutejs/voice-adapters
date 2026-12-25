@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest @absolutejs/voice-google-speech@0.2.2 commit 56010b32456322a0da0a875f1cad18b7a4d2d52f tree 2a65b07355f437e4b34dbcf93d2457ef780947d2 signed build c1f2949653eba92f8984af692f8f5a620f1f3de4\nnpm integrity sha512-/yXnhehLcqj0ab2RirC5/Aw+jwV+tUHEcYTnEYeU/TOBMQPT+mbC/9G2l8fEWxt9hHyCkX6UGUjI5DPG59fwFg==\n2c752ef5646a3feee5355d7be0627cc5aa82e1464fa532eaee35cc2cfac302b2  voice-google-speech.tgz\n0a29d4cd7a3e304a9fb928f117ebcc778367c90e186d64afb8443f6beba7fa3d  proof.json\n1a43c1042cb6d77005e73e20f0fcd44a43e0a9147b8411c2b77b028537c73417  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\nvoice-google-speech.tgz xZXBQWdjciVNfnOUv2lSev1IWYjZO+mnq7mkQK8d0krbj2UktD+20OxjxO+Fv75yxcSnlZKyfx4R/Pg+KsuJBQ==\n",
+  "signature": "zcnqDE2qAXpqJtUJitXnnP36AykUshB7oIs9pXSWnLSwz2Gj8pUrC6zqq9pOjJvCsCvD8OBAutxjoU0x8fS+Bw=="
+}
