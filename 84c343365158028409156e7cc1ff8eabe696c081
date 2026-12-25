@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest @absolutejs/voice-deepgram@0.2.5 commit 84c343365158028409156e7cc1ff8eabe696c081 tree 0fd5d18b13b59410b50b29fa02b502ee0cc1c6c9 signed build ba4f2d82a96e6e3a49bcc463f115e1b5d93cf7cc\nnpm integrity sha512-RRWGK34wpIQbZp21GEqATDf8TW41TQKKGSf/BbHkEi+h5KlrNrcQ6DpJe3QGQd1i8jC9lt67pqSlJVfOzdbNKA==\n8a9fa1c7d5d8daf14d15e0fc1fa93f6937d576831f8fcba26f95b44818445414  voice-deepgram.tgz\n714718f45688de43cc38b61cbfd9fc76e29a8f2fc31adf2c0d3dcc712b2cf1b9  proof.json\n63113947dafa7e07880fd958abdcc5ab5254c4f2fc2dc5a8405aaeca567b2c5a  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\nvoice-deepgram.tgz UgOARJX7dpMwoM1jhO4kdjDS/dNoM50kYa1g/xlmpRmlBlJtCG1/5jvyPwO7QtJm0gfMZ2kTSnQI9g99/y7/Ag==\n",
+  "signature": "cRRX8LU7NWxkJq4X388dEJiCiScQ6ILK7x+hLwRXWrfI6P8gYeX+Nsxy+gTgR9lrz+ATmFlo6bHgkU0zosGhBQ=="
+}
