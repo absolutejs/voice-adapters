@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest @absolutejs/voice-smallest@0.2.4 commit 8e1e49d16949650c86f0c08010fc30eca5d97aec tree e6033f82774d1110e224daef3938954fbfee129e signed build bcc53da8600fceeda5c88c369f82380aa16d3b33\nnpm integrity sha512-rloLJ+K+LO0PElWwTWjnP3wyGacYTj6Xk/mBItWPZJDewGU66V9tD16XkG0VGCE+WMIbrzvy7btNMBHVd4QGdQ==\ne90025dc0995645bcf4eb5b2b14a475179dd160b93d888f30cfab45583a73897  voice-smallest.tgz\n91383c0ac5356941594d620be5a0242e8c4e8936282fd2a52ec195a56cc25066  proof.json\n2e139c454ee1d9daad36ad7631c908cfd49e8978421b90eddcec9862c9887772  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\nvoice-smallest.tgz GETqR5GK2QaAIpMLuLrURhKQGk+LQslYXYG0t7Mg8e+aoFLD2gUf1qyolQtuABmJBCJWxpjKuCLM8M/21s4BDQ==\n",
+  "signature": "elTrhW28hnxM15erpyh4WcDmcoop5zBHL18T4aw3CEzPfV7NP18kXmoptXw5MwVfQKEzHzlaZbm8SsuXJ7loDw=="
+}
