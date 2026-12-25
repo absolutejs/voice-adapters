@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest @absolutejs/voice-lmnt@0.2.0 commit bc3e09eda1b304a094697564717d0e3ce4998496 tree db8d0b63680c88880b12effdd823011633def957 signed build 62300433f844e72d3842aac4f5f8a85bfa2c4f86\nnpm integrity sha512-0Os3cjf/XIgt9yslQwWgVVYRCnSF/8Q2Btjp3K3dAWlmIVikJDsoSzF/sLUiRjRyrM6ZojB9dN1JiJePQqzTUw==\nbd40b8915c804404da4380eae229e7c10b40a4d783256ef0a632f47a1cba2ae0  voice-lmnt.tgz\nd6c85e85df202e4aa18357bb3d2b30e9e062943294bdaa0b8b71697af46bffe1  proof.json\n2ad47a0f71e6695ea131e0d8a18f27efa775de388a8f986c4065befa040b6897  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\nvoice-lmnt.tgz agzVTx+89IkId0fNkBXC/fNZZ4T+t/kthVk+O/B2hcCsfJq4Quy1tjm9ogpnAHYDzRcyUoJctPXOJKyeF/UeDQ==\n",
+  "signature": "sKfI+RnhMszVkfBoP18quvJzmGoLJAKfaol3fBeluQDEGFsOeF/QB6nacPCU2JYANqVdqixE5YXdl4sQtz51BA=="
+}
