@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest c1f2949653eba92f8984af692f8f5a620f1f3de4 tree 2a65b07355f437e4b34dbcf93d2457ef780947d2 1.4.5+absolute.2.a7733435c\n6b36ec2b0964cb674dd264d2269c44617468e52f486af200a4e5f2f6e8f8c49f  voice-elevenlabs.tgz\n0a29d4cd7a3e304a9fb928f117ebcc778367c90e186d64afb8443f6beba7fa3d  proof.json\n1a43c1042cb6d77005e73e20f0fcd44a43e0a9147b8411c2b77b028537c73417  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\nvoice-elevenlabs.tgz hhynhNkcXm+yjgJbilSinqKeoSzGxU1ev+/mJX5Gn9ib6caGgkMc8UpsTGHz2kJIfYYtGbysLPwMxcuEC9csAg==\n",
+  "signature": "dDuRE02CsnIMmyNBU4exSa/D6zBfKuJlcDvyw4vgbFHQg+q1fU5Z63kigWUuTb1fRw32f9TgZV0HBuQhjERqBg=="
+}
