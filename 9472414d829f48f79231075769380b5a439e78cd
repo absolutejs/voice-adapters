@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest @absolutejs/voice-azure@0.2.3 commit 9472414d829f48f79231075769380b5a439e78cd tree a6a13810a34e2586a1770610ac8b33d9da80b324 signed build 8ba6c65abbebb12114f46cece0750079a5afd85b\nnpm integrity sha512-acTQVKbG8lu6oBeIdgRbiOLusiTjZnYAL+NUxEgBxKYmCPTpXrcwd1fpCLWhgrZPjQgm8AXDE8cpBYhZSukdwg==\nf089097c2277e6a5819a87f6447a0ec12cef465fa4b4a29ab4f7cbbaa8e97a12  voice-azure.tgz\nc83785b0843ef6cbd6149ef06ad83dd7e942ca0cc576c70b6bbf95af87af6aae  proof.json\n255fa62aaa7fbdad0d77d8983199f99ce0e2f5f618eb327a68dae6938abb671c  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\nvoice-azure.tgz 3Ma/w13AxRbl9uYXHJ+K3hLKwspIQIYE6wN1bduGbxz1y7zIWeIpepZb7ElQBYKETRs9dQWZ4H81qEHivLbuAQ==\n",
+  "signature": "YQX5WcSd3fSHB2SnhCyANbHBermm1htFvTdqtV/35n3UB/YhLyaa8hYTDW9VT9sZPA5rgE/xjpX0ssT+bL0WDw=="
+}
