@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest @absolutejs/voice-openai@0.2.6 commit d56f3b52e9d1d7f1d0aba381c696ee0d606924fb tree 0f2474f48f7019e87464fac418c0fae019bf5a52 signed build 6c8dc9b766a191f4126b432cd67cb4aca2a18098\nnpm integrity sha512-21ZgihCoLEMuBxXa8Nr6OAEpB162xe2/xzcCkOECf5baF11k1s7DaaeTR22wyCQdORu4pUTzlF9vX/SxEP1oXw==\n0b9411124fdb1a92d0207b40ab4208bab265ba3646672055b7058954f9900093  voice-openai.tgz\n23486fa8fcfd0494b8098dfae6f4cc45d22f2a5d136137c104920996c8834c97  proof.json\n47ba096213e9b70ef38a98729db05cd755b51bcd5ac4d061e7cf3fea3846216c  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\nvoice-openai.tgz OcO2XjNua+H0smaX1Am+JxjQrnLH5ZzY/tioM+tHT1K08lftccRhZETM3SSYexibe8rpp1FrddzXyAFgIcOzCA==\n",
+  "signature": "wE3dYBXR7kVE8y+Sx1/Bs1R/PMGcK2SesX4/FziyI/OzXJE5JCIRnBcAIR1Fs7xlGdq+TC9UKriHuDx+Uz0UAw=="
+}
