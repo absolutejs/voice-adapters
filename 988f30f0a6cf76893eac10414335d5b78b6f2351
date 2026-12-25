@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest @absolutejs/voice-cartesia@0.1.3 commit 988f30f0a6cf76893eac10414335d5b78b6f2351 tree c98f795c4adb4c5ae5ffe8c29222d0d2af6e12b7 signed build 64268ba4d87c276aeed4e274d42c2e61206c4a4b\nnpm integrity sha512-gbAOmkU+BFMz2TjqJMOuJhHNZi22A3tUvwkH+B/PdT0Ye0Z0d26YKxkjiOBGOPeR6253tJdNIqseEQK6EjJIiw==\ne0267613ff414b8b1ffa6f93c51756e1885c92436fc2ca2265cf37794e7a0735  voice-cartesia.tgz\n8e7aadc4811003b680881d40bef7dd48d7ba181cbbfca649f6c643eb4a591301  proof.json\nf2f96d75c748e1e8786f8ea66ff59676b9529ae5d31e74a08e14fc98598cac1a  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\nvoice-cartesia.tgz 8SD4pyWXl6B6erp+U+G0dOxuoG5nHl4SQkn/6BNubgXMqdDFQzXpMr1avZ4izBcj2pxC4Agejr0JFw7Sr+qQCw==\n",
+  "signature": "jCU7ulBRMcUAjMfxkaqyU/VWACLzL00n7HqqHOVKsVr1ZfMUYOSAuk2RL3wDGKa7YDLKl82AuC8ntjJShx7rCA=="
+}
