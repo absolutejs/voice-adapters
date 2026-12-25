@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest @absolutejs/voice-elevenlabs@0.2.3 commit 9472414d829f48f79231075769380b5a439e78cd tree a6a13810a34e2586a1770610ac8b33d9da80b324 signed build 8ba6c65abbebb12114f46cece0750079a5afd85b\nnpm integrity sha512-1x6NFK1RY20QPMYH7LfCHR0sPcIvKsES66rw+UhH7snZ3fXL2qkEX+j3ceuY3IUV/x9QhV89LTIcgeoFibH0Uw==\n7599a008dbfaf64960aa9cc758a794e84576c8b5010ed51ce6747d813ad7bb32  voice-elevenlabs.tgz\nc83785b0843ef6cbd6149ef06ad83dd7e942ca0cc576c70b6bbf95af87af6aae  proof.json\n255fa62aaa7fbdad0d77d8983199f99ce0e2f5f618eb327a68dae6938abb671c  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\nvoice-elevenlabs.tgz sAoh403F2ngMbQrhHXv2dK2XStonr5XEzRub85rW3HbF14DJ/Tq7UBIK8QZKxvyKvxAoR7t4XRZoBHR/bjFhBg==\n",
+  "signature": "OvDvCzvBYoxWCHMCDUuXAU95osDCwTggUG0nt0hukoWz1Ygeus96CPuVI3dCOlBZM8d74v2QMiIPGeG4LbNiCQ=="
+}
