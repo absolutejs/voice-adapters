@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest @absolutejs/voice-assemblyai@0.1.4 commit 487270f0ae3b0f1f1fbaf6bfc98510824177c1be tree 90409e451bed809283162a944154c1b4c48c8208 signed build a9b43171e28d0f33dac8cffb387e7876454bd39f\nnpm integrity sha512-CIYWGs/+IG9pOCZ/4lb1cBw6nqfN2Ss3p2GTpMwM8OxY1eKAfBEmaOLnXW87NbCiTpTdBNFCDVZyrzpHByDeVw==\n2a8d0a847980ae578130a3104a6688530cef76f08c198ffdf6355cccc73d14d9  voice-assemblyai.tgz\n7b37491e324d949cae7214a51b4cecf28cd307954490a2602de700717f40214a  proof.json\n2dcddbead2d7627269b6a1c9c460d2f7c5ae1ebae8bfdbbc373023c1464086d9  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\nvoice-assemblyai.tgz QcpIbs6MgVCbyIM2jMJnyG25ECc5id7JOYjhGVIkV8y2ODlA+euiVCvOlTQgtQRhWdInilUz4on5AaXq4J8oAw==\n",
+  "signature": "WoDv8WoEYFh8Ow4SQtbUXTFBv+6drD+j6PRUrWRbtVkCvEKUFuMcqJSlvNS1OXmUXWJpfmmSFHebkvHZJBTpAw=="
+}
