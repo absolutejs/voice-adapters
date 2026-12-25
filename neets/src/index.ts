@@ -1,7 +1,10 @@
-import { guardVoiceAdapter } from "@absolutejs/voice/spend";
+import {
+  guardVoiceAdapter,
+  voiceProviderAdapter,
+} from "@absolutejs/voice/spend";
 import { neets as rawneets } from "./neets";
 export const neets: typeof rawneets = (...args) =>
-  guardVoiceAdapter(rawneets(...args), "neets");
+  guardVoiceAdapter(voiceProviderAdapter("neets", rawneets, args[0]), "neets");
 export type {
   NeetsAudioFormat,
   NeetsLanguage,

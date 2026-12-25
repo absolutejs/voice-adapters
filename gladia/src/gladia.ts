@@ -1,3 +1,4 @@
+import { voiceProviderSocket } from "@absolutejs/voice/spend";
 import { markVoiceFailure, voiceHttpError } from "@absolutejs/voice";
 import type {
   STTAdapter,
@@ -207,7 +208,7 @@ export const gladia = (config: GladiaSTTOptions): STTAdapter => {
 
       const factory =
         config.webSocket?.factory ??
-        ((target: string) => new WebSocket(target));
+        ((target: string) => voiceProviderSocket(target));
       const socket = factory(sessionBody.url);
 
       let opened = false;

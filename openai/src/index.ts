@@ -1,7 +1,13 @@
-import { guardVoiceAdapter } from "@absolutejs/voice/spend";
+import {
+  guardVoiceAdapter,
+  voiceProviderAdapter,
+} from "@absolutejs/voice/spend";
 import { openai as rawopenai } from "./openai";
 export const openai: typeof rawopenai = (...args) =>
-  guardVoiceAdapter(rawopenai(...args), "openai");
+  guardVoiceAdapter(
+    voiceProviderAdapter("openai", rawopenai, args[0]),
+    "openai",
+  );
 export type {
   OpenAIBuiltInVoice,
   OpenAICustomVoice,

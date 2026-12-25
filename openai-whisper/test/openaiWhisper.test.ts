@@ -9,7 +9,7 @@ const options = {
     sampleRateHz: 16000,
   },
 } as const;
-function make(fail = false, flushOnClose = true) {
+function make(fail = false, flushOnClose = false) {
   const calls: string[] = [],
     received: number[] = [],
     events: string[] = [];
@@ -44,7 +44,8 @@ test("coalesces flushes and drains close with one grant per turn", async () => {
   await session.send(new Uint8Array([3, 4]));
   await Promise.all([session.flush(), session.flush()]);
   await session.send(bytes);
-  await Promise.all([session.flush(), session.close(), session.close()]);
+  await session.flush();
+  await Promise.all([session.close(), session.close()]);
   expect(received).toEqual([1, 2, 3, 4, 0, 0]);
   expect(new Set(calls).size).toBe(2);
   expect(events).toEqual(["final", "endOfTurn", "final", "endOfTurn", "close"]);
@@ -58,7 +59,8 @@ test("holds ambiguous turns without retry", async () => {
   expect(events).toEqual(["error", "close"]);
 });
 test("rejects unsupported input and honors close policy", async () => {
-  for (const enabled of [true, false]) {
+  expect(() => make(false, true)).toThrow();
+  for (const enabled of [false]) {
     const { session, adapter, calls } = make(false, enabled);
     expect(() =>
       adapter.open({

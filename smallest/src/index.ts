@@ -1,7 +1,13 @@
-import { guardVoiceAdapter } from "@absolutejs/voice/spend";
+import {
+  guardVoiceAdapter,
+  voiceProviderAdapter,
+} from "@absolutejs/voice/spend";
 import { smallest as rawsmallest } from "./smallest";
 export const smallest: typeof rawsmallest = (...args) =>
-  guardVoiceAdapter(rawsmallest(...args), "smallest");
+  guardVoiceAdapter(
+    voiceProviderAdapter("smallest", rawsmallest, args[0]),
+    "smallest",
+  );
 export type {
   SmallestLanguage,
   SmallestModel,

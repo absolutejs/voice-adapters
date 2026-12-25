@@ -50,7 +50,10 @@ const concatBuffers = (buffers: readonly Uint8Array[]): Uint8Array => {
 };
 
 import { markVoiceFailure } from "@absolutejs/voice";
-import { delegateVoice } from "@absolutejs/voice/spend";
+import {
+  delegateVoice,
+  requireVoiceProviderFixture,
+} from "@absolutejs/voice/spend";
 export type OpenAIWhisperSession = STTAdapterSession & {
   flush: () => Promise<void>;
 };
@@ -61,7 +64,7 @@ export function openaiWhisper<G extends { turnId?: string; sha256: string }>(
     gateway,
     authorize,
     maxBufferedBytes = 1920000,
-    flushOnClose = true,
+    flushOnClose = false,
   } = config;
   if (
     gateway?.mode !== "turn" ||
@@ -76,6 +79,8 @@ export function openaiWhisper<G extends { turnId?: string; sha256: string }>(
     typeof flushOnClose !== "boolean"
   )
     throw Error("Invalid turn settings");
+  requireVoiceProviderFixture();
+  if (flushOnClose) throw Error("Use explicit flush");
   return delegateVoice({
     kind: "stt" as const,
     name: "openai-whisper",
@@ -115,7 +120,8 @@ export function openaiWhisper<G extends { turnId?: string; sha256: string }>(
           .digest("hex");
         active = Promise.resolve()
           .then(async () => {
-            if (data.length % 2) throw Error();
+            if (closed || options.signal?.aborted || data.length % 2)
+              throw Error();
             const grant = await authorize({
               sessionId,
               ordinal,
@@ -123,7 +129,12 @@ export function openaiWhisper<G extends { turnId?: string; sha256: string }>(
               turnId,
               samples: data.length / 2,
             });
-            if (grant.turnId !== turnId || grant.sha256 !== sha256)
+            if (
+              closed ||
+              options.signal?.aborted ||
+              grant.turnId !== turnId ||
+              grant.sha256 !== sha256
+            )
               throw Error();
             const { text } = await gateway.transcribe(grant, { turnId, data });
             if (typeof text !== "string" || !text.trim()) throw Error();
@@ -189,7 +200,7 @@ export function openaiWhisper<G extends { turnId?: string; sha256: string }>(
           closing = Promise.resolve().then(async () => {
             try {
               if (active) await active;
-              else if (flushOnClose) await flush();
+              else if (failed) throw Error("Turn requires review");
             } finally {
               buffers.length = 0;
               size = 0;

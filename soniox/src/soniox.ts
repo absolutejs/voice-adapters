@@ -1,3 +1,4 @@
+import { voiceProviderSocket } from "@absolutejs/voice/spend";
 import { markVoiceFailure } from "@absolutejs/voice";
 import type {
   STTAdapter,
@@ -172,7 +173,7 @@ export const soniox = (config: SonioxSTTOptions): STTAdapter => {
       const url = resolveSocketUrl(config);
       const factory =
         config.webSocket?.factory ??
-        ((target: string) => new WebSocket(target));
+        ((target: string) => voiceProviderSocket(target));
       const socket = factory(url.toString());
 
       let opened = false;

@@ -1,3 +1,4 @@
+import { voiceProviderSocket } from "@absolutejs/voice/spend";
 import { markVoiceFailure, voiceHttpError } from "@absolutejs/voice";
 import type { VoiceFailureFacts, VoiceFailureKind } from "@absolutejs/voice";
 import type {
@@ -400,7 +401,7 @@ export const elevenlabs = (config: ElevenLabsTTSOptions): TTSAdapter => ({
         }
       };
 
-      const ws = new WebSocket(buildWebSocketUrl(config));
+      const ws = voiceProviderSocket(buildWebSocketUrl(config));
       socket = ws;
 
       const sendSocketMessage = (payload: Record<string, unknown>) => {

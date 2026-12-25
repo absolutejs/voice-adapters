@@ -36,3 +36,7 @@ Await flush before sending another turn. Overlapping flushes share one result. C
 [`@absolutejs/voice/health`](https://www.npmjs.com/package/@absolutejs/voice) judges speech per provider. This adapter names itself `openai-whisper` and says what each failure means by setting `voiceFailure` on the errors it raises. A refused key (`credentials`) or used-up credit (`allowance`) fails the speech check at once, naming OpenAI Whisper; rate limits, timeouts and outages count only when they keep happening. Nothing to configure: it needs `@absolutejs/voice` 0.1.3 or later.
 
 The gateway's error stays private (the session still says "Turn requires review"); only its kind travels on, read from the gateway error's status and words.
+
+## Voice 0.9
+
+This adapter is restricted to offline Bun test fixtures. Live opening is blocked.

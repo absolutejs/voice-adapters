@@ -10,7 +10,7 @@ export const manifest = defineManifest<Record<never, never>>()({
   identity: {
     category: "voice",
     description:
-      "LMNT text-to-speech adapter implementing `voice/tts` for `@absolutejs/voice` — streamed low-latency speech with conversational styling.",
+      "Offline fixtures only. LMNT text-to-speech adapter implementing `voice/tts` for `@absolutejs/voice` — streamed low-latency speech with conversational styling.",
     docsUrl: "https://github.com/absolutejs/voice-adapters/tree/main/lmnt",
     name: "@absolutejs/voice-lmnt",
     tagline: "Give your voice assistant a natural LMNT voice.",

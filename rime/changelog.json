@@ -5,6 +5,23 @@
 		{
 			"changes": [
 				{
+					"kind": "breaking",
+					"summary": "Require Voice 0.9 provider authority and explicit offline fixtures.",
+					"migration": {
+						"instruction": "Require Voice 0.9 and bind the factory through managedVoiceProviders. Use explicit fixtures for offline transports.",
+						"manual": true
+					},
+					"symbols": [
+						"rime"
+					]
+				}
+			],
+			"date": "2026-12-25",
+			"version": "0.2.0"
+		},
+		{
+			"changes": [
+				{
 					"kind": "changed",
 					"summary": "Support Voice 0.8 browser authority alongside compatible earlier releases."
 				}

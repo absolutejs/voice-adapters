@@ -1,3 +1,4 @@
+import { voiceProviderSocket } from "@absolutejs/voice/spend";
 import { markVoiceFailure } from "@absolutejs/voice";
 import type {
   STTAdapter,
@@ -723,13 +724,13 @@ const createTransport = async (
   const globalWebSocket = globalThis.WebSocket;
   if (typeof globalWebSocket === "function") {
     if (authMode === "protocol") {
-      return new globalWebSocket(url, [
+      return voiceProviderSocket(url, [
         "token",
         apiKey,
       ] as never) as unknown as WebSocket;
     }
 
-    return new globalWebSocket(url, {
+    return voiceProviderSocket(url, {
       headers: {
         Authorization: `Token ${apiKey}`,
       },
@@ -740,7 +741,7 @@ const createTransport = async (
     Authorization: `Token ${apiKey}`,
   };
 
-  return new WebSocket(url, { headers } as never);
+  return voiceProviderSocket(url, { headers } as never);
 };
 
 const resolveOpenFailure = (error: unknown) => {

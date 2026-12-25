@@ -1,3 +1,4 @@
+await (await import(Bun.resolveSync("@absolutejs/voice/spend",import.meta.dir+"/../neets"))).installVoiceProviderFixtures();
 // Every adapter names itself and says what its provider's failures mean
 // (`voiceFailure`), so @absolutejs/voice/health can fail speech at once for a
 // refused key or used-up credit and name the provider. The HTTP adapters are

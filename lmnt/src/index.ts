@@ -1,7 +1,10 @@
-import { guardVoiceAdapter } from "@absolutejs/voice/spend";
+import {
+  guardVoiceAdapter,
+  voiceProviderAdapter,
+} from "@absolutejs/voice/spend";
 import { lmnt as rawlmnt } from "./lmnt";
 export const lmnt: typeof rawlmnt = (...args) =>
-  guardVoiceAdapter(rawlmnt(...args), "lmnt");
+  guardVoiceAdapter(voiceProviderAdapter("lmnt", rawlmnt, args[0]), "lmnt");
 export type {
   LMNTAudioFormat,
   LMNTLanguage,

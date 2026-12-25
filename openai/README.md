@@ -89,3 +89,7 @@ Input transcription defaults to gpt-transcribe over WebSocket for committed turn
 [`@absolutejs/voice/health`](https://www.npmjs.com/package/@absolutejs/voice) judges speech per provider. This adapter names itself `openai` and says what each failure means by setting `voiceFailure` on the errors it raises. A refused key (`credentials`) or used-up credit (`allowance`) fails the speech check at once, naming OpenAI; rate limits, timeouts and outages count only when they keep happening. Nothing to configure: it needs `@absolutejs/voice` 0.1.3 or later.
 
 OpenAI's error codes are read (invalid_api_key is credentials, insufficient_quota allowance, rate_limit_exceeded busy), as are the status of a refused upgrade and a session that closes or times out before it is ready.
+
+## Voice 0.9
+
+Use managedVoiceProviders.bind with a single-use grant, the built-in transport and a supervised spending limit. Follow the [Voice provider cutover](https://github.com/absolutejs/voice#voice-09-provider-cutover) before enabling live traffic.

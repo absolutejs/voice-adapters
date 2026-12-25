@@ -10,7 +10,7 @@ export const manifest = defineManifest<Record<never, never>>()({
   identity: {
     category: "voice",
     description:
-      "PlayHT text-to-speech adapter implementing `voice/tts` for `@absolutejs/voice` — streamed speech across the PlayHT voice engines.",
+      "Require managedVoiceProviders.bind and approved Voice 0.9 transport. PlayHT text-to-speech adapter implementing `voice/tts` for `@absolutejs/voice` — streamed speech across the PlayHT voice engines.",
     docsUrl: "https://github.com/absolutejs/voice-adapters/tree/main/playht",
     name: "@absolutejs/voice-playht",
     tagline: "Give your voice assistant a natural PlayHT voice.",

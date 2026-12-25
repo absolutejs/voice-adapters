@@ -1,7 +1,13 @@
-import { guardVoiceAdapter } from "@absolutejs/voice/spend";
+import {
+  guardVoiceAdapter,
+  voiceProviderAdapter,
+} from "@absolutejs/voice/spend";
 import { gladia as rawgladia } from "./gladia";
 export const gladia: typeof rawgladia = (...args) =>
-  guardVoiceAdapter(rawgladia(...args), "gladia");
+  guardVoiceAdapter(
+    voiceProviderAdapter("gladia", rawgladia, args[0]),
+    "gladia",
+  );
 export type {
   GladiaEncoding,
   GladiaLanguageConfig,
