@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest @absolutejs/voice-google-speech@0.1.3 commit 988f30f0a6cf76893eac10414335d5b78b6f2351 tree c98f795c4adb4c5ae5ffe8c29222d0d2af6e12b7 signed build 64268ba4d87c276aeed4e274d42c2e61206c4a4b\nnpm integrity sha512-WYWkS9y4DCx7/hbesyrzQQzULE5afpHtOmomI0YuX7SVD5eXPXyfFZtK8MAcD7WqOC08CBL2iJQ/KmO3avdJ2w==\n731c0f10ec52176a0a98b674bef5ffa214d3cb03bdff8a292c6eed34b58526f7  voice-google-speech.tgz\n8e7aadc4811003b680881d40bef7dd48d7ba181cbbfca649f6c643eb4a591301  proof.json\nf2f96d75c748e1e8786f8ea66ff59676b9529ae5d31e74a08e14fc98598cac1a  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\nvoice-google-speech.tgz QF7ytweygoiLIRi1FiAIuR5nihZc6CUEzlZfORQz7qXnKyDYfFYGi13Y/EUdvSf6Sbn10fB3dxl1fBZT90NICg==\n",
+  "signature": "l4cLOCvfq/dz7lXJvWYC4bngpJoVbt20QWHECogacN3mAQWC637uanJKPH/gsySrECsK3i15/NEviSizr+CMAw=="
+}
