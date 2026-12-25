@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest e1b83b9ecc37b4393425b38fdcdba3e4335b9087 tree 92e704a09112c25a42360f043d276cb886816056 1.4.5+absolute.2.a7733435c\n0616d1fd188d875df782c69fd212a7e96525a94404a4a49de8a423e9703fcc5e  voice-deepgram.tgz\n01fc9d4fae417914b0e8b9ff7381f580ab893402172dee5401cf6fa59c125fc9  proof.json\n30453f98e267ed06ebe5d2c72d07dfe54b841b588bc734a76a74bf35624d0140  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\nvoice-deepgram.tgz BJUou8g4o9hg6jicRm0R67GL/HU4Swhutr+fqSD5aKPP8Jv5cEBq8hPpP7e4yHCP1LrZo9uy0TrPhhiO3JajBw==\n",
+  "signature": "PGlACIbZphAwU9P1gg6kl6PtIRKlQ3nBqm1Cv6jccZferngUzbHGK4ZxVeF1gfxb0xgETLHwm/gq0yFWLLKlDA=="
+}
