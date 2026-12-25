@@ -10,7 +10,7 @@ export const manifest = defineManifest<Record<never, never>>()({
   identity: {
     category: "voice",
     description:
-      "Require managedVoiceProviders.bind and approved Voice 0.13 transport. Neets.ai text-to-speech adapter implementing `voice/tts` for `@absolutejs/voice` — budget-friendly streamed speech.",
+      "Require managedVoiceProviders.bind and approved Voice 0.14 transport. Neets.ai text-to-speech adapter implementing `voice/tts` for `@absolutejs/voice` — budget-friendly streamed speech.",
     docsUrl: "https://github.com/absolutejs/voice-adapters/tree/main/neets",
     name: "@absolutejs/voice-neets",
     tagline: "Give your voice assistant a Neets.ai voice.",
