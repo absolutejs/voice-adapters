@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest @absolutejs/voice-playht@0.1.7 commit 706a9f5a343b23f36b0b717390a676b4951b7b35 tree e8611b329f409bdad684a0abdcd04e8f35562f4d signed build 06660c08af4faf92a0d82271171e0ac0214010d4\nnpm integrity sha512-Qu9Hs2jVs6DtZWLHRBqCwEIOKyRUB3CihisgKgQNgOoj8RBiOFvIJ5pOZm/N+cJHXSDBk3j9PwnzF6mqC0n1KQ==\nd8a51914a60adadb3be5cfaf3dae442266f50b9e66eb1d06525e9725881ed5b0  voice-playht.tgz\n12598ba83fa4be1f69be482c85229318ba93f124b649806f5e853ada71c082c4  proof.json\ne0c6ecbb88fed36b3feb7aba0bbb217e77344f8498a9547540527285e034e58b  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\nvoice-playht.tgz oDr2abpHifgkT5uif3sa2BHiRbH+LTRQ40ILWw0d/lA++9DF1O6PWVxy5+1UMgvvEroRiq6ZZA3tOr203WgsBw==\n",
+  "signature": "wMNZx94wqxz92hq9F8AdneR/+wCvs0MPzPjeBJNbXxY1QnbXGb7yrAm0lLfBu9gCJ9O/SFHULmWvzTTzQkOiCw=="
+}
