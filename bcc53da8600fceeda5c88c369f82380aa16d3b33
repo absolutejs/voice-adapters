@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest bcc53da8600fceeda5c88c369f82380aa16d3b33 tree e6033f82774d1110e224daef3938954fbfee129e 1.4.5+absolute.2.a7733435c\n28fbb7651136078ee6692d30faab801881f8fa3eca9004e56b922c66bdb00cbd  voice-speechmatics.tgz\n91383c0ac5356941594d620be5a0242e8c4e8936282fd2a52ec195a56cc25066  proof.json\n2e139c454ee1d9daad36ad7631c908cfd49e8978421b90eddcec9862c9887772  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\nvoice-speechmatics.tgz JQIIzLqbKaIrTin4cON57cmlKMsVcSnatQNu3noC1uaF3IGAin65NrTokm38CdKsVkdbNzzGTjKEyQNTy29GAQ==\n",
+  "signature": "kqM/XhbTrfpF0LglXKLi50MUiXj+yby0T82y9sJSl2rCVvw0GfhMA81P3htTxIdT3QahYKVVtRnce4P35My0AQ=="
+}
