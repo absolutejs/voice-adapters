@@ -18,8 +18,18 @@ for (const workspace of rootPackage.workspaces) {
 
     expect(packageJson.dependencies?.["@absolutejs/voice"]).toBeUndefined();
     expect(packageJson.peerDependencies?.["@absolutejs/voice"]).toBe(
-      ">=0.1.3 <0.3.0",
+      ">=0.1.3 <0.4.0",
     );
-    expect(packageJson.devDependencies?.["@absolutejs/voice"]).toBe("0.2.0");
+    expect(packageJson.devDependencies?.["@absolutejs/voice"]).toBe("0.3.0");
   });
 }
+
+test("Whisper setup requires the managed turn gateway", async () => {
+  const source = await readFile(
+    join(import.meta.dir, "../openai-whisper/src/manifest.ts"),
+    "utf8",
+  );
+  expect(source).toContain(
+    "openaiWhisper({ ...${settings}, gateway: turnGateway, authorize: authorizeTurn })",
+  );
+});

@@ -34,7 +34,7 @@ export const manifest = defineManifest<Record<never, never>>()({
       }),
       title: "Managed buffered speech recognition",
       wiring: {
-        code: "openaiWhisper({ , ...${settings} })",
+        code: "openaiWhisper({ ...${settings}, gateway: turnGateway, authorize: authorizeTurn })",
         imports: [
           {
             from: "@absolutejs/voice-openai-whisper",

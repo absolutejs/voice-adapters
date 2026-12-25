@@ -5,6 +5,16 @@
 		{
 			"changes": [
 				{
+					"kind": "changed",
+					"summary": "Support Voice 0.3 recording safeguards alongside existing compatible Voice releases."
+				}
+			],
+			"date": "2026-12-25",
+			"version": "0.2.3"
+		},
+		{
+			"changes": [
+				{
 					"kind": "fixed",
 					"summary": "Support Voice 0.2 and retain compatibility with Voice 0.1.3"
 				}

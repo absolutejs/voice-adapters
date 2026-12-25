@@ -70,3 +70,7 @@ The host must verify and enforce one maximum over the entire session, including 
 ## WebSocket errors
 
 Use BVM with the repository’s `.bun-version` to run the offline tests on `1.4.5+absolute.2`. CI and publishing use the same build. The Deepgram, OpenAI Realtime and Azure STT tests require a refused WebSocket upgrade with HTTP 401 to produce a credentials failure. Older runtimes such as Bun 1.4.2 omit the status, so applications on those runtimes can still receive a generic error. Deepgram preserves the first error received before a listener attaches.
+
+## Voice 0.3 compatibility
+
+These adapters accept Voice 0.3 alongside earlier compatible releases. Hosts using recording must migrate to managedVoiceRecordings and supply a verified session permit before enabling capture. Follow the [Voice migration instructions](https://github.com/absolutejs/voice#recording-migration-for-voice-03). Provider compatibility does not attest service availability. LMNT remains retired.
