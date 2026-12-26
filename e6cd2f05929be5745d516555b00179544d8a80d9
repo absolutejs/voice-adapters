@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest @absolutejs/voice-gemini@0.2.7 commit e6cd2f05929be5745d516555b00179544d8a80d9 tree 38fbc37cfe018f5724e6c4d40fab7d461d8adc10 signed build 1c5517c469114e6b69af1a3f2c303a1cdfe2c1bb\nnpm integrity sha512-PxpkToJM2zDQbllauEk5JIbnU4evbnSxW9y0rFJCWis+dnIjOt+M6tmHVQTWJyOKVWj+gPs6mUETRxnoPnT7VA==\n06501662caa824b715a01aab341cb6d5f4b1855798ba1c1b5839ec52264b358f  voice-gemini.tgz\n760adf63749f08fa57323bbf570ccf78c844a0172257a0919808f729effa08b6  proof.json\n1e9ce0e6e8a393ddf52c586e1941ea3ca88be78992de948cc5ac0cf1bff24c6a  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\nvoice-gemini.tgz n7ewuqdhc9But/L7jIh9UBGZ304jZ6q9bFSff563yMt87B3MZCwiMGPDZckkLaaonsm1DUDcFRuYDjN058pvDg==\n",
+  "signature": "i2iZEWz0ytuB+cPynLSTa01p5OtXiVGkqPamHq5tiZGhj6W4f5jHIXzgDZh7u7RjDCi/UKoSKIoI5MCSOwmcDw=="
+}
