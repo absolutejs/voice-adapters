@@ -10,7 +10,7 @@ export const manifest = defineManifest<Record<never, never>>()({
   identity: {
     category: "voice",
     description:
-      "Require managedVoiceProviders.bind and approved Voice 0.15 transport. ElevenLabs text-to-speech adapter implementing `voice/tts` for `@absolutejs/voice` — streamed low-latency audio over WebSocket or HTTP with the full voice library.",
+      "Require managedVoiceProviders.bind and approved Voice 0.16 transport. ElevenLabs text-to-speech adapter implementing `voice/tts` for `@absolutejs/voice` — streamed low-latency audio over WebSocket or HTTP with the full voice library.",
     docsUrl:
       "https://github.com/absolutejs/voice-adapters/tree/main/elevenlabs",
     name: "@absolutejs/voice-elevenlabs",

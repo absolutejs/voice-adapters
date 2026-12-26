@@ -10,7 +10,7 @@ export const manifest = defineManifest<Record<never, never>>()({
   identity: {
     category: "voice",
     description:
-      "Require managedVoiceProviders.bind and approved Voice 0.15 transport. AssemblyAI real-time speech-to-text adapter implementing `voice/stt` for `@absolutejs/voice` — universal streaming models with vendor end-of-turn detection and key-term prompting.",
+      "Require managedVoiceProviders.bind and approved Voice 0.16 transport. AssemblyAI real-time speech-to-text adapter implementing `voice/stt` for `@absolutejs/voice` — universal streaming models with vendor end-of-turn detection and key-term prompting.",
     docsUrl:
       "https://github.com/absolutejs/voice-adapters/tree/main/assemblyai",
     name: "@absolutejs/voice-assemblyai",

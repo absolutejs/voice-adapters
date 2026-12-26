@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Support Voice 0.16 managed capture."
+				}
+			],
+			"date": "2026-12-25",
+			"version": "0.2.7"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Support Voice 0.15 managed interruption."
 				}
 			],

@@ -10,7 +10,7 @@ export const manifest = defineManifest<Record<never, never>>()({
   identity: {
     category: "voice",
     description:
-      "Require managedVoiceProviders.bind and approved Voice 0.15 transport. Soniox real-time speech-to-text adapter implementing `voice/stt` for `@absolutejs/voice` — endpoint detection, language identification, and speaker diarization.",
+      "Require managedVoiceProviders.bind and approved Voice 0.16 transport. Soniox real-time speech-to-text adapter implementing `voice/stt` for `@absolutejs/voice` — endpoint detection, language identification, and speaker diarization.",
     docsUrl: "https://github.com/absolutejs/voice-adapters/tree/main/soniox",
     name: "@absolutejs/voice-soniox",
     tagline: "Turn callers’ speech into text with Soniox.",
