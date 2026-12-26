@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest @absolutejs/voice-gladia@0.2.6 commit 31544be8e0115e342e2b17b49d8c06c1e65f1abf tree 123e6a29349ff206f6121e71bee3e1e2cb6f6120 signed build eaed282b7c3b2c5d41e0f3a16728a39dfa2017a6\nnpm integrity sha512-j0JdT1/HRzw+SPvi5uozvnkJsoR9nst0IW/Qi8x4193W38vvxG4WCIaTqqxM38Vjx18+7s8DxaLrdZHnVN97xQ==\nef025bdb8a7cbccc5358a9cd71853fe4739022bb0669409c3602b73af67eb739  voice-gladia.tgz\nf75d0776fd5b1c574e6ed39422a80d5595216108a10faac023dfcf0f16e5ffe6  proof.json\n9998f8191e08eff2632a3e92755efcdc1dc1c36caaf163dd6c2bf244368c4056  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\nvoice-gladia.tgz jkCpE7EzWFOV6pODmLjDyF2OAk89OBSgD2qx8/TVXAqd7tobQkIZMh7TOCCeL6K6yVmySVmzcs5DA0/Z46gbDA==\n",
+  "signature": "DYbcMYeeU6WpY+/sax/MR4BTlmZIPGWH52cX8TaVT9jsIri+A66Gfvy+/CcYoRd4F5XmDmxZ7N8kd5SlEoGWCw=="
+}
