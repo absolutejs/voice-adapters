@@ -10,7 +10,7 @@ export const manifest = defineManifest<Record<never, never>>()({
   identity: {
     category: "voice",
     description:
-      "Require managedVoiceProviders.bind and approved Voice 0.14 transport. Azure Speech adapters for `@absolutejs/voice`: `azureSTT` (real-time WebSocket recognition) implements `voice/stt` and `azureTTS` (neural voices over REST) implements `voice/tts`, both off one Azure Speech resource key.",
+      "Require managedVoiceProviders.bind and approved Voice 0.15 transport. Azure Speech adapters for `@absolutejs/voice`: `azureSTT` (real-time WebSocket recognition) implements `voice/stt` and `azureTTS` (neural voices over REST) implements `voice/tts`, both off one Azure Speech resource key.",
     docsUrl: "https://github.com/absolutejs/voice-adapters/tree/main/azure",
     name: "@absolutejs/voice-azure",
     tagline: "Hear callers and speak replies through Azure Speech.",

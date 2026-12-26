@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Support Voice 0.15 managed interruption."
+				}
+			],
+			"date": "2026-12-25",
+			"version": "0.3.6"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Support Voice 0.14 managed handoffs."
 				}
 			],
