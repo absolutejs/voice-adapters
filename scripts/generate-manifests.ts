@@ -20,8 +20,8 @@ import { format } from 'prettier';
 const CHECK_MODE = process.argv.includes('--check');
 /* 0.1.3 is the first voice whose markVoiceFailure reads the status of a
  * refused WebSocket upgrade; every adapter marks its failures with it. */
-const VOICE_RANGE = '>=0.14.0 <0.15.0';
-const VOICE_TESTED = '0.14.0';
+const VOICE_RANGE = '>=0.15.0 <0.16.0';
+const VOICE_TESTED = '0.15.0';
 const mismatches: string[] = [];
 
 type VendorContract = 'voice/realtime' | 'voice/stt' | 'voice/tts';
@@ -1057,7 +1057,7 @@ export const manifest = defineManifest<Record<never, never>>()({
 	identity: {
 		category: 'voice',
 		description:
-			${quote(['lmnt','gladia','openai-whisper'].includes(vendor.dir) ? 'Offline fixtures only. ' +vendor.description : 'Require managedVoiceProviders.bind and approved Voice 0.14 transport. '+vendor.description)},
+			${quote(['lmnt','gladia','openai-whisper'].includes(vendor.dir) ? 'Offline fixtures only. ' +vendor.description : 'Require managedVoiceProviders.bind and approved Voice 0.15 transport. '+vendor.description)},
 		docsUrl: ${quote(`https://github.com/absolutejs/voice-adapters/tree/main/${vendor.dir}`)},
 		name: ${quote(vendor.name)},
 		tagline: ${quote(vendor.tagline)}

@@ -10,7 +10,7 @@ export const manifest = defineManifest<Record<never, never>>()({
   identity: {
     category: "voice",
     description:
-      "Require managedVoiceProviders.bind and approved Voice 0.14 transport. Speechmatics real-time speech-to-text adapter implementing `voice/stt` for `@absolutejs/voice` — accuracy-focused recognition with diarization and regional endpoints.",
+      "Require managedVoiceProviders.bind and approved Voice 0.15 transport. Speechmatics real-time speech-to-text adapter implementing `voice/stt` for `@absolutejs/voice` — accuracy-focused recognition with diarization and regional endpoints.",
     docsUrl:
       "https://github.com/absolutejs/voice-adapters/tree/main/speechmatics",
     name: "@absolutejs/voice-speechmatics",

@@ -10,7 +10,7 @@ export const manifest = defineManifest<Record<never, never>>()({
   identity: {
     category: "voice",
     description:
-      "Require managedVoiceProviders.bind and approved Voice 0.14 transport. Gemini Live speech-to-speech adapter implementing `voice/realtime` for `@absolutejs/voice` — one Google model listens and talks in a single stream, replacing separate STT and TTS.",
+      "Require managedVoiceProviders.bind and approved Voice 0.15 transport. Gemini Live speech-to-speech adapter implementing `voice/realtime` for `@absolutejs/voice` — one Google model listens and talks in a single stream, replacing separate STT and TTS.",
     docsUrl: "https://github.com/absolutejs/voice-adapters/tree/main/gemini",
     name: "@absolutejs/voice-gemini",
     tagline: "Let one Gemini model listen and talk on your calls.",
