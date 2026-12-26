@@ -2,7 +2,7 @@
 
 Provider adapters for `@absolutejs/voice`.
 
-These releases support Voice >=0.15.0 and <0.16.0. When adopting Voice 0.2, classify every tool and configure durable write approvals before enabling call actions. See the [Voice migration guide](https://github.com/absolutejs/voice#migrating-to-voice-02). Adapter compatibility does not authorize tool calls or paid sessions.
+These releases support Voice >=0.16.0 and <0.17.0. When adopting Voice 0.2, classify every tool and configure durable write approvals before enabling call actions. See the [Voice migration guide](https://github.com/absolutejs/voice#migrating-to-voice-02). Adapter compatibility does not authorize tool calls or paid sessions.
 
 ## Speech to text
 
@@ -125,3 +125,7 @@ Review legacy queues offline before enabling managedVoiceHandoffs. See the [Voic
 ## Voice 0.15 managed interruption
 
 Drain browser sockets, preserve pending receipts and upgrade controls with the server. See the [Voice migration guide](https://github.com/absolutejs/voice#voice-015-managed-interruption).
+
+## Voice 0.16 managed capture
+
+Require a current grant before microphone or manual frames. See the [Voice migration guide](https://github.com/absolutejs/voice#voice-016-managed-capture).
