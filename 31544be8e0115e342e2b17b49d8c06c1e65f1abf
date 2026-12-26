@@ -1,0 +1,4 @@
+{
+  "statement": "npm latest @absolutejs/voice-rime@0.2.6 commit 31544be8e0115e342e2b17b49d8c06c1e65f1abf tree 123e6a29349ff206f6121e71bee3e1e2cb6f6120 signed build eaed282b7c3b2c5d41e0f3a16728a39dfa2017a6\nnpm integrity sha512-0DP88NdNbRMh5KORwCzYmDyAyaUnqhFi/rCPMn0MkX4z/uQRBj1PHCJDrG3SXWVB9k59Up6uxZ5bA1uYNLsOMA==\ne96129d1f08620ce52e081c752ffe1d2108071b575e1f2e23182ea5c09ce9601  voice-rime.tgz\nf75d0776fd5b1c574e6ed39422a80d5595216108a10faac023dfcf0f16e5ffe6  proof.json\n9998f8191e08eff2632a3e92755efcdc1dc1c36caaf163dd6c2bf244368c4056  checks.log\n6bfac31fbcce7185e6add24065cfcaaa538c4c226ce350c87cf3af5ab291f8ec  public.pem\nvoice-rime.tgz FPg+ewvV81g7dyOSfcqlO/GO7eH5wu7Trww8OEhLFd26+F+Z6wpfe2QEoFnedaSfbIH5OoYAjwNaqocVLWg4AA==\n",
+  "signature": "vYWb71OCrmpoC3Advi7I+Ckib0lolUvA81JxkrGKGjuNf2diL89zF3grjFnMofSlUPdF5q69P2aj8MYiuFN+Cw=="
+}
