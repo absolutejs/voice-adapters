@@ -6,6 +6,19 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Work with Voice 0.17, so an app shares one copy of Voice, AI and Billing",
+					"symbols": [
+						"manifest"
+					]
+				}
+			],
+			"date": "2026-12-27",
+			"version": "0.2.8"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Support Voice 0.16 managed capture."
 				}
 			],
@@ -76,11 +89,11 @@
 			"changes": [
 				{
 					"kind": "breaking",
-					"summary": "Require Voice 0.9 provider authority and explicit offline fixtures.",
 					"migration": {
 						"instruction": "Require Voice 0.9 and bind the factory through managedVoiceProviders. Use explicit fixtures for offline transports.",
 						"manual": true
 					},
+					"summary": "Require Voice 0.9 provider authority and explicit offline fixtures.",
 					"symbols": [
 						"gemini"
 					]
