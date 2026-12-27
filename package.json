@@ -32,6 +32,6 @@
   "devDependencies": {
     "@absolutejs/absolute": "0.19.0-beta.1115",
     "prettier": "3.9.6",
-    "@absolutejs/billing": "0.27.0"
+    "@absolutejs/billing": "0.28.1"
   }
 }
