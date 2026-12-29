@@ -1084,6 +1084,8 @@ type PackageJsonShape = {
 		url: string;
 	};
 	absolutejs?: {
+		doctorContract: number;
+		doctorHostChecks: boolean;
 		manifestContract: number;
 		doctorWiring?: Record<string, unknown>;
 		runtimePeers?: Record<string, unknown>;
@@ -1258,7 +1260,17 @@ const syncPackageJson = async ({ dir: vendorDir, implementations }: Vendor) => {
 		types: './dist/manifest.d.ts'
 	};
 	pkg.exports['./manifest.json'] = './dist/manifest.json';
+	pkg.exports['./diagnostics'] = {
+		import: './dist/diagnostics.js',
+		types: './dist/diagnostics.d.ts'
+	};
+	if (!pkg.scripts.build.includes('./diagnostics.ts'))
+		pkg.scripts.build +=
+			' && bun build ./diagnostics.ts --outdir dist --target=bun --minify --metafile=dist/diagnostics.meta.json && bun ../diagnostics/notices.ts';
+	pkg.scripts['check:package'] += ' && bun ../diagnostics/check.ts';
 	pkg.absolutejs = {
+		doctorContract: 1,
+		doctorHostChecks: true,
 		manifestContract: 2,
 		doctorWiring: {
 			contract: 1,

@@ -5,6 +5,16 @@
 		{
 			"changes": [
 				{
+					"kind": "added",
+					"summary": "Ship offline Doctor checks for playht transport configuration."
+				}
+			],
+			"date": "2026-12-29",
+			"version": "0.2.9"
+		},
+		{
+			"changes": [
+				{
 					"kind": "changed",
 					"summary": "Work with Voice 0.17, so an app shares one copy of Voice, AI and Billing",
 					"symbols": [

@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/voice-speechmatics",
-  "version": "0.2.8",
+  "version": "0.2.9",
   "description": "Speechmatics real-time speech-to-text adapter for @absolutejs/voice",
   "repository": {
     "type": "git",
@@ -28,18 +28,22 @@
       "import": "./dist/manifest.js",
       "types": "./dist/manifest.d.ts"
     },
-    "./manifest.json": "./dist/manifest.json"
+    "./manifest.json": "./dist/manifest.json",
+    "./diagnostics": {
+      "import": "./dist/diagnostics.js",
+      "types": "./dist/diagnostics.d.ts"
+    }
   },
   "license": "Apache-2.0",
   "author": "Alex Kahn",
   "scripts": {
-    "build": "rm -rf dist && bun build ./src/index.ts ./src/manifest.ts --outdir dist --target bun --external @absolutejs/manifest --external '@absolutejs/manifest/*' --external @absolutejs/voice --external '@absolutejs/voice/*' --external typebox --external 'typebox/*' && tsc --emitDeclarationOnly --project tsconfig.json && absolute-manifest emit",
+    "build": "rm -rf dist && bun build ./src/index.ts ./src/manifest.ts --outdir dist --target bun --external @absolutejs/manifest --external '@absolutejs/manifest/*' --external @absolutejs/voice --external '@absolutejs/voice/*' --external typebox --external 'typebox/*' && tsc --emitDeclarationOnly --project tsconfig.json && absolute-manifest emit && bun build ./diagnostics.ts --outdir dist --target=bun --minify --metafile=dist/diagnostics.meta.json && bun ../diagnostics/notices.ts",
     "format": "prettier --write \"./**/*.{js,ts,json,md}\"",
     "release": "bun run check:package && npm publish --access public",
     "test": "bun test",
     "typecheck": "bun run tsc --noEmit",
     "verify-package": "absolute-manifest verify-package",
-    "check:package": "bun run format && bun run typecheck && bun run test && bun run verify-package && bun run build && absolute-changelog check",
+    "check:package": "bun run format && bun run typecheck && bun run test && bun run verify-package && bun run build && absolute-changelog check && bun ../diagnostics/check.ts",
     "prepublishOnly": "bun run check:package"
   },
   "dependencies": {
@@ -55,6 +59,8 @@
     "typescript": "^5.9.3"
   },
   "absolutejs": {
+    "doctorContract": 1,
+    "doctorHostChecks": true,
     "manifestContract": 2,
     "doctorWiring": {
       "contract": 1,
