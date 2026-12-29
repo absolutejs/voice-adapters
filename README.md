@@ -129,3 +129,16 @@ Drain browser sockets, preserve pending receipts and upgrade controls with the s
 ## Voice 0.16 managed capture
 
 Require a current grant before microphone or manual frames. See the [Voice migration guide](https://github.com/absolutejs/voice#voice-016-managed-capture).
+
+### Offline Doctor checks
+
+Each adapter ships its own `./diagnostics` export. From a consuming project,
+run `absolute-doctor --voice-azure --production` or substitute the adapter
+package name. Doctor 0.146.0 or later also applies shared credentials, peer
+and wiring checks. The provider checks literal transport options, skips
+dynamic values and never contacts the service. Run live tests separately.
+
+Edit the adapter's `diagnostics.ts` and the examples in `diagnostics/check.ts`.
+The manifest generator maintains the exports and build steps. The scanner
+is bundled only in the diagnostics subpath. Run `bun run verify:manifests`
+and the adapter's `bun run check:package` before release.
